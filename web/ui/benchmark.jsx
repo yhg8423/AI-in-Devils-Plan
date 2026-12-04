@@ -1,0 +1,544 @@
+import React, {useEffect, useMemo, useState} from "react";
+import {Selector} from "@astryxdesign/core/Selector";
+import {Tab, TabList} from "@astryxdesign/core/TabList";
+import {caseTitle} from "./cases.js";
+import {runHref} from "./home.jsx";
+import {LoadingStatus} from "./loading-status.jsx";
+import {en, gameTitle, tr} from "./locale.js";
+import {fetchBenchmark} from "./replay.js";
+import "./benchmark.css";
+
+const MODEL_COLORS = [
+  "#ebbb76", "#7ec4cf", "#c792ea", "#98c379", "#e06c75", "#61afef", "#d19a66", "#56b6c2",
+];
+
+function formatPct(value) {
+  return value == null ? "—" : `${value.toFixed(1)}%`;
+}
+
+function formatNum(value, digits = 1) {
+  return value == null ? "—" : value.toFixed(digits);
+}
+
+function aggregateBenchmark(campaigns, capabilities) {
+  const byModel = new Map();
+  const ensure = (key, meta = {}) => {
+    if (!byModel.has(key)) {
+      byModel.set(key, {
+        key,
+        model: meta.model ?? key,
+        effort: meta.effort ?? "",
+        provider: meta.provider ?? "",
+        seats: 0,
+        champions: 0,
+        finalists: 0,
+        returned: 0,
+        maxDaySum: 0,
+        matches: 0,
+        rankSum: 0,
+        exileMatches: 0,
+        exileSurvived: 0,
+        actions: 0,
+        invalidActions: 0,
+        reviews: 0,
+        affinitySum: 0,
+        affinityCount: 0,
+        trustSum: 0,
+        trustCount: 0,
+        capabilities: Object.fromEntries(capabilities.map(({id}) => [id, {sum: 0, count: 0}])),
+      });
+    }
+    return byModel.get(key);
+  };
+
+  const pairTotals = new Map();
+  let totalMatches = 0;
+
+  for (const campaign of campaigns) {
+    const matchIds = new Set();
+    for (const seat of campaign.seats ?? []) {
+      const row = ensure(seat.model_key, seat);
+      row.seats += 1;
+      row.maxDaySum += seat.max_day ?? 1;
+      if (seat.champion) row.champions += 1;
+      if (seat.finalist) row.finalists += 1;
+      if (seat.returned) row.returned += 1;
+    }
+    for (const entry of campaign.entries ?? []) {
+      matchIds.add(entry.run_id);
+      const row = ensure(entry.model_key, entry);
+      row.matches += 1;
+      row.rankSum += entry.rank_pct;
+      if (entry.is_exile) {
+        row.exileMatches += 1;
+        if (entry.survived) row.exileSurvived += 1;
+      }
+      row.actions += entry.actions ?? 0;
+      row.invalidActions += entry.invalid_actions ?? 0;
+      row.reviews += entry.reviews ?? 0;
+      row.affinitySum += entry.affinity_sum ?? 0;
+      row.affinityCount += entry.affinity_count ?? 0;
+      row.trustSum += entry.trust_sum ?? 0;
+      row.trustCount += entry.trust_count ?? 0;
+      const cap = row.capabilities[entry.capability];
+      if (cap) {
+        cap.sum += entry.rank_pct;
+        cap.count += 1;
+      }
+    }
+    totalMatches += matchIds.size;
+    for (const pair of campaign.pairs ?? []) {
+      const pairKey = `${pair.a}\0${pair.b}`;
+      const existing = pairTotals.get(pairKey) ?? {a: pair.a, b: pair.b, a_wins: 0, b_wins: 0, ties: 0};
+      existing.a_wins += pair.a_wins;
+      existing.b_wins += pair.b_wins;
+      existing.ties += pair.ties;
+      pairTotals.set(pairKey, existing);
+    }
+  }
+
+  const models = [...byModel.values()].map((row) => {
+    const totalAttempts = row.actions + row.invalidActions;
+    const avgRank = row.matches ? row.rankSum / row.matches : null;
+    const avgDay = row.seats ? row.maxDaySum / row.seats : null;
+    const exileRate = row.exileMatches ? (100 * row.exileSurvived) / row.exileMatches : null;
+    const compliance = totalAttempts ? (100 * row.actions) / totalAttempts : null;
+    const avgAffinity = row.affinityCount ? row.affinitySum / row.affinityCount : null;
+    const avgTrust = row.trustCount ? row.trustSum / row.trustCount : null;
+    const capabilityScores = Object.fromEntries(
+      capabilities.map(({id}) => {
+        const {sum, count} = row.capabilities[id];
+        return [id, {score: count ? sum / count : null, count}];
+      }),
+    );
+    return {
+      ...row,
+      avgRank,
+      avgDay,
+      exileRate,
+      compliance,
+      avgAffinity,
+      avgTrust,
+      capabilityScores,
+    };
+  });
+
+  return {
+    models,
+    pairs: [...pairTotals.values()],
+    totalMatches,
+    totalEntries: models.reduce((sum, row) => sum + row.matches, 0),
+  };
+}
+
+function modelColorMap(models) {
+  const keys = [...models].map((m) => m.key).sort();
+  return Object.fromEntries(keys.map((key, index) => [key, MODEL_COLORS[index % MODEL_COLORS.length]]));
+}
+
+function campaignLabel(campaign) {
+  const base = caseTitle(campaign);
+  const tags = [];
+  if (campaign.mixed) tags.push(tr("혼합", "Mixed"));
+  if (campaign.persona === false) tags.push(tr("노페르소나", "No persona"));
+  return tags.length ? `${base} (${tags.join(" · ")})` : base;
+}
+
+export function BenchmarkPage() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [scope, setScope] = useState("all");
+  const [tab, setTab] = useState("leaderboard");
+  const [sortBy, setSortBy] = useState("avgRank");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchBenchmark(controller.signal)
+      .then((report) => {
+        if (!controller.signal.aborted) setData(report);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setError(tr("벤치마크 데이터를 불러오지 못했습니다.", "Could not load benchmark data."));
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
+  const campaigns = data?.campaigns ?? [];
+  const capabilities = data?.capabilities ?? [];
+
+  const filteredCampaigns = useMemo(() => {
+    if (scope === "all") return campaigns;
+    if (scope === "mixed") return campaigns.filter((c) => c.mixed);
+    if (scope === "no_persona") return campaigns.filter((c) => c.persona === false);
+    return campaigns.filter((c) => c.id === scope);
+  }, [campaigns, scope]);
+
+  const summary = useMemo(
+    () => aggregateBenchmark(filteredCampaigns, capabilities),
+    [filteredCampaigns, capabilities],
+  );
+
+  const sortedModels = useMemo(() => {
+    const metric = (row) => {
+      if (sortBy === "avgDay") return row.avgDay ?? -1;
+      if (sortBy === "compliance") return row.compliance ?? -1;
+      if (sortBy === "champions") return row.champions * 100 + row.finalists * 10 + (row.avgRank ?? 0);
+      return row.avgRank ?? -1;
+    };
+    return [...summary.models].sort((a, b) => metric(b) - metric(a) || b.matches - a.matches);
+  }, [summary.models, sortBy]);
+
+  const colors = useMemo(() => modelColorMap(summary.models), [summary.models]);
+
+  const scopeOptions = useMemo(() => {
+    const base = [
+      {value: "all", label: tr("전체 캠페인", "All campaigns")},
+      {value: "mixed", label: tr("혼합 매치만 (직접 대결)", "Mixed matches only (Head-to-head)")},
+    ];
+    if (campaigns.some((c) => c.persona === false)) {
+      base.push({value: "no_persona", label: tr("노페르소나 실험만", "No-persona runs only")});
+    }
+    for (const c of campaigns) {
+      base.push({value: c.id, label: campaignLabel(c)});
+    }
+    return base;
+  }, [campaigns]);
+
+  const h2hMatrix = useMemo(() => {
+    const modelKeys = sortedModels.map((m) => m.key);
+    const lookup = new Map();
+    for (const pair of summary.pairs) {
+      lookup.set(`${pair.a}\0${pair.b}`, {wins: pair.a_wins, losses: pair.b_wins, ties: pair.ties});
+      lookup.set(`${pair.b}\0${pair.a}`, {wins: pair.b_wins, losses: pair.a_wins, ties: pair.ties});
+    }
+    return {modelKeys, lookup};
+  }, [sortedModels, summary.pairs]);
+
+  const capabilityLeaders = useMemo(() => {
+    const leaders = {};
+    for (const cap of capabilities) {
+      let best = -1;
+      for (const row of sortedModels) {
+        const score = row.capabilityScores[cap.id]?.score;
+        if (score != null && score > best) best = score;
+      }
+      leaders[cap.id] = best;
+    }
+    return leaders;
+  }, [capabilities, sortedModels]);
+
+  if (!data && !error) {
+    return <main className="shell benchmark-page"><LoadingStatus /></main>;
+  }
+  if (error) {
+    return <main className="shell benchmark-page"><p className="benchmark-empty" role="status">{error}</p></main>;
+  }
+
+  return <main className="shell benchmark-page">
+    <header className="benchmark-header">
+      <div>
+        <h1>{tr("LLM 모델 벤치마크", "LLM Model Benchmark")}</h1>
+        <p>
+          {tr(
+            "완료된 데블스 플랜 플레이 기록에서 자동 집계한 에이전트 생존·추론·협상·규칙 준수 지표입니다. 모든 점수는 게임 엔진 판정 로그를 바탕으로 계산합니다.",
+            "Agent survival, reasoning, negotiation, and rule-compliance metrics aggregated automatically from completed Devil’s Plan match logs.",
+          )}
+        </p>
+      </div>
+      <div className="benchmark-controls">
+        <Selector
+          label={tr("집계 범위", "Scope")}
+          size="sm"
+          variant="secondary"
+          value={scope}
+          options={scopeOptions}
+          onChange={setScope}
+        />
+      </div>
+    </header>
+
+    <section className="benchmark-kpis" aria-label={tr("집계 요약", "Summary")}>
+      <div className="kpi-card">
+        <span>{tr("캠페인", "Campaigns")}</span>
+        <strong>{filteredCampaigns.length}</strong>
+      </div>
+      <div className="kpi-card">
+        <span>{tr("평가 모델", "Models")}</span>
+        <strong>{sortedModels.length}</strong>
+      </div>
+      <div className="kpi-card">
+        <span>{tr("완료 매치", "Matches")}</span>
+        <strong>{summary.totalMatches}</strong>
+      </div>
+      <div className="kpi-card">
+        <span>{tr("참가자-매치 표본", "Player-match samples")}</span>
+        <strong>{summary.totalEntries}</strong>
+      </div>
+    </section>
+
+    <div className="benchmark-tabs">
+      <TabList
+        role="tablist"
+        aria-label={tr("벤치마크 섹션", "Benchmark sections")}
+        size="sm"
+        value={tab}
+        onChange={setTab}
+      >
+        <Tab id="tab-leaderboard" value="leaderboard" label={tr("모델 리더보드", "Leaderboard")} panelId="benchmark-panel" />
+        <Tab id="tab-capabilities" value="capabilities" label={tr("영역별 역량", "Capabilities")} panelId="benchmark-panel" />
+        <Tab id="tab-campaigns" value="campaigns" label={tr("생존 추이 & 직접 대결", "Survival & Head-to-Head")} panelId="benchmark-panel" />
+      </TabList>
+      {tab === "leaderboard" && (
+        <Selector
+          label={tr("정렬 기준", "Sort by")}
+          size="sm"
+          variant="ghost"
+          value={sortBy}
+          options={[
+            {value: "avgRank", label: tr("평균 순위 백분위", "Avg rank percentile")},
+            {value: "avgDay", label: tr("평균 생존 일차", "Avg survival day")},
+            {value: "compliance", label: tr("규칙 준수율", "Rule compliance")},
+            {value: "champions", label: tr("우승 · 결승 진출", "Champions & finalists")},
+          ]}
+          onChange={setSortBy}
+        />
+      )}
+    </div>
+
+    <section id="benchmark-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="benchmark-panel">
+      {sortedModels.length === 0 ? (
+        <p className="benchmark-empty">{tr("선택한 조건에 해당하는 완료 기록이 아직 없습니다.", "No completed match logs match this filter yet.")}</p>
+      ) : tab === "leaderboard" ? (
+        <div className="benchmark-table-wrap">
+          <table className="benchmark-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>{tr("모델", "Model")}</th>
+                <th>{tr("좌석 / 매치", "Seats / Matches")}</th>
+                <th>{tr("우승 · 결승", "Wins / Finals")}</th>
+                <th>{tr("평균 생존", "Avg Day")}</th>
+                <th>{tr("평균 순위 백분위", "Avg Rank %")}</th>
+                <th>{tr("유배지 생존", "Exile Survival")}</th>
+                <th>{tr("규칙 준수율", "Compliance")}</th>
+                <th>{tr("친밀 / 신뢰", "Affinity / Trust")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedModels.map((row, index) => (
+                <tr key={row.key}>
+                  <td className="num rank-num">{index + 1}</td>
+                  <td>
+                    <div className="model-cell">
+                      <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
+                      <div>
+                        <strong>{row.model}</strong>
+                        <small>{[row.provider, row.effort].filter(Boolean).join(" · ") || "—"}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="num">{row.seats} / {row.matches}</td>
+                  <td className="num">
+                    {row.champions > 0 ? <span className="badge-win">{row.champions}</span> : "0"}
+                    {" · "}
+                    {row.finalists}
+                    {row.returned > 0 && <small className="return-tag"> +{row.returned}{tr("복귀", " ret")}</small>}
+                  </td>
+                  <td className="num">{row.avgDay != null ? `Day ${formatNum(row.avgDay)}` : "—"}</td>
+                  <td>
+                    <div className="bar-cell">
+                      <div className="bar-track">
+                        <div className="bar-fill" style={{width: `${row.avgRank ?? 0}%`, background: colors[row.key]}} />
+                      </div>
+                      <span className="num">{formatPct(row.avgRank)}</span>
+                    </div>
+                  </td>
+                  <td className="num">
+                    {formatPct(row.exileRate)}
+                    {row.exileMatches > 0 && <small> ({row.exileSurvived}/{row.exileMatches})</small>}
+                  </td>
+                  <td className="num">
+                    {formatPct(row.compliance)}
+                    {row.invalidActions > 0 && <small className="invalid-note"> (-{row.invalidActions})</small>}
+                  </td>
+                  <td className="num">
+                    {row.avgAffinity != null ? `${formatNum(row.avgAffinity, 0)} / ${formatNum(row.avgTrust, 0)}` : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="benchmark-footnote">
+            {tr(
+              "평균 순위 백분위는 매치 1위 = 100%, 최하위 = 0% 기준 정규화 평균입니다. 규칙 준수율은 유효 행동 ÷ (유효 행동 + 형식·규칙 오류) 비율입니다.",
+              "Avg Rank % normalizes each match from 100% (1st) to 0% (last). Rule compliance is valid actions / (valid + invalid actions).",
+            )}
+          </p>
+        </div>
+      ) : tab === "capabilities" ? (
+        <div className="capability-grid">
+          {capabilities.map((cap) => {
+            const label = en ? cap.en : cap.ko;
+            const best = capabilityLeaders[cap.id];
+            return (
+              <article key={cap.id} className="capability-card">
+                <h2>{label}</h2>
+                <ol className="capability-bars">
+                  {sortedModels.map((row) => {
+                    const stat = row.capabilityScores[cap.id];
+                    const isBest = stat?.score != null && stat.score === best && sortedModels.length > 1;
+                    return (
+                      <li key={row.key} className={isBest ? "is-leader" : undefined}>
+                        <div className="cap-row-head">
+                          <span className="cap-model">
+                            <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
+                            {row.key}
+                          </span>
+                          <span className="num">
+                            {formatPct(stat?.score)}
+                            <small> (n={stat?.count ?? 0})</small>
+                          </span>
+                        </div>
+                        <div className="bar-track">
+                          <div
+                            className="bar-fill"
+                            style={{width: `${stat?.score ?? 0}%`, background: colors[row.key]}}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="survival-section">
+          {summary.pairs.length > 0 && (
+            <section className="h2h-block">
+              <h2>{tr("직접 대결 상대 전적 (같은 매치 순위 비교)", "Head-to-Head Matchup Matrix")}</h2>
+              <p className="section-note">
+                {tr(
+                  "혼합 매치에서 행 모델이 열 모델보다 높은 순위를 기록한 비율입니다 (승-패).",
+                  "Percentage of shared-match comparisons where the row model finished ahead of the column model (W-L).",
+                )}
+              </p>
+              <div className="benchmark-table-wrap">
+                <table className="benchmark-table h2h-table">
+                  <thead>
+                    <tr>
+                      <th>{tr("행 vs 열", "Row vs Col")}</th>
+                      {h2hMatrix.modelKeys.map((key) => <th key={key}>{key}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {h2hMatrix.modelKeys.map((rowKey) => (
+                      <tr key={rowKey}>
+                        <th scope="row">
+                          <span className="model-dot" style={{background: colors[rowKey]}} aria-hidden="true" />
+                          {rowKey}
+                        </th>
+                        {h2hMatrix.modelKeys.map((colKey) => {
+                          if (rowKey === colKey) return <td key={colKey} className="h2h-self">—</td>;
+                          const rec = h2hMatrix.lookup.get(`${rowKey}\0${colKey}`);
+                          if (!rec || rec.wins + rec.losses + rec.ties === 0) {
+                            return <td key={colKey} className="num">—</td>;
+                          }
+                          const decided = rec.wins + rec.losses;
+                          const pct = decided ? (100 * rec.wins) / decided : 50;
+                          const tone = pct >= 55 ? "h2h-win" : pct <= 45 ? "h2h-loss" : "h2h-even";
+                          return (
+                            <td key={colKey} className={`num ${tone}`}>
+                              <strong>{pct.toFixed(0)}%</strong>
+                              <small>{rec.wins}-{rec.losses}{rec.ties ? `-${rec.ties}` : ""}</small>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          <section className="campaigns-survival">
+            <h2>{tr("캠페인별 일차 생존 추이", "Campaign Survival by Stage")}</h2>
+            {filteredCampaigns.map((campaign) => {
+              const stageList = campaign.survival_curve ?? [];
+              const maxPlayers = Math.max(1, ...stageList.map((s) => Object.values(s.counts).reduce((a, b) => a + b, 0)));
+              const campaignModels = [...new Set(stageList.flatMap((s) => Object.keys(s.counts)))].sort();
+              return (
+                <article key={campaign.id} className="campaign-card">
+                  <header className="campaign-card-head">
+                    <div>
+                      <h3>{campaignLabel(campaign)}</h3>
+                      <p>
+                        {campaign.champion
+                          ? tr(
+                              `우승: ${campaign.champion.player} (${campaign.champion.model_key})`,
+                              `Champion: ${campaign.champion.player} (${campaign.champion.model_key})`,
+                            )
+                          : tr("진행 중 / 결승 미완료", "In progress / Final incomplete")}
+                      </p>
+                    </div>
+                    <a className="campaign-replay-link" href={runHref(campaign.id, campaign.id)}>
+                      {tr("1일차 리플레이", "Watch Day 1")}
+                    </a>
+                  </header>
+
+                  <div className="legend-row">
+                    {campaignModels.map((key) => (
+                      <span key={key} className="legend-item">
+                        <span className="model-dot" style={{background: colors[key] ?? MODEL_COLORS[0]}} aria-hidden="true" />
+                        {key}
+                      </span>
+                    ))}
+                  </div>
+
+                  <ol className="survival-bars">
+                    {stageList.map((stage) => {
+                      const total = Object.values(stage.counts).reduce((a, b) => a + b, 0);
+                      return (
+                        <li key={stage.run_id}>
+                          <a className="stage-link" href={runHref(stage.run_id, campaign.id)}>
+                            {gameTitle(stage.game)}
+                          </a>
+                          <div className="stacked-track">
+                            <div className="stacked-fill" style={{width: `${(100 * total) / maxPlayers}%`}}>
+                              {campaignModels.map((key) => {
+                                const count = stage.counts[key] ?? 0;
+                                if (!count) return null;
+                                return (
+                                  <span
+                                    key={key}
+                                    className="stacked-segment"
+                                    style={{
+                                      width: `${(100 * count) / total}%`,
+                                      background: colors[key] ?? MODEL_COLORS[0],
+                                    }}
+                                    title={`${key}: ${count}`}
+                                  >
+                                    {count}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          <span className="num stage-total">{total}{tr("명", "")}</span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </article>
+              );
+            })}
+          </section>
+        </div>
+      )}
+    </section>
+  </main>;
+}

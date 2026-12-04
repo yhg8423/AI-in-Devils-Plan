@@ -13,10 +13,17 @@ export const infoPages = {
   contribute: {label: tr("기여하기", "Contribute"), html: tr(contribute, contributeEn)},
 };
 
+const navItems = [
+  ["about", infoPages.about.label],
+  ["how", infoPages.how.label],
+  ["benchmark", tr("벤치마크", "Benchmark")],
+  ["contribute", infoPages.contribute.label],
+];
+
 export function InfoNav({currentPage, className = "mast-nav", label = tr("사이트 메뉴", "Site navigation")}) {
   return <nav className={className} aria-label={label}>
-    {Object.entries(infoPages).map(([key, {label}]) => <a key={key} href={href(`/?page=${key}`)}
-      aria-current={currentPage === key ? "page" : undefined}>{label}</a>)}
+    {navItems.map(([key, itemLabel]) => <a key={key} href={href(`/?page=${key}`)}
+      aria-current={currentPage === key ? "page" : undefined}>{itemLabel}</a>)}
   </nav>;
 }
 

@@ -10,6 +10,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from .benchmark import benchmark_report
 from .spectator import ASSETS, PLAY_RESULTS, UI, case_catalog, find_matches, next_match, read_match
 
 
@@ -36,6 +37,7 @@ def write_replays(replay_dir: Path) -> None:
     images = replay_dir / "images"
     images.mkdir()
     write_json(replay_dir / "cases.json", case_catalog(PLAY_RESULTS))
+    write_json(replay_dir / "benchmark.json", benchmark_report(PLAY_RESULTS))
     logs = find_matches(PLAY_RESULTS)
     for run_id, log in logs.items():
         run_dir = replay_dir / run_id

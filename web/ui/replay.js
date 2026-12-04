@@ -253,6 +253,10 @@ export function fetchCases(signal) {
   return getJSON(staticBuild ? "/replays/cases.json" : "/api/cases", signal);
 }
 
+export function fetchBenchmark(signal) {
+  return getJSON(staticBuild ? "/replays/benchmark.json" : "/api/benchmark", signal);
+}
+
 async function fetchMatch(id, signal) {
   if (!staticBuild) return getJSON(`/api/match?run=${encodeURIComponent(id)}${en ? "&lang=en" : ""}`, signal);
 
