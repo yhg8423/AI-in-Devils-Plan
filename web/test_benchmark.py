@@ -98,6 +98,42 @@ class BenchmarkTest(unittest.TestCase):
                     "pieces": {"P02": 1, "P03": 0},
                 },
             ])
+            # Single-model campaign should be excluded from benchmark comparisons.
+            single_main = root / "matches/all-single/day1-main/events.jsonl"
+            single_prison = root / "matches/all-single/day1-prison/events.jsonl"
+            write_log(single_main, [
+                {
+                    "type": "match",
+                    "game": DAY_ONE_MAIN,
+                    "players": ["P01", "P02"],
+                    "seed": 1,
+                    "pieces": {"P01": 1, "P02": 1},
+                    "model": "gpt-6-luna",
+                    "effort": "medium",
+                    "provider": "codex",
+                    "model_players": ["P01", "P02"],
+                    "model_turn_limit": 2000,
+                    "allow_review": True,
+                },
+                {"type": "result", "ranking": ["P01", "P02"], "living": ["P01"], "prison": ["P02"], "eliminated": [], "pieces": {"P01": 2, "P02": 1}},
+            ])
+            write_log(single_prison, [
+                {
+                    "type": "match",
+                    "game": DAY_ONE_PRISON,
+                    "players": ["P02"],
+                    "seed": 1,
+                    "pieces": {"P02": 1},
+                    "model": "gpt-6-luna",
+                    "effort": "medium",
+                    "provider": "codex",
+                    "from_main": str(single_main),
+                    "model_players": ["P02"],
+                    "model_turn_limit": 2000,
+                    "allow_review": True,
+                },
+                {"type": "result", "ranking": ["P02"], "eliminated": ["P02"], "pieces": {"P02": 0}},
+            ])
 
             report = benchmark_report(root)
             self.assertEqual(len(report["capabilities"]), 5)

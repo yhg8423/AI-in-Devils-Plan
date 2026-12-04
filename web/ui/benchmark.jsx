@@ -177,10 +177,7 @@ function modelColorMap(models) {
 
 function campaignLabel(campaign) {
   const base = caseTitle(campaign);
-  const tags = [];
-  if (campaign.mixed) tags.push(tr("혼합", "Mixed"));
-  if (campaign.persona === false) tags.push(tr("노페르소나", "No persona"));
-  return tags.length ? `${base} (${tags.join(" · ")})` : base;
+  return campaign.persona === false ? `${base} (${tr("노페르소나", "No persona")})` : base;
 }
 
 export function BenchmarkPage() {
@@ -209,7 +206,6 @@ export function BenchmarkPage() {
 
   const filteredCampaigns = useMemo(() => {
     if (scope === "all") return campaigns;
-    if (scope === "mixed") return campaigns.filter((c) => c.mixed);
     if (scope === "no_persona") return campaigns.filter((c) => c.persona === false);
     return campaigns.filter((c) => c.id === scope);
   }, [campaigns, scope]);
@@ -233,8 +229,7 @@ export function BenchmarkPage() {
 
   const scopeOptions = useMemo(() => {
     const base = [
-      {value: "all", label: tr("전체 캠페인", "All campaigns")},
-      {value: "mixed", label: tr("혼합 매치만 (직접 대결)", "Mixed matches only (Head-to-head)")},
+      {value: "all", label: tr("전체 혼합 캠페인", "All mixed campaigns")},
     ];
     if (campaigns.some((c) => c.persona === false)) {
       base.push({value: "no_persona", label: tr("노페르소나 실험만", "No-persona runs only")});
@@ -281,8 +276,8 @@ export function BenchmarkPage() {
         <h1>{tr("LLM 모델 벤치마크", "LLM Model Benchmark")}</h1>
         <p>
           {tr(
-            "완료된 데블스 플랜 플레이 기록에서 자동 집계한 에이전트 생존·추론·협상·규칙 준수 지표입니다. 모든 점수는 게임 엔진 판정 로그를 바탕으로 계산합니다.",
-            "Agent survival, reasoning, negotiation, and rule-compliance metrics aggregated automatically from completed Devil’s Plan match logs.",
+            "서로 다른 모델이 같은 판에서 직접 맞붙은 혼합 캠페인 기록만 집계합니다. 단일 모델 캠페인은 모델 간 우열을 가릴 수 없어 제외합니다.",
+            "Aggregated exclusively from mixed-model campaigns where multiple models compete head-to-head in the same match. Single-model runs are excluded.",
           )}
         </p>
       </div>

@@ -250,6 +250,8 @@ def benchmark_report(root: Path) -> dict:
 
         distinct_models = {info["key"] for info in roster_models.values()}
         mixed = len(distinct_models) > 1
+        if not mixed:
+            continue
         persona = opening_header.get("persona", True) is not False
 
         entries = []
