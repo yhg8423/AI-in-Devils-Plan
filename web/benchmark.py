@@ -255,9 +255,13 @@ def benchmark_report(root: Path) -> dict:
 
         entries = []
         survival_curve = []
+        flow_days: dict[int, dict] = {}
+        flow_exiles: list[dict] = []
+        flow_final: dict | None = None
         h2h: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0, 0])  # [a_wins, b_wins, ties]
         player_max_day: dict[str, int] = {player: 1 for player in roster_models}
         exile_returnee: str | None = None
+        exile_return_info: dict | None = None
         champion: dict | None = None
         finalists: list[dict] = []
 
@@ -295,6 +299,11 @@ def benchmark_report(root: Path) -> dict:
                 champion = {"player": winner, "model_key": _player_model_info(header, winner)["key"]}
             if stage == "유배지 매치 8" and winner in live_players:
                 exile_returnee = winner
+                exile_return_info = {
+                    "player": winner,
+                    "model_key": _player_model_info(header, winner)["key"],
+                    "run_id": run_id,
+                }
 
             incoming_affinity: dict[str, list[int]] = defaultdict(list)
             incoming_trust: dict[str, list[int]] = defaultdict(list)
@@ -386,6 +395,57 @@ def benchmark_report(root: Path) -> dict:
                     "eliminated": dict(stage_eliminated),
                 })
 
+            # Populate 3-lane flow data (Main/Living, Prison, Exile, Final)
+            def count_models(subset):
+                return dict(Counter(player_keys[p] for p in subset if p in player_keys))
+
+            if is_exile:
+                exile_surv = [p for p in live_players if (p == winner if stage == "유배지 매치 8" else p in survivors_set or p not in eliminated_set)]
+                exile_elim = [p for p in live_players if p not in set(exile_surv)]
+                flow_exiles.append({
+                    "stage": stage,
+                    "game": game,
+                    "run_id": run_id,
+                    "players": dict(stage_counts),
+                    "survived": count_models(exile_surv),
+                    "eliminated": count_models(exile_elim),
+                })
+            elif stage.endswith("메인 매치") and stage in STAGE_DAY:
+                day_num = STAGE_DAY[stage]
+                living_players = [p for p in (result.get("living") or ()) if p in player_keys]
+                prison_players = [p for p in (result.get("prison") or ()) if p in player_keys]
+                elim_players = [p for p in live_players if p in eliminated_set]
+                if not living_players and not prison_players:
+                    living_players = [p for p in live_players if p not in eliminated_set]
+                flow_days.setdefault(day_num, {"day": day_num})["main"] = {
+                    "stage": stage,
+                    "game": game,
+                    "run_id": run_id,
+                    "players": dict(stage_counts),
+                    "to_living": count_models(living_players),
+                    "to_prison": count_models(prison_players),
+                    "to_exile": count_models(elim_players),
+                }
+            elif stage.endswith("감옥 매치") and stage in STAGE_DAY:
+                day_num = STAGE_DAY[stage]
+                elim_players = [p for p in live_players if p in eliminated_set]
+                surv_players = [p for p in live_players if p not in eliminated_set]
+                flow_days.setdefault(day_num, {"day": day_num})["prison"] = {
+                    "stage": stage,
+                    "game": game,
+                    "run_id": run_id,
+                    "players": dict(stage_counts),
+                    "survived": count_models(surv_players),
+                    "to_exile": count_models(elim_players),
+                }
+            elif stage == "7일차 결승 1경기":
+                flow_final = {
+                    "stage": stage,
+                    "game": game,
+                    "run_id": run_id,
+                    "players": dict(stage_counts),
+                }
+
             # Head-to-head pairwise comparisons for mixed matches
             if len(set(player_keys.values())) > 1:
                 for i, p1 in enumerate(live_players):
@@ -432,6 +492,12 @@ def benchmark_report(root: Path) -> dict:
             "finalists": finalists,
             "seats": seat_summary,
             "survival_curve": survival_curve,
+            "flow": {
+                "days": [flow_days[d] for d in sorted(flow_days)],
+                "exiles": flow_exiles,
+                "exile_return": exile_return_info,
+                "final": flow_final,
+            },
             "entries": entries,
             "pairs": [
                 {"a": a, "b": b, "a_wins": vals[0], "b_wins": vals[1], "ties": vals[2]}

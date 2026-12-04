@@ -199,158 +199,380 @@ function campaignLabel(campaign) {
   return campaign.persona === false ? `${base} (${tr("노페르소나", "No persona")})` : base;
 }
 
+function sankeyPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
+  const cx = (x0 + x1) / 2;
+  return `M ${x0} ${y0Top} C ${cx} ${y0Top}, ${cx} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${cx} ${y1Bot}, ${cx} ${y0Bot}, ${x0} ${y0Bot} Z`;
+}
+
+function dropPath(x0, y0Top, y0Bot, dx, dropDy) {
+  const h = Math.max(4, y0Bot - y0Top);
+  const endX = x0 + dx;
+  const endY = y0Bot + dropDy;
+  const cx = x0 + dx * 0.55;
+  return {
+    endX,
+    endY,
+    d: `M ${x0} ${y0Top} C ${cx} ${y0Top}, ${endX - 4} ${endY - h - 8}, ${endX} ${endY - h} L ${endX} ${endY} C ${endX - 6} ${endY - 8}, ${cx - 4} ${y0Bot}, ${x0} ${y0Bot} Z`,
+  };
+}
+
 function SurvivalSankey({campaign, colors}) {
   const [hovered, setHovered] = useState(null);
+  const flow = campaign.flow;
+  const days = flow?.days ?? [];
+  const exiles = flow?.exiles ?? [];
   const stageList = campaign.survival_curve ?? [];
 
-  // Build day-by-day mainline columns (Day 1..6 Main, Final 1, Champion)
-  const columns = useMemo(() => {
-    const cols = [];
-    for (const stage of stageList) {
-      if (stage.stage.endsWith("메인 매치")) {
-        const dayNum = stage.stage.match(/^(\d+)일차/)?.[1];
-        cols.push({
-          key: stage.run_id,
-          label: dayNum ? tr(`${dayNum}일차`, `Day ${dayNum}`) : stage.stage,
-          game: stage.game,
-          runId: stage.run_id,
-          counts: stage.counts,
-        });
-      } else if (stage.stage === "7일차 결승 1경기") {
-        cols.push({
-          key: stage.run_id,
-          label: tr("결승", "Final"),
-          game: stage.game,
-          runId: stage.run_id,
-          counts: stage.counts,
-        });
-      }
-    }
-    if (campaign.champion) {
-      const lastFinal = [...stageList].reverse().find((s) => s.stage.startsWith("7일차 결승"));
-      cols.push({
-        key: "champion",
-        label: tr("우승", "Winner"),
-        game: `${campaign.champion.player} (${campaign.champion.model_key})`,
-        runId: lastFinal?.run_id ?? campaign.id,
-        counts: {[campaign.champion.model_key]: 1},
-        isChampion: true,
-      });
-    }
-    return cols;
-  }, [stageList, campaign.champion, campaign.id]);
-
   const campaignModels = useMemo(() => {
-    const first = columns[0]?.counts ?? {};
-    const allKeys = [...new Set(columns.flatMap((c) => Object.keys(c.counts)))];
-    return allKeys.sort((a, b) => (first[b] ?? 0) - (first[a] ?? 0) || a.localeCompare(b));
-  }, [columns]);
+    const first = days[0]?.main?.players ?? {};
+    const allKeys = new Set();
+    for (const d of days) {
+      Object.keys(d.main?.players ?? {}).forEach((k) => allKeys.add(k));
+      Object.keys(d.prison?.players ?? {}).forEach((k) => allKeys.add(k));
+    }
+    for (const ex of exiles) {
+      Object.keys(ex.players ?? {}).forEach((k) => allKeys.add(k));
+    }
+    return [...allKeys].sort((a, b) => (first[b] ?? 0) - (first[a] ?? 0) || a.localeCompare(b));
+  }, [days, exiles]);
 
-  if (columns.length === 0) return null;
+  if (days.length === 0) return null;
 
-  const width = 940;
-  const height = 310;
-  const padX = 36;
-  const topY = 44;
-  const flowHeight = 196;
-  const nodeW = 16;
-  const nodeGap = 5;
-  const maxPlayers = Math.max(1, ...columns.map((c) => Object.values(c.counts).reduce((a, b) => a + b, 0)));
-  const unitH = (flowHeight - Math.max(0, campaignModels.length - 1) * nodeGap) / maxPlayers;
-  const colStep = columns.length > 1 ? (width - padX * 2 - nodeW) / (columns.length - 1) : 0;
+  const hasFinal = Boolean(flow?.final);
+  const hasChampion = Boolean(campaign.champion);
+  const hasExiles = exiles.length > 0;
 
-  // Layout nodes per column
-  const positioned = columns.map((col, colIdx) => {
-    const x = padX + colIdx * colStep;
-    const total = Object.values(col.counts).reduce((a, b) => a + b, 0);
-    const activeModels = campaignModels.filter((k) => (col.counts[k] ?? 0) > 0);
-    const totalH = total * unitH + Math.max(0, activeModels.length - 1) * nodeGap;
-    let y = topY + (flowHeight - totalH) * 0.25;
+  const width = 1120;
+  const laneLabelW = 92;
+  const padRight = 38;
+  const nodeW = 14;
+  const nodeGap = 4;
+
+  // 3 vertical lanes: Main/Living (top), Prison (middle), Exile/Elimination (bottom)
+  const mainTop = 40;
+  const mainH = 165;
+  const prisonTop = 242;
+  const prisonH = 104;
+  const exileTop = 384;
+  const exileH = 74;
+  const height = hasExiles ? 506 : 396;
+
+  // Mainline column count: days + optional Final + optional Champion
+  const mainCols = days.length + (hasFinal ? 1 : 0) + (hasChampion ? 1 : 0);
+  const usableW = width - laneLabelW - padRight - nodeW;
+  const colStep = mainCols > 1 ? usableW / (mainCols - 1) : 0;
+  const mainX = (idx) => laneLabelW + idx * colStep;
+  const prisonX = (idx) => mainX(idx) + colStep * 0.5;
+
+  const maxMainPlayers = Math.max(1, ...days.map((d) => Object.values(d.main?.players ?? {}).reduce((a, b) => a + b, 0)));
+  const unitH = Math.min(11, (mainH - Math.max(0, campaignModels.length - 1) * nodeGap) / maxMainPlayers);
+
+  // Helper to lay out stacked model rects for a stage
+  const layoutColumn = (x, baseY, laneH, counts, align = "top") => {
+    const active = campaignModels.filter((k) => (counts?.[k] ?? 0) > 0);
+    const total = active.reduce((sum, k) => sum + counts[k], 0);
+    const totalH = active.reduce((sum, k) => sum + Math.max(6, counts[k] * unitH), 0) + Math.max(0, active.length - 1) * nodeGap;
+    let y = align === "center" ? baseY + Math.max(0, (laneH - totalH) / 2) : baseY;
     const nodes = {};
-    for (const key of activeModels) {
-      const count = col.counts[key];
-      const h = Math.max(8, count * unitH);
-      nodes[key] = {x, y, h, count};
+    for (const key of active) {
+      const count = counts[key];
+      const h = Math.max(6, count * unitH);
+      nodes[key] = {x, y, h, count, outUsed: 0, inUsed: 0};
       y += h + nodeGap;
     }
-    return {...col, x, total, nodes};
+    return {x, total, nodes};
+  };
+
+  // Build positioned nodes for Main, Prison, Final, Champion, Exile
+  const mainNodes = [];
+  const prisonNodes = [];
+  const allHeaders = [];
+
+  days.forEach((d, idx) => {
+    const mx = mainX(idx);
+    const mLayout = layoutColumn(mx, mainTop, mainH, d.main?.players ?? {}, "top");
+    mainNodes.push({day: d.day, meta: d.main, ...mLayout});
+    if (d.main) {
+      allHeaders.push({
+        key: `m-${d.day}`,
+        x: mx + nodeW / 2,
+        y: mainTop - 22,
+        title: tr(`${d.day}일차 메인`, `Day ${d.day} Main`),
+        sub: `${mLayout.total}${tr("명", "")}`,
+        runId: d.main.run_id,
+      });
+    }
+    if (d.prison) {
+      const px = prisonX(idx);
+      const pLayout = layoutColumn(px, prisonTop, prisonH, d.prison.players ?? {}, "top");
+      prisonNodes.push({day: d.day, idx, meta: d.prison, ...pLayout});
+      allHeaders.push({
+        key: `p-${d.day}`,
+        x: px + nodeW / 2,
+        y: prisonTop - 20,
+        title: tr(`${d.day}일차 감옥`, `Day ${d.day} Prison`),
+        sub: `${pLayout.total}${tr("명", "")}`,
+        runId: d.prison.run_id,
+      });
+    } else {
+      prisonNodes.push(null);
+    }
   });
 
-  // Build flow ribbons + elimination drop-offs + exile return inflows
-  const ribbons = [];
-  const dropOffs = [];
-  const inflows = [];
+  let finalNode = null;
+  if (hasFinal) {
+    const fx = mainX(days.length);
+    const fLayout = layoutColumn(fx, mainTop, mainH, flow.final.players ?? {}, "top");
+    finalNode = {meta: flow.final, ...fLayout};
+    allHeaders.push({
+      key: "final",
+      x: fx + nodeW / 2,
+      y: mainTop - 22,
+      title: tr("결승", "Final"),
+      sub: `${fLayout.total}${tr("명", "")}`,
+      runId: flow.final.run_id,
+    });
+  }
 
-  for (let i = 0; i < positioned.length - 1; i++) {
-    const left = positioned[i];
-    const right = positioned[i + 1];
-    const x0 = left.x + nodeW;
-    const x1 = right.x;
-    const cx = (x0 + x1) / 2;
+  let champNode = null;
+  if (hasChampion) {
+    const cx = mainX(days.length + (hasFinal ? 1 : 0));
+    const lastFinal = [...stageList].reverse().find((s) => s.stage.startsWith("7일차 결승"));
+    const cLayout = layoutColumn(cx, mainTop, mainH, {[campaign.champion.model_key]: 1}, "top");
+    champNode = {meta: {run_id: lastFinal?.run_id ?? campaign.id}, ...cLayout};
+    allHeaders.push({
+      key: "champion",
+      x: cx + nodeW / 2,
+      y: mainTop - 22,
+      title: tr("우승", "Winner"),
+      sub: campaign.champion.player,
+      runId: lastFinal?.run_id ?? campaign.id,
+    });
+  }
+
+  // Exile lane positioned cleanly across Day 1..5 span
+  const exileNodes = [];
+  if (hasExiles) {
+    const exStart = mainX(0) + colStep * 0.45;
+    const exEnd = days.length >= 6 ? mainX(5) - colStep * 0.35 : mainX(days.length - 1);
+    const exStep = exiles.length > 1 ? (exEnd - exStart) / (exiles.length - 1) : 0;
+    exiles.forEach((ex, i) => {
+      const exX = exStart + i * exStep;
+      const eLayout = layoutColumn(exX, exileTop, exileH, ex.players ?? {}, "top");
+      exileNodes.push({idx: i, meta: ex, ...eLayout});
+      const num = ex.stage.match(/(\d+)$/)?.[1] ?? String(i + 1);
+      allHeaders.push({
+        key: `ex-${i}`,
+        x: exX + nodeW / 2,
+        y: exileTop - 18,
+        title: tr(`유배${num}`, `Ex${num}`),
+        sub: `${eLayout.total}${tr("명", "")}`,
+        runId: ex.run_id,
+      });
+    });
+  }
+
+  // Slice allocator helpers so ribbons never overlap inside a node
+  const takeOut = (node, count) => {
+    const slice = (node.h * Math.min(count, node.count - node.outUsed)) / node.count;
+    const top = node.y + (node.h * node.outUsed) / node.count;
+    node.outUsed += count;
+    return [top, top + slice];
+  };
+  const takeIn = (node, count) => {
+    const slice = (node.h * Math.min(count, node.count - node.inUsed)) / node.count;
+    const top = node.y + (node.h * node.inUsed) / node.count;
+    node.inUsed += count;
+    return [top, top + slice];
+  };
+
+  const ribbons = [];
+  const drops = [];
+
+  // 1) Main -> Next Main (Living Wing), Main -> Prison, Main -> Elimination/Exile
+  // 2) Prison -> Next Main (Prison survival), Prison -> Elimination/Exile
+  for (let i = 0; i < mainNodes.length; i++) {
+    const curMain = mainNodes[i];
+    const curPrison = prisonNodes[i];
+    const nextMain = mainNodes[i + 1] ?? finalNode;
+    const nextLabel = mainNodes[i + 1] ? tr(`${mainNodes[i + 1].day}일차 메인`, `Day ${mainNodes[i + 1].day} Main`) : tr("결승", "Final");
 
     for (const key of campaignModels) {
-      const src = left.nodes[key];
-      const dst = right.nodes[key];
-      const srcCount = src?.count ?? 0;
-      const dstCount = dst?.count ?? 0;
-      const carried = Math.min(srcCount, dstCount);
+      const mNode = curMain.nodes[key];
+      if (!mNode) continue;
 
-      if (carried > 0 && src && dst) {
-        const srcH = (src.h * carried) / srcCount;
-        const dstH = (dst.h * carried) / dstCount;
-        const y0Top = src.y;
-        const y0Bot = src.y + srcH;
-        const y1Top = dst.y;
-        const y1Bot = dst.y + dstH;
+      // Living wing straight across
+      const living = curMain.meta?.to_living?.[key] ?? 0;
+      if (living > 0 && nextMain?.nodes[key]) {
+        const [y0t, y0b] = takeOut(mNode, living);
+        const [y1t, y1b] = takeIn(nextMain.nodes[key], living);
         ribbons.push({
-          id: `${i}-${key}`,
+          id: `liv-${i}-${key}`,
           key,
-          count: carried,
-          from: left.label,
-          to: right.label,
-          d: `M ${x0} ${y0Top} C ${cx} ${y0Top}, ${cx} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${cx} ${y1Bot}, ${cx} ${y0Bot}, ${x0} ${y0Bot} Z`,
+          kind: "living",
+          d: sankeyPath(mNode.x + nodeW, y0t, y0b, nextMain.nodes[key].x, y1t, y1b),
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 → 생활동 → ${nextLabel}`, `Day ${curMain.day} Main → Living → ${nextLabel}`)} (${living}${tr("명", "")})`,
         });
       }
 
-      // Elimination branch curving downward
-      const dropped = srcCount - carried;
-      if (dropped > 0 && src) {
-        const y0Top = src.y + (src.h * carried) / srcCount;
-        const y0Bot = src.y + src.h;
-        const dropH = Math.max(5, y0Bot - y0Top);
-        const endX = x0 + Math.min(46, (x1 - x0) * 0.42);
-        const endY = topY + flowHeight + 28;
-        const ctrlX = x0 + (endX - x0) * 0.55;
-        dropOffs.push({
-          id: `drop-${i}-${key}`,
+      // Down to Prison
+      const toPrison = curMain.meta?.to_prison?.[key] ?? 0;
+      if (toPrison > 0 && curPrison?.nodes[key]) {
+        const [y0t, y0b] = takeOut(mNode, toPrison);
+        const [y1t, y1b] = takeIn(curPrison.nodes[key], toPrison);
+        ribbons.push({
+          id: `pri-${i}-${key}`,
           key,
-          dropped,
-          endX,
-          endY,
-          d: `M ${x0} ${y0Top} C ${ctrlX} ${y0Top}, ${endX - 4} ${endY - dropH - 12}, ${endX} ${endY - dropH} L ${endX} ${endY} C ${endX - 8} ${endY - 12}, ${ctrlX - 6} ${y0Bot}, ${x0} ${y0Bot} Z`,
+          kind: "prison",
+          d: sankeyPath(mNode.x + nodeW, y0t, y0b, curPrison.nodes[key].x, y1t, y1b),
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 → 감옥동`, `Day ${curMain.day} Main → Prison`)} (${toPrison}${tr("명", "")})`,
         });
       }
 
-      // Exile returnee inflow (e.g. Day 6)
-      const gained = dstCount - carried;
-      if (gained > 0 && dst) {
-        const y1Top = dst.y + (dst.h * carried) / dstCount;
-        const y1Bot = dst.y + dst.h;
-        const gainH = Math.max(6, y1Bot - y1Top);
-        const startX = x1 - Math.min(48, (x1 - x0) * 0.44);
-        const startY = topY + flowHeight + 34;
-        const ctrlX = startX + (x1 - startX) * 0.45;
-        inflows.push({
-          id: `ret-${i}-${key}`,
+      // Main elimination drop
+      const toExile = curMain.meta?.to_exile?.[key] ?? 0;
+      if (toExile > 0) {
+        const [y0t, y0b] = takeOut(mNode, toExile);
+        const drop = dropPath(mNode.x + nodeW, y0t, y0b, 26, 26);
+        drops.push({
+          id: `melim-${i}-${key}`,
           key,
-          gained,
-          startX,
-          startY,
-          d: `M ${startX} ${startY - gainH} C ${ctrlX} ${startY - gainH}, ${ctrlX} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${ctrlX} ${y1Bot}, ${ctrlX} ${startY}, ${startX} ${startY} Z`,
+          count: toExile,
+          label: curMain.day <= 5 && hasExiles ? tr(`-${toExile} 유배`, `-${toExile} ex`) : `-${toExile}`,
+          ...drop,
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 탈락`, `Day ${curMain.day} Main eliminated`)} (${toExile}${tr("명", "")})`,
+        });
+      }
+    }
+
+    // Prison outgoing: survived -> next Main, eliminated -> drop to Exile
+    if (curPrison) {
+      for (const key of campaignModels) {
+        const pNode = curPrison.nodes[key];
+        if (!pNode) continue;
+
+        const surv = curPrison.meta?.survived?.[key] ?? 0;
+        if (surv > 0 && nextMain?.nodes[key]) {
+          const [y0t, y0b] = takeOut(pNode, surv);
+          const [y1t, y1b] = takeIn(nextMain.nodes[key], surv);
+          ribbons.push({
+            id: `psurv-${i}-${key}`,
+            key,
+            kind: "prison_survive",
+            d: sankeyPath(pNode.x + nodeW, y0t, y0b, nextMain.nodes[key].x, y1t, y1b),
+            tip: `${key}: ${tr(`${curPrison.day}일차 감옥 생존 → ${nextLabel}`, `Day ${curPrison.day} Prison survived → ${nextLabel}`)} (${surv}${tr("명", "")})`,
+          });
+        }
+
+        const elim = curPrison.meta?.to_exile?.[key] ?? 0;
+        if (elim > 0) {
+          const [y0t, y0b] = takeOut(pNode, elim);
+          const drop = dropPath(pNode.x + nodeW, y0t, y0b, 24, 24);
+          drops.push({
+            id: `pelim-${i}-${key}`,
+            key,
+            count: elim,
+            label: curPrison.day <= 5 && hasExiles ? tr(`-${elim} 유배`, `-${elim} ex`) : `-${elim}`,
+            ...drop,
+            tip: `${key}: ${tr(`${curPrison.day}일차 감옥 탈락`, `Day ${curPrison.day} Prison eliminated`)} (${elim}${tr("명", "")})`,
+          });
+        }
+      }
+    }
+  }
+
+  // Final -> Champion
+  if (finalNode && champNode && campaign.champion) {
+    const winKey = campaign.champion.model_key;
+    for (const key of campaignModels) {
+      const fNode = finalNode.nodes[key];
+      if (!fNode) continue;
+      if (key === winKey && champNode.nodes[winKey]) {
+        const [y0t, y0b] = takeOut(fNode, 1);
+        const [y1t, y1b] = takeIn(champNode.nodes[winKey], 1);
+        ribbons.push({
+          id: `win-${key}`,
+          key,
+          kind: "living",
+          d: sankeyPath(fNode.x + nodeW, y0t, y0b, champNode.nodes[winKey].x, y1t, y1b),
+          tip: `${key}: ${tr("결승 우승", "Final Champion")} (${campaign.champion.player})`,
+        });
+      }
+      const remaining = fNode.count - fNode.outUsed;
+      if (remaining > 0) {
+        const [y0t, y0b] = takeOut(fNode, remaining);
+        const drop = dropPath(fNode.x + nodeW, y0t, y0b, 24, 24);
+        drops.push({
+          id: `fdrop-${key}`,
+          key,
+          count: remaining,
+          label: tr("준우승", "2nd"),
+          ...drop,
+          tip: `${key}: ${tr("결승 준우승", "Final Runner-up")}`,
         });
       }
     }
   }
+
+  // Exile 1 -> 2 -> ... -> 8, and Exile 8 winner returning to Day 6 Main!
+  for (let i = 0; i < exileNodes.length; i++) {
+    const curEx = exileNodes[i];
+    const nextEx = exileNodes[i + 1];
+    for (const key of campaignModels) {
+      const eNode = curEx.nodes[key];
+      if (!eNode) continue;
+
+      const surv = curEx.meta?.survived?.[key] ?? 0;
+      if (surv > 0) {
+        if (nextEx?.nodes[key]) {
+          const [y0t, y0b] = takeOut(eNode, surv);
+          const [y1t, y1b] = takeIn(nextEx.nodes[key], surv);
+          ribbons.push({
+            id: `ex-${i}-${key}`,
+            key,
+            kind: "exile",
+            d: sankeyPath(eNode.x + nodeW, y0t, y0b, nextEx.nodes[key].x, y1t, y1b),
+            tip: `${key}: ${curEx.meta.stage} → ${nextEx.meta.stage} (${surv}${tr("명", "")})`,
+          });
+        } else if (i === exileNodes.length - 1 && flow?.exile_return?.model_key === key) {
+          const day6 = mainNodes.find((m) => m.day === 6);
+          if (day6?.nodes[key]) {
+            const [y0t, y0b] = takeOut(eNode, 1);
+            const [y1t, y1b] = takeIn(day6.nodes[key], 1);
+            ribbons.push({
+              id: `ex-return-${key}`,
+              key,
+              kind: "return",
+              d: sankeyPath(eNode.x + nodeW, y0t, y0b, day6.nodes[key].x, y1t, y1b),
+              tip: `${key}: ${tr(`유배지 최종 복귀 (${flow.exile_return.player}) → 6일차 메인`, `Exile Return (${flow.exile_return.player}) → Day 6 Main`)}`,
+            });
+          }
+        }
+      }
+
+      const elim = curEx.meta?.eliminated?.[key] ?? 0;
+      if (elim > 0) {
+        const [y0t, y0b] = takeOut(eNode, elim);
+        const drop = dropPath(eNode.x + nodeW, y0t, y0b, 20, 22);
+        drops.push({
+          id: `exelim-${i}-${key}`,
+          key,
+          count: elim,
+          label: `-${elim}`,
+          ...drop,
+          tip: `${key}: ${curEx.meta.stage} ${tr("최종 탈락", "eliminated")} (${elim}${tr("명", "")})`,
+        });
+      }
+    }
+  }
+
+  const allNodeGroups = [
+    ...mainNodes,
+    ...prisonNodes.filter(Boolean),
+    ...(finalNode ? [finalNode] : []),
+    ...(champNode ? [champNode] : []),
+    ...exileNodes,
+  ];
 
   return (
     <div className="sankey-wrap">
@@ -380,120 +602,109 @@ function SurvivalSankey({campaign, colors}) {
           className="sankey-svg"
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={tr("일차별 모델 생존 흐름도", "Model survival flow chart by day")}
+          aria-label={tr("생활동·감옥동·유배지 모델 생존 흐름도", "Living Wing, Prison Wing, and Exile model survival flow")}
         >
+          {/* Lane guides & labels */}
+          <line x1={8} y1={prisonTop - 32} x2={width - 8} y2={prisonTop - 32} className="sankey-lane-divider" />
+          {hasExiles && (
+            <line x1={8} y1={exileTop - 30} x2={width - 8} y2={exileTop - 30} className="sankey-lane-divider" />
+          )}
+          <text x={12} y={mainTop + 14} className="sankey-lane-label">{tr("생활동 · 메인", "Living / Main")}</text>
+          <text x={12} y={prisonTop + 14} className="sankey-lane-label">{tr("감옥동", "Prison Wing")}</text>
+          {hasExiles && (
+            <text x={12} y={exileTop + 14} className="sankey-lane-label">{tr("유배지 · 탈락", "Exile / Out")}</text>
+          )}
+
           {/* Elimination drop-off branches */}
-          {dropOffs.map((drop) => {
+          {drops.map((drop) => {
             const dim = hovered && hovered !== drop.key;
             return (
               <g key={drop.id} className={dim ? "sankey-dim" : undefined}>
                 <path d={drop.d} fill={colors[drop.key] ?? MODEL_COLORS[0]} fillOpacity={0.22}>
-                  <title>{`${drop.key}: -${drop.dropped}${tr("명 탈락", " eliminated")}`}</title>
+                  <title>{drop.tip}</title>
                 </path>
-                <text x={drop.endX} y={drop.endY + 13} textAnchor="middle" className="sankey-drop-label">
-                  -{drop.dropped}
+                <text x={drop.endX + 2} y={drop.endY + 11} textAnchor="middle" className="sankey-drop-label">
+                  {drop.label}
                 </text>
               </g>
             );
           })}
 
-          {/* Exile returnee inflow branches */}
-          {inflows.map((flow) => {
-            const dim = hovered && hovered !== flow.key;
-            return (
-              <g key={flow.id} className={dim ? "sankey-dim" : undefined}>
-                <path
-                  d={flow.d}
-                  fill={colors[flow.key] ?? MODEL_COLORS[0]}
-                  fillOpacity={0.55}
-                  stroke={colors[flow.key] ?? MODEL_COLORS[0]}
-                  strokeDasharray="3 2"
-                >
-                  <title>{`${flow.key}: +${flow.gained} ${tr("유배지 복귀", "exile return")}`}</title>
-                </path>
-                <text x={flow.startX} y={flow.startY + 13} textAnchor="middle" className="sankey-return-label">
-                  +{flow.gained} {tr("복귀", "ret")}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Main survival flow ribbons */}
+          {/* Flow ribbons */}
           {ribbons.map((ribbon) => {
             const active = hovered === ribbon.key;
             const dim = hovered && !active;
+            const baseOpacity = ribbon.kind === "return" ? 0.62 : ribbon.kind === "living" ? 0.42 : 0.3;
             return (
               <path
                 key={ribbon.id}
                 d={ribbon.d}
                 fill={colors[ribbon.key] ?? MODEL_COLORS[0]}
-                fillOpacity={active ? 0.62 : dim ? 0.08 : 0.36}
+                fillOpacity={active ? 0.7 : dim ? 0.06 : baseOpacity}
+                stroke={ribbon.kind === "return" ? colors[ribbon.key] ?? MODEL_COLORS[0] : "none"}
+                strokeDasharray={ribbon.kind === "return" ? "4 2" : undefined}
                 className="sankey-ribbon"
                 onMouseEnter={() => setHovered(ribbon.key)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <title>{`${ribbon.key}: ${ribbon.from} → ${ribbon.to} (${ribbon.count}${tr("명", "")})`}</title>
+                <title>{ribbon.tip}</title>
               </path>
             );
           })}
 
-          {/* Stage columns & model nodes */}
-          {positioned.map((col) => (
-            <g key={col.key}>
-              <a href={runHref(col.runId, campaign.id)} className="sankey-col-link">
-                <text x={col.x + nodeW / 2} y={18} textAnchor="middle" className="sankey-col-title">
-                  {col.label}
-                </text>
-                <text x={col.x + nodeW / 2} y={33} textAnchor="middle" className="sankey-col-sub">
-                  {col.isChampion ? campaign.champion?.player : `${col.total}${tr("명", "")}`}
-                </text>
-              </a>
-              {Object.entries(col.nodes).map(([key, node]) => {
-                const dim = hovered && hovered !== key;
-                return (
-                  <g
-                    key={key}
-                    className={dim ? "sankey-dim" : undefined}
-                    onMouseEnter={() => setHovered(key)}
-                    onMouseLeave={() => setHovered(null)}
-                  >
-                    <rect
-                      x={node.x}
-                      y={node.y}
-                      width={nodeW}
-                      height={node.h}
-                      fill={colors[key] ?? MODEL_COLORS[0]}
-                      stroke="#10161e"
-                      strokeWidth="1"
-                    >
-                      <title>{`${col.label} · ${key}: ${node.count}${tr("명", "")}`}</title>
-                    </rect>
-                    {node.h >= 12 && (
-                      <text
-                        x={node.x + nodeW / 2}
-                        y={node.y + node.h / 2 + 4}
-                        textAnchor="middle"
-                        className="sankey-node-count"
-                      >
-                        {node.count}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
+          {/* Stage headers */}
+          {allHeaders.map((hdr) => (
+            <a key={hdr.key} href={runHref(hdr.runId, campaign.id)} className="sankey-col-link">
+              <text x={hdr.x} y={hdr.y} textAnchor="middle" className="sankey-col-title">{hdr.title}</text>
+              <text x={hdr.x} y={hdr.y + 13} textAnchor="middle" className="sankey-col-sub">{hdr.sub}</text>
+            </a>
           ))}
+
+          {/* Model nodes */}
+          {allNodeGroups.map((group, gIdx) =>
+            Object.entries(group.nodes).map(([key, node]) => {
+              const dim = hovered && hovered !== key;
+              return (
+                <g
+                  key={`${gIdx}-${key}`}
+                  className={dim ? "sankey-dim" : undefined}
+                  onMouseEnter={() => setHovered(key)}
+                  onMouseLeave={() => setHovered(null)}
+                >
+                  <rect
+                    x={node.x}
+                    y={node.y}
+                    width={nodeW}
+                    height={node.h}
+                    fill={colors[key] ?? MODEL_COLORS[0]}
+                    stroke="#10161e"
+                    strokeWidth="1"
+                  >
+                    <title>{`${key}: ${node.count}${tr("명", "")}`}</title>
+                  </rect>
+                  {node.h >= 12 && (
+                    <text
+                      x={node.x + nodeW / 2}
+                      y={node.y + node.h / 2 + 4}
+                      textAnchor="middle"
+                      className="sankey-node-count"
+                    >
+                      {node.count}
+                    </text>
+                  )}
+                </g>
+              );
+            }),
+          )}
         </svg>
       </div>
 
-      {/* Quick replay links for all stages (including Prison matches) */}
-      <div className="stage-chip-row">
-        {stageList.map((stage) => (
-          <a key={stage.run_id} className="stage-chip" href={runHref(stage.run_id, campaign.id)}>
-            {gameTitle(stage.game)}
-          </a>
-        ))}
-      </div>
+      <p className="sankey-hint">
+        {tr(
+          "위쪽 레인은 메인 매치·생활동, 가운데 레인은 감옥동, 아래쪽 레인은 유배지·탈락 흐름입니다. 점선 흐름은 유배지 최종 복귀자의 6일차 합류를 뜻합니다. 각 스테이지 제목을 클릭하면 해당 리플레이로 이동합니다.",
+          "Top lane: Main Match & Living Wing · Middle lane: Prison Wing · Bottom lane: Exile & Eliminations. The dashed ribbon shows the Exile winner returning on Day 6. Click any stage label to open its replay.",
+        )}
+      </p>
     </div>
   );
 }

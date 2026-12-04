@@ -142,6 +142,12 @@ class BenchmarkTest(unittest.TestCase):
             self.assertTrue(campaign["mixed"])
             self.assertFalse(campaign["persona"])
             self.assertEqual(len(campaign["survival_curve"]), 2)
+            self.assertEqual(len(campaign["flow"]["days"]), 1)
+            day1_flow = campaign["flow"]["days"][0]
+            self.assertEqual(day1_flow["main"]["to_living"], {"upstage/solar-mini-4-5 · medium": 1})
+            self.assertEqual(day1_flow["main"]["to_prison"], {"qwen/qwen3.8-27b · medium": 2})
+            self.assertEqual(day1_flow["prison"]["survived"], {"qwen/qwen3.8-27b · medium": 1})
+            self.assertEqual(day1_flow["prison"]["to_exile"], {"qwen/qwen3.8-27b · medium": 1})
             self.assertEqual(campaign["pairs"], [{
                 "a": "qwen/qwen3.8-27b · medium",
                 "b": "upstage/solar-mini-4-5 · medium",

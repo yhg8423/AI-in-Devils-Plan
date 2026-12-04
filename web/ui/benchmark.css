@@ -464,8 +464,26 @@
 .sankey-svg {
   display: block;
   width: 100%;
-  min-width: 680px;
+  min-width: 820px;
   height: auto;
+}
+
+.sankey-lane-divider {
+  stroke: #2c3846;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.sankey-lane-label {
+  fill: var(--color-text-secondary);
+  font: 700 11px/1 var(--pixel-font);
+}
+
+.sankey-hint {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
 }
 
 .sankey-ribbon {
