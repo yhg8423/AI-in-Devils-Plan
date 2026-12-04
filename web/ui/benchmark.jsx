@@ -12,6 +12,29 @@ const MODEL_COLORS = [
   "#ebbb76", "#7ec4cf", "#c792ea", "#98c379", "#e06c75", "#61afef", "#d19a66", "#56b6c2",
 ];
 
+const CAPABILITY_NOTES = {
+  social: {
+    ko: "양자택일 · 미스터리 거래소 · 보석 암시장의 순위 점수 평균 (협상, 정보 교환, 연맹·배신 판단)",
+    en: "Average rank score across Either/Or, Mystery Stock Exchange, and Gem Black Market (negotiation, alliances, information trading).",
+  },
+  logic: {
+    ko: "무거운 13 · 러시안 룰렛 · 수식의 탑 · 그라데이션 · 수식 신호등 · 비밀 코드 · 울타리 치기 · 네모 세기의 순위·생존 점수 평균",
+    en: "Average rank/survival score across Heavy 13, Russian Roulette, Equation Tower, Gradation, Equation Signal, Secret Code, Loop Fence, and Rectangle Counting.",
+  },
+  memory: {
+    ko: "돼지 저금통 · 달라진 그림 찾기 · 만국기의 순위·생존 점수 평균 (단기 기억 및 상태 추적)",
+    en: "Average rank/survival score across Piggy Bank, Spot the Difference, and Flags (short-term memory and state tracking).",
+  },
+  strategy: {
+    ko: "경매 빙고 · 벽바둑 2 · HIT, STAY · 카드 장기 · 컬러 링크 · 피스 퍼즐 · 대칭 퍼즐 · 포인트 오목의 순위·승패 점수 평균",
+    en: "Average rank/win score across Auction Bingo, Wall Go 2, HIT STAY, Card Janggi, Color Link, Piece Puzzle, Symmetrical Puzzle, and Point Gomoku.",
+  },
+  language: {
+    ko: "히든 워드의 순위 점수 평균 (임베딩 유사도와 힌트 기반 단어 추리)",
+    en: "Average rank score in Hidden Word (semantic similarity and clue-based word deduction).",
+  },
+};
+
 function formatPct(value) {
   return value == null ? "—" : `${value.toFixed(1)}%`;
 }
@@ -422,14 +445,23 @@ export function BenchmarkPage() {
           </p>
         </div>
       ) : tab === "capabilities" ? (
-        <div className="capability-grid">
-          {capabilities.map((cap) => {
-            const label = en ? cap.en : cap.ko;
-            const best = capabilityLeaders[cap.id];
-            return (
-              <article key={cap.id} className="capability-card">
-                <h2>{label}</h2>
-                <ol className="capability-bars">
+        <div className="capability-section">
+          <p className="capability-method">
+            {tr(
+              "점수 산출 방식: 각 영역에 속한 매치에서 모델의 최종 순위를 1위 = 100%, 최하위 = 0%로 정규화해 평균을 냅니다. 순위 없이 생존·승패만 가리는 매치는 생존·승리 100%, 탈락·패배 0%로 계산합니다. (n = 해당 영역 누적 출전 수)",
+              "Scoring method: Within each category, match placements are normalized from 100% (1st) to 0% (last) and averaged. Survival-only or 1v1 matches score 100% for surviving/winning and 0% for elimination/loss (n = appearances).",
+            )}
+          </p>
+          <div className="capability-grid">
+            {capabilities.map((cap) => {
+              const label = en ? cap.en : cap.ko;
+              const note = CAPABILITY_NOTES[cap.id];
+              const best = capabilityLeaders[cap.id];
+              return (
+                <article key={cap.id} className="capability-card">
+                  <h2>{label}</h2>
+                  {note && <p className="capability-desc">{en ? note.en : note.ko}</p>}
+                  <ol className="capability-bars">
                   {sortedModels.map((row) => {
                     const stat = row.capabilityScores[cap.id];
                     const isBest = stat?.score != null && stat.score === best && sortedModels.length > 1;
@@ -465,10 +497,11 @@ export function BenchmarkPage() {
                       </li>
                     );
                   })}
-                </ol>
-              </article>
-            );
-          })}
+                  </ol>
+                </article>
+              );
+            })}
+          </div>
         </div>
       ) : tab === "behavior" ? (
         <div className="behavior-section">
