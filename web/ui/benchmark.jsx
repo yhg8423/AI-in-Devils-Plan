@@ -355,7 +355,7 @@ export function BenchmarkPage() {
                 <th>{tr("참가자", "Players")}</th>
                 <th>{tr("출전 경기", "Appearances")}</th>
                 <th>{tr("우승", "Wins")}</th>
-                <th>{tr("결승", "Finals")}</th>
+                <th>{tr("결승 진출", "Finals")}</th>
                 <th>{tr("평균 생존", "Avg Survival")}</th>
                 <th>{tr("평균 순위 점수", "Avg Rank Score")}</th>
                 <th>{tr("유배지 생존", "Exile Survival")}</th>
