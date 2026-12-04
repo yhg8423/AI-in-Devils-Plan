@@ -199,6 +199,305 @@ function campaignLabel(campaign) {
   return campaign.persona === false ? `${base} (${tr("노페르소나", "No persona")})` : base;
 }
 
+function SurvivalSankey({campaign, colors}) {
+  const [hovered, setHovered] = useState(null);
+  const stageList = campaign.survival_curve ?? [];
+
+  // Build day-by-day mainline columns (Day 1..6 Main, Final 1, Champion)
+  const columns = useMemo(() => {
+    const cols = [];
+    for (const stage of stageList) {
+      if (stage.stage.endsWith("메인 매치")) {
+        const dayNum = stage.stage.match(/^(\d+)일차/)?.[1];
+        cols.push({
+          key: stage.run_id,
+          label: dayNum ? tr(`${dayNum}일차`, `Day ${dayNum}`) : stage.stage,
+          game: stage.game,
+          runId: stage.run_id,
+          counts: stage.counts,
+        });
+      } else if (stage.stage === "7일차 결승 1경기") {
+        cols.push({
+          key: stage.run_id,
+          label: tr("결승", "Final"),
+          game: stage.game,
+          runId: stage.run_id,
+          counts: stage.counts,
+        });
+      }
+    }
+    if (campaign.champion) {
+      const lastFinal = [...stageList].reverse().find((s) => s.stage.startsWith("7일차 결승"));
+      cols.push({
+        key: "champion",
+        label: tr("우승", "Winner"),
+        game: `${campaign.champion.player} (${campaign.champion.model_key})`,
+        runId: lastFinal?.run_id ?? campaign.id,
+        counts: {[campaign.champion.model_key]: 1},
+        isChampion: true,
+      });
+    }
+    return cols;
+  }, [stageList, campaign.champion, campaign.id]);
+
+  const campaignModels = useMemo(() => {
+    const first = columns[0]?.counts ?? {};
+    const allKeys = [...new Set(columns.flatMap((c) => Object.keys(c.counts)))];
+    return allKeys.sort((a, b) => (first[b] ?? 0) - (first[a] ?? 0) || a.localeCompare(b));
+  }, [columns]);
+
+  if (columns.length === 0) return null;
+
+  const width = 940;
+  const height = 310;
+  const padX = 36;
+  const topY = 44;
+  const flowHeight = 196;
+  const nodeW = 16;
+  const nodeGap = 5;
+  const maxPlayers = Math.max(1, ...columns.map((c) => Object.values(c.counts).reduce((a, b) => a + b, 0)));
+  const unitH = (flowHeight - Math.max(0, campaignModels.length - 1) * nodeGap) / maxPlayers;
+  const colStep = columns.length > 1 ? (width - padX * 2 - nodeW) / (columns.length - 1) : 0;
+
+  // Layout nodes per column
+  const positioned = columns.map((col, colIdx) => {
+    const x = padX + colIdx * colStep;
+    const total = Object.values(col.counts).reduce((a, b) => a + b, 0);
+    const activeModels = campaignModels.filter((k) => (col.counts[k] ?? 0) > 0);
+    const totalH = total * unitH + Math.max(0, activeModels.length - 1) * nodeGap;
+    let y = topY + (flowHeight - totalH) * 0.25;
+    const nodes = {};
+    for (const key of activeModels) {
+      const count = col.counts[key];
+      const h = Math.max(8, count * unitH);
+      nodes[key] = {x, y, h, count};
+      y += h + nodeGap;
+    }
+    return {...col, x, total, nodes};
+  });
+
+  // Build flow ribbons + elimination drop-offs + exile return inflows
+  const ribbons = [];
+  const dropOffs = [];
+  const inflows = [];
+
+  for (let i = 0; i < positioned.length - 1; i++) {
+    const left = positioned[i];
+    const right = positioned[i + 1];
+    const x0 = left.x + nodeW;
+    const x1 = right.x;
+    const cx = (x0 + x1) / 2;
+
+    for (const key of campaignModels) {
+      const src = left.nodes[key];
+      const dst = right.nodes[key];
+      const srcCount = src?.count ?? 0;
+      const dstCount = dst?.count ?? 0;
+      const carried = Math.min(srcCount, dstCount);
+
+      if (carried > 0 && src && dst) {
+        const srcH = (src.h * carried) / srcCount;
+        const dstH = (dst.h * carried) / dstCount;
+        const y0Top = src.y;
+        const y0Bot = src.y + srcH;
+        const y1Top = dst.y;
+        const y1Bot = dst.y + dstH;
+        ribbons.push({
+          id: `${i}-${key}`,
+          key,
+          count: carried,
+          from: left.label,
+          to: right.label,
+          d: `M ${x0} ${y0Top} C ${cx} ${y0Top}, ${cx} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${cx} ${y1Bot}, ${cx} ${y0Bot}, ${x0} ${y0Bot} Z`,
+        });
+      }
+
+      // Elimination branch curving downward
+      const dropped = srcCount - carried;
+      if (dropped > 0 && src) {
+        const y0Top = src.y + (src.h * carried) / srcCount;
+        const y0Bot = src.y + src.h;
+        const dropH = Math.max(5, y0Bot - y0Top);
+        const endX = x0 + Math.min(46, (x1 - x0) * 0.42);
+        const endY = topY + flowHeight + 28;
+        const ctrlX = x0 + (endX - x0) * 0.55;
+        dropOffs.push({
+          id: `drop-${i}-${key}`,
+          key,
+          dropped,
+          endX,
+          endY,
+          d: `M ${x0} ${y0Top} C ${ctrlX} ${y0Top}, ${endX - 4} ${endY - dropH - 12}, ${endX} ${endY - dropH} L ${endX} ${endY} C ${endX - 8} ${endY - 12}, ${ctrlX - 6} ${y0Bot}, ${x0} ${y0Bot} Z`,
+        });
+      }
+
+      // Exile returnee inflow (e.g. Day 6)
+      const gained = dstCount - carried;
+      if (gained > 0 && dst) {
+        const y1Top = dst.y + (dst.h * carried) / dstCount;
+        const y1Bot = dst.y + dst.h;
+        const gainH = Math.max(6, y1Bot - y1Top);
+        const startX = x1 - Math.min(48, (x1 - x0) * 0.44);
+        const startY = topY + flowHeight + 34;
+        const ctrlX = startX + (x1 - startX) * 0.45;
+        inflows.push({
+          id: `ret-${i}-${key}`,
+          key,
+          gained,
+          startX,
+          startY,
+          d: `M ${startX} ${startY - gainH} C ${ctrlX} ${startY - gainH}, ${ctrlX} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${ctrlX} ${y1Bot}, ${ctrlX} ${startY}, ${startX} ${startY} Z`,
+        });
+      }
+    }
+  }
+
+  return (
+    <div className="sankey-wrap">
+      <div className="legend-row">
+        {campaignModels.map((key) => {
+          const active = hovered === key;
+          const dimmed = hovered && !active;
+          return (
+            <button
+              key={key}
+              type="button"
+              className={`legend-item legend-btn${active ? " is-active" : ""}${dimmed ? " is-dimmed" : ""}`}
+              onMouseEnter={() => setHovered(key)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={() => setHovered(key)}
+              onBlur={() => setHovered(null)}
+            >
+              <span className="model-dot" style={{background: colors[key] ?? MODEL_COLORS[0]}} aria-hidden="true" />
+              {key}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="sankey-scroll">
+        <svg
+          className="sankey-svg"
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={tr("일차별 모델 생존 흐름도", "Model survival flow chart by day")}
+        >
+          {/* Elimination drop-off branches */}
+          {dropOffs.map((drop) => {
+            const dim = hovered && hovered !== drop.key;
+            return (
+              <g key={drop.id} className={dim ? "sankey-dim" : undefined}>
+                <path d={drop.d} fill={colors[drop.key] ?? MODEL_COLORS[0]} fillOpacity={0.22}>
+                  <title>{`${drop.key}: -${drop.dropped}${tr("명 탈락", " eliminated")}`}</title>
+                </path>
+                <text x={drop.endX} y={drop.endY + 13} textAnchor="middle" className="sankey-drop-label">
+                  -{drop.dropped}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Exile returnee inflow branches */}
+          {inflows.map((flow) => {
+            const dim = hovered && hovered !== flow.key;
+            return (
+              <g key={flow.id} className={dim ? "sankey-dim" : undefined}>
+                <path
+                  d={flow.d}
+                  fill={colors[flow.key] ?? MODEL_COLORS[0]}
+                  fillOpacity={0.55}
+                  stroke={colors[flow.key] ?? MODEL_COLORS[0]}
+                  strokeDasharray="3 2"
+                >
+                  <title>{`${flow.key}: +${flow.gained} ${tr("유배지 복귀", "exile return")}`}</title>
+                </path>
+                <text x={flow.startX} y={flow.startY + 13} textAnchor="middle" className="sankey-return-label">
+                  +{flow.gained} {tr("복귀", "ret")}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Main survival flow ribbons */}
+          {ribbons.map((ribbon) => {
+            const active = hovered === ribbon.key;
+            const dim = hovered && !active;
+            return (
+              <path
+                key={ribbon.id}
+                d={ribbon.d}
+                fill={colors[ribbon.key] ?? MODEL_COLORS[0]}
+                fillOpacity={active ? 0.62 : dim ? 0.08 : 0.36}
+                className="sankey-ribbon"
+                onMouseEnter={() => setHovered(ribbon.key)}
+                onMouseLeave={() => setHovered(null)}
+              >
+                <title>{`${ribbon.key}: ${ribbon.from} → ${ribbon.to} (${ribbon.count}${tr("명", "")})`}</title>
+              </path>
+            );
+          })}
+
+          {/* Stage columns & model nodes */}
+          {positioned.map((col) => (
+            <g key={col.key}>
+              <a href={runHref(col.runId, campaign.id)} className="sankey-col-link">
+                <text x={col.x + nodeW / 2} y={18} textAnchor="middle" className="sankey-col-title">
+                  {col.label}
+                </text>
+                <text x={col.x + nodeW / 2} y={33} textAnchor="middle" className="sankey-col-sub">
+                  {col.isChampion ? campaign.champion?.player : `${col.total}${tr("명", "")}`}
+                </text>
+              </a>
+              {Object.entries(col.nodes).map(([key, node]) => {
+                const dim = hovered && hovered !== key;
+                return (
+                  <g
+                    key={key}
+                    className={dim ? "sankey-dim" : undefined}
+                    onMouseEnter={() => setHovered(key)}
+                    onMouseLeave={() => setHovered(null)}
+                  >
+                    <rect
+                      x={node.x}
+                      y={node.y}
+                      width={nodeW}
+                      height={node.h}
+                      fill={colors[key] ?? MODEL_COLORS[0]}
+                      stroke="#10161e"
+                      strokeWidth="1"
+                    >
+                      <title>{`${col.label} · ${key}: ${node.count}${tr("명", "")}`}</title>
+                    </rect>
+                    {node.h >= 12 && (
+                      <text
+                        x={node.x + nodeW / 2}
+                        y={node.y + node.h / 2 + 4}
+                        textAnchor="middle"
+                        className="sankey-node-count"
+                      >
+                        {node.count}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {/* Quick replay links for all stages (including Prison matches) */}
+      <div className="stage-chip-row">
+        {stageList.map((stage) => (
+          <a key={stage.run_id} className="stage-chip" href={runHref(stage.run_id, campaign.id)}>
+            {gameTitle(stage.game)}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function BenchmarkPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -685,75 +984,27 @@ export function BenchmarkPage() {
 
           <section className="campaigns-survival">
             <h2>{tr("플레이 기록별 일차 생존 추이", "Survival by Stage")}</h2>
-            {filteredCampaigns.map((campaign) => {
-              const stageList = campaign.survival_curve ?? [];
-              const maxPlayers = Math.max(1, ...stageList.map((s) => Object.values(s.counts).reduce((a, b) => a + b, 0)));
-              const campaignModels = [...new Set(stageList.flatMap((s) => Object.keys(s.counts)))].sort();
-              return (
-                <article key={campaign.id} className="campaign-card">
-                  <header className="campaign-card-head">
-                    <div>
-                      <h3>{campaignLabel(campaign)}</h3>
-                      <p>
-                        {campaign.champion
-                          ? tr(
-                              `우승: ${campaign.champion.player} (${campaign.champion.model_key})`,
-                              `Champion: ${campaign.champion.player} (${campaign.champion.model_key})`,
-                            )
-                          : tr("진행 중 / 결승 미완료", "In progress / Final incomplete")}
-                      </p>
-                    </div>
-                    <a className="campaign-replay-link" href={runHref(campaign.id, campaign.id)}>
-                      {tr("1일차 리플레이", "Watch Day 1")}
-                    </a>
-                  </header>
-
-                  <div className="legend-row">
-                    {campaignModels.map((key) => (
-                      <span key={key} className="legend-item">
-                        <span className="model-dot" style={{background: colors[key] ?? MODEL_COLORS[0]}} aria-hidden="true" />
-                        {key}
-                      </span>
-                    ))}
+            {filteredCampaigns.map((campaign) => (
+              <article key={campaign.id} className="campaign-card">
+                <header className="campaign-card-head">
+                  <div>
+                    <h3>{campaignLabel(campaign)}</h3>
+                    <p>
+                      {campaign.champion
+                        ? tr(
+                            `우승: ${campaign.champion.player} (${campaign.champion.model_key})`,
+                            `Champion: ${campaign.champion.player} (${campaign.champion.model_key})`,
+                          )
+                        : tr("진행 중 / 결승 미완료", "In progress / Final incomplete")}
+                    </p>
                   </div>
-
-                  <ol className="survival-bars">
-                    {stageList.map((stage) => {
-                      const total = Object.values(stage.counts).reduce((a, b) => a + b, 0);
-                      return (
-                        <li key={stage.run_id}>
-                          <a className="stage-link" href={runHref(stage.run_id, campaign.id)}>
-                            {gameTitle(stage.game)}
-                          </a>
-                          <div className="stacked-track">
-                            <div className="stacked-fill" style={{width: `${(100 * total) / maxPlayers}%`}}>
-                              {campaignModels.map((key) => {
-                                const count = stage.counts[key] ?? 0;
-                                if (!count) return null;
-                                return (
-                                  <span
-                                    key={key}
-                                    className="stacked-segment"
-                                    style={{
-                                      width: `${(100 * count) / total}%`,
-                                      background: colors[key] ?? MODEL_COLORS[0],
-                                    }}
-                                    title={`${key}: ${count}`}
-                                  >
-                                    {count}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          </div>
-                          <span className="num stage-total">{total}{tr("명", "")}</span>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </article>
-              );
-            })}
+                  <a className="campaign-replay-link" href={runHref(campaign.id, campaign.id)}>
+                    {tr("1일차 리플레이", "Watch Day 1")}
+                  </a>
+                </header>
+                <SurvivalSankey campaign={campaign} colors={colors} />
+              </article>
+            ))}
           </section>
         </div>
       )}
