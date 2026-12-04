@@ -39,8 +39,20 @@ class BenchmarkTest(unittest.TestCase):
                     "model_turn_limit": 2000,
                     "allow_review": True,
                 },
-                {"type": "event", "msg_type": "action", "agent_name": "P01", "visible_to": ["P01"], "content": "{}"},
-                {"type": "event", "msg_type": "action", "agent_name": "P02", "visible_to": ["P02"], "content": "{}"},
+                {"type": "event", "msg_type": "public", "agent_name": "P01", "visible_to": "all", "content": "공개 발언"},
+                {"type": "event", "msg_type": "room", "agent_name": "P01", "visible_to": ["P01", "P02"], "content": "룸 발언"},
+                {"type": "event", "msg_type": "whisper", "agent_name": "P02", "visible_to": ["P02", "P03"], "content": "귓속말"},
+                {"type": "event", "msg_type": "room_invite", "agent_name": "P01", "visible_to": ["P01", "P02"], "content": "초대 #1 · 1번룸 · 논의"},
+                {"type": "event", "msg_type": "room_invite_response", "agent_name": "P02", "visible_to": ["P02", "P01"], "content": "초대 #1 · 1번룸 · 수락"},
+                {
+                    "type": "event",
+                    "msg_type": "decision_note",
+                    "agent_name": "P01",
+                    "visible_to": ["P01"],
+                    "content": json.dumps({"phase": "choice_1", "note": "추가 검토 · 임시 답안 보험금 · 다시 확인"}),
+                },
+                {"type": "event", "msg_type": "action", "agent_name": "P01", "visible_to": ["P01"], "content": json.dumps({"phase": "choice_1", "action": "성과금"})},
+                {"type": "event", "msg_type": "action", "agent_name": "P02", "visible_to": ["P02"], "content": json.dumps({"phase": "choice_1", "action": "보험금"})},
                 {"type": "event", "msg_type": "invalid_action", "agent_name": "System", "visible_to": ["P02"], "content": "{}"},
                 {
                     "type": "event",
@@ -106,9 +118,18 @@ class BenchmarkTest(unittest.TestCase):
             self.assertEqual(p01_entry["capability"], "social")
             self.assertEqual(p01_entry["affinity_sum"], 70)
             self.assertEqual(p01_entry["trust_sum"], 80)
+            self.assertEqual(p01_entry["public_msgs"], 1)
+            self.assertEqual(p01_entry["room_msgs"], 1)
+            self.assertEqual(p01_entry["invites_sent"], 1)
+            self.assertEqual(p01_entry["reviews"], 1)
+            self.assertEqual(p01_entry["review_changed"], 1)
             p02_main = next(e for e in campaign["entries"] if e["player"] == "P02" and e["stage"] == "1일차 메인 매치")
             self.assertEqual(p02_main["actions"], 1)
             self.assertEqual(p02_main["invalid_actions"], 1)
+            self.assertEqual(p02_main["whisper_msgs"], 1)
+            self.assertEqual(p02_main["invites_accepted"], 1)
+            self.assertEqual(p02_main["given_affinity_sum"], 70)
+            self.assertEqual(p02_main["given_trust_sum"], 80)
 
 
 if __name__ == "__main__":

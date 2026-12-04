@@ -118,6 +118,14 @@ def _scan_match_log(log: Path) -> tuple[dict, dict, dict] | None:
     actions: Counter[str] = Counter()
     invalid_actions: Counter[str] = Counter()
     reviews: Counter[str] = Counter()
+    review_changed: Counter[str] = Counter()
+    pending_review: dict[tuple[str, str], str] = {}
+    public_msgs: Counter[str] = Counter()
+    room_msgs: Counter[str] = Counter()
+    whisper_msgs: Counter[str] = Counter()
+    invites_sent: Counter[str] = Counter()
+    invites_accepted: Counter[str] = Counter()
+    invites_declined: Counter[str] = Counter()
     latest_ratings: dict[tuple[str, str], tuple[int, int]] = {}
 
     try:
@@ -126,7 +134,9 @@ def _scan_match_log(log: Path) -> tuple[dict, dict, dict] | None:
                 if not line.strip():
                     continue
                 if not any(token in line for token in (
-                    '"match"', '"result"', '"action"', '"invalid_action"', '"decision_note"', '"relationship_update"'
+                    '"match"', '"result"', '"action"', '"invalid_action"', '"decision_note"',
+                    '"relationship_update"', '"public"', '"room"', '"whisper"',
+                    '"room_invite"', '"room_invite_response"',
                 )):
                     continue
                 row = json.loads(line)
@@ -142,6 +152,17 @@ def _scan_match_log(log: Path) -> tuple[dict, dict, dict] | None:
                     agent = row.get("agent_name")
                     if msg_type == "action" and isinstance(agent, str):
                         actions[agent] += 1
+                        try:
+                            payload = json.loads(row.get("content", "{}"))
+                        except (TypeError, ValueError):
+                            payload = {}
+                        if isinstance(payload, dict):
+                            phase = payload.get("phase")
+                            final_action = str(payload.get("action", "")).strip()
+                            if isinstance(phase, str) and (agent, phase) in pending_review:
+                                draft = pending_review.pop((agent, phase))
+                                if draft and final_action and final_action != draft:
+                                    review_changed[agent] += 1
                     elif msg_type == "invalid_action":
                         visible = row.get("visible_to")
                         if isinstance(visible, list) and len(visible) == 1 and isinstance(visible[0], str):
@@ -151,11 +172,28 @@ def _scan_match_log(log: Path) -> tuple[dict, dict, dict] | None:
                             payload = json.loads(row.get("content", "{}"))
                         except (TypeError, ValueError):
                             payload = {}
-                        if isinstance(payload, dict) and (
-                            payload.get("review") is True
-                            or str(payload.get("note", "")).startswith("추가 검토")
-                        ):
-                            reviews[agent] += 1
+                        if isinstance(payload, dict):
+                            note_text = str(payload.get("note", ""))
+                            if payload.get("review") is True or note_text.startswith("추가 검토"):
+                                reviews[agent] += 1
+                                phase = payload.get("phase")
+                                if isinstance(phase, str) and "임시 답안 " in note_text:
+                                    draft = note_text.split("임시 답안 ", 1)[1].split(" · ", 1)[0].strip()
+                                    pending_review[(agent, phase)] = draft
+                    elif msg_type == "public" and isinstance(agent, str):
+                        public_msgs[agent] += 1
+                    elif msg_type == "room" and isinstance(agent, str):
+                        room_msgs[agent] += 1
+                    elif msg_type == "whisper" and isinstance(agent, str):
+                        whisper_msgs[agent] += 1
+                    elif msg_type == "room_invite" and isinstance(agent, str):
+                        invites_sent[agent] += 1
+                    elif msg_type == "room_invite_response" and isinstance(agent, str):
+                        content = str(row.get("content", ""))
+                        if content.endswith("수락"):
+                            invites_accepted[agent] += 1
+                        elif content.endswith("거절"):
+                            invites_declined[agent] += 1
                     elif msg_type == "relationship_update" and isinstance(agent, str):
                         try:
                             payload = json.loads(row.get("content", "{}"))
@@ -177,6 +215,13 @@ def _scan_match_log(log: Path) -> tuple[dict, dict, dict] | None:
         "actions": actions,
         "invalid_actions": invalid_actions,
         "reviews": reviews,
+        "review_changed": review_changed,
+        "public_msgs": public_msgs,
+        "room_msgs": room_msgs,
+        "whisper_msgs": whisper_msgs,
+        "invites_sent": invites_sent,
+        "invites_accepted": invites_accepted,
+        "invites_declined": invites_declined,
         "latest_ratings": latest_ratings,
     }
     return header, result, metrics
@@ -252,9 +297,13 @@ def benchmark_report(root: Path) -> dict:
 
             incoming_affinity: dict[str, list[int]] = defaultdict(list)
             incoming_trust: dict[str, list[int]] = defaultdict(list)
-            for (_, target), (aff, tru) in metrics["latest_ratings"].items():
+            outgoing_affinity: dict[str, list[int]] = defaultdict(list)
+            outgoing_trust: dict[str, list[int]] = defaultdict(list)
+            for (observer, target), (aff, tru) in metrics["latest_ratings"].items():
                 incoming_affinity[target].append(aff)
                 incoming_trust[target].append(tru)
+                outgoing_affinity[observer].append(aff)
+                outgoing_trust[observer].append(tru)
 
             stage_counts: Counter[str] = Counter()
             stage_eliminated: Counter[str] = Counter()
@@ -290,6 +339,8 @@ def benchmark_report(root: Path) -> dict:
 
                 aff_vals = incoming_affinity.get(player, [])
                 tru_vals = incoming_trust.get(player, [])
+                given_aff = outgoing_affinity.get(player, [])
+                given_tru = outgoing_trust.get(player, [])
                 entries.append({
                     "run_id": run_id,
                     "game": game,
@@ -308,10 +359,21 @@ def benchmark_report(root: Path) -> dict:
                     "actions": metrics["actions"][player],
                     "invalid_actions": metrics["invalid_actions"][player],
                     "reviews": metrics["reviews"][player],
+                    "review_changed": metrics["review_changed"][player],
+                    "public_msgs": metrics["public_msgs"][player],
+                    "room_msgs": metrics["room_msgs"][player],
+                    "whisper_msgs": metrics["whisper_msgs"][player],
+                    "invites_sent": metrics["invites_sent"][player],
+                    "invites_accepted": metrics["invites_accepted"][player],
+                    "invites_declined": metrics["invites_declined"][player],
                     "affinity_sum": sum(aff_vals),
                     "affinity_count": len(aff_vals),
                     "trust_sum": sum(tru_vals),
                     "trust_count": len(tru_vals),
+                    "given_affinity_sum": sum(given_aff),
+                    "given_affinity_count": len(given_aff),
+                    "given_trust_sum": sum(given_tru),
+                    "given_trust_count": len(given_tru),
                 })
 
             if not is_exile and stage in CASE_STAGES:

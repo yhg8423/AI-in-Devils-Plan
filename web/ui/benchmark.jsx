@@ -41,11 +41,22 @@ function aggregateBenchmark(campaigns, capabilities) {
         actions: 0,
         invalidActions: 0,
         reviews: 0,
+        reviewChanged: 0,
+        publicMsgs: 0,
+        roomMsgs: 0,
+        whisperMsgs: 0,
+        invitesSent: 0,
+        invitesAccepted: 0,
+        invitesDeclined: 0,
         affinitySum: 0,
         affinityCount: 0,
         trustSum: 0,
         trustCount: 0,
-        capabilities: Object.fromEntries(capabilities.map(({id}) => [id, {sum: 0, count: 0}])),
+        givenAffinitySum: 0,
+        givenAffinityCount: 0,
+        givenTrustSum: 0,
+        givenTrustCount: 0,
+        capabilities: Object.fromEntries(capabilities.map(({id}) => [id, {sum: 0, count: 0, best: null}])),
       });
     }
     return byModel.get(key);
@@ -76,14 +87,28 @@ function aggregateBenchmark(campaigns, capabilities) {
       row.actions += entry.actions ?? 0;
       row.invalidActions += entry.invalid_actions ?? 0;
       row.reviews += entry.reviews ?? 0;
+      row.reviewChanged += entry.review_changed ?? 0;
+      row.publicMsgs += entry.public_msgs ?? 0;
+      row.roomMsgs += entry.room_msgs ?? 0;
+      row.whisperMsgs += entry.whisper_msgs ?? 0;
+      row.invitesSent += entry.invites_sent ?? 0;
+      row.invitesAccepted += entry.invites_accepted ?? 0;
+      row.invitesDeclined += entry.invites_declined ?? 0;
       row.affinitySum += entry.affinity_sum ?? 0;
       row.affinityCount += entry.affinity_count ?? 0;
       row.trustSum += entry.trust_sum ?? 0;
       row.trustCount += entry.trust_count ?? 0;
+      row.givenAffinitySum += entry.given_affinity_sum ?? 0;
+      row.givenAffinityCount += entry.given_affinity_count ?? 0;
+      row.givenTrustSum += entry.given_trust_sum ?? 0;
+      row.givenTrustCount += entry.given_trust_count ?? 0;
       const cap = row.capabilities[entry.capability];
       if (cap) {
         cap.sum += entry.rank_pct;
         cap.count += 1;
+        if (!cap.best || entry.rank_pct > cap.best.rank_pct) {
+          cap.best = {run_id: entry.run_id, case_id: campaign.id, game: entry.game, player: entry.player, rank_pct: entry.rank_pct};
+        }
       }
     }
     totalMatches += matchIds.size;
@@ -105,10 +130,17 @@ function aggregateBenchmark(campaigns, capabilities) {
     const compliance = totalAttempts ? (100 * row.actions) / totalAttempts : null;
     const avgAffinity = row.affinityCount ? row.affinitySum / row.affinityCount : null;
     const avgTrust = row.trustCount ? row.trustSum / row.trustCount : null;
+    const avgGivenAffinity = row.givenAffinityCount ? row.givenAffinitySum / row.givenAffinityCount : null;
+    const avgGivenTrust = row.givenTrustCount ? row.givenTrustSum / row.givenTrustCount : null;
+    const totalSpeeches = row.publicMsgs + row.roomMsgs + row.whisperMsgs;
+    const reviewRate = row.actions ? (100 * row.reviews) / row.actions : null;
+    const reviewChangeRate = row.reviews ? (100 * row.reviewChanged) / row.reviews : null;
+    const inviteResponses = row.invitesAccepted + row.invitesDeclined;
+    const inviteAcceptRate = inviteResponses ? (100 * row.invitesAccepted) / inviteResponses : null;
     const capabilityScores = Object.fromEntries(
       capabilities.map(({id}) => {
-        const {sum, count} = row.capabilities[id];
-        return [id, {score: count ? sum / count : null, count}];
+        const {sum, count, best} = row.capabilities[id];
+        return [id, {score: count ? sum / count : null, count, best}];
       }),
     );
     return {
@@ -119,6 +151,13 @@ function aggregateBenchmark(campaigns, capabilities) {
       compliance,
       avgAffinity,
       avgTrust,
+      avgGivenAffinity,
+      avgGivenTrust,
+      totalSpeeches,
+      reviewRate,
+      reviewChangeRate,
+      inviteResponses,
+      inviteAcceptRate,
       capabilityScores,
     };
   });
@@ -288,6 +327,7 @@ export function BenchmarkPage() {
       >
         <Tab id="tab-leaderboard" value="leaderboard" label={tr("모델 리더보드", "Leaderboard")} panelId="benchmark-panel" />
         <Tab id="tab-capabilities" value="capabilities" label={tr("영역별 역량", "Capabilities")} panelId="benchmark-panel" />
+        <Tab id="tab-behavior" value="behavior" label={tr("사회적 평판 & 성향", "Social & Behavior")} panelId="benchmark-panel" />
         <Tab id="tab-campaigns" value="campaigns" label={tr("생존 추이 & 직접 대결", "Survival & Head-to-Head")} panelId="benchmark-panel" />
       </TabList>
       {tab === "leaderboard" && (
@@ -396,9 +436,20 @@ export function BenchmarkPage() {
                             <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
                             {row.key}
                           </span>
-                          <span className="num">
-                            {formatPct(stat?.score)}
-                            <small> (n={stat?.count ?? 0})</small>
+                          <span className="cap-meta">
+                            <span className="num">
+                              {formatPct(stat?.score)}
+                              <small> (n={stat?.count ?? 0})</small>
+                            </span>
+                            {stat?.best && (
+                              <a
+                                className="cap-replay-link"
+                                href={runHref(stat.best.run_id, stat.best.case_id)}
+                                title={`${gameTitle(stat.best.game)} · ${stat.best.player}`}
+                              >
+                                {tr("리플레이", "Replay")}
+                              </a>
+                            )}
                           </span>
                         </div>
                         <div className="bar-track">
@@ -414,6 +465,149 @@ export function BenchmarkPage() {
               </article>
             );
           })}
+        </div>
+      ) : tab === "behavior" ? (
+        <div className="behavior-section">
+          <section className="behavior-card">
+            <h2>{tr("사회적 평판 (받은 평가 vs 남에게 준 평가)", "Social Reputation (Received vs. Given)")}</h2>
+            <p className="section-note">
+              {tr(
+                "기준점 50점 대비 다른 AI 참가자들로부터 받은 평균 친밀도·신뢰도와, 이 모델이 다른 참가자에게 부여한 평균 점수입니다.",
+                "Average affinity and trust ratings (baseline 50) received from other AI players compared with ratings given by this model.",
+              )}
+            </p>
+            <div className="benchmark-table-wrap">
+              <table className="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>{tr("모델", "Model")}</th>
+                    <th>{tr("받은 친밀도", "Recv Affinity")}</th>
+                    <th>{tr("받은 신뢰도", "Recv Trust")}</th>
+                    <th>{tr("준 친밀도", "Given Affinity")}</th>
+                    <th>{tr("준 신뢰도", "Given Trust")}</th>
+                    <th>{tr("평가 표본", "Ratings")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sortedModels.map((row) => (
+                    <tr key={row.key}>
+                      <td>
+                        <span className="cap-model">
+                          <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
+                          {row.key}
+                        </span>
+                      </td>
+                      <td className="num">{formatNum(row.avgAffinity)}</td>
+                      <td className="num">{formatNum(row.avgTrust)}</td>
+                      <td className="num">{formatNum(row.avgGivenAffinity)}</td>
+                      <td className="num">{formatNum(row.avgGivenTrust)}</td>
+                      <td className="num">{row.affinityCount} / {row.givenAffinityCount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="behavior-card">
+            <h2>{tr("협상 채널 & 대화 성향", "Negotiation Channel Mix")}</h2>
+            <p className="section-note">
+              {tr(
+                "전체 공개 발언, 룸 발언, 비공개 귓속말 비중과 룸 초대 수락 성향입니다.",
+                "Share of public statements, private room discussions, and whispers, along with room invitation activity.",
+              )}
+            </p>
+            <div className="legend-row">
+              <span className="legend-item"><span className="model-dot" style={{background: "#7ec4cf"}} />{tr("전체 발언", "Public")}</span>
+              <span className="legend-item"><span className="model-dot" style={{background: "#ebbb76"}} />{tr("룸 발언", "Room")}</span>
+              <span className="legend-item"><span className="model-dot" style={{background: "#c792ea"}} />{tr("귓속말", "Whisper")}</span>
+            </div>
+            <ol className="channel-bars">
+              {sortedModels.map((row) => {
+                const total = row.totalSpeeches;
+                const pubPct = total ? (100 * row.publicMsgs) / total : 0;
+                const roomPct = total ? (100 * row.roomMsgs) / total : 0;
+                const whispPct = total ? (100 * row.whisperMsgs) / total : 0;
+                return (
+                  <li key={row.key}>
+                    <span className="cap-model">
+                      <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
+                      {row.key}
+                    </span>
+                    <div className="stacked-track">
+                      {total > 0 && (
+                        <div className="stacked-fill" style={{width: "100%"}}>
+                          {pubPct > 0 && (
+                            <span className="stacked-segment" style={{width: `${pubPct}%`, background: "#7ec4cf"}}
+                              title={`${tr("전체", "Public")}: ${row.publicMsgs} (${pubPct.toFixed(0)}%)`}>
+                              {pubPct >= 12 ? `${pubPct.toFixed(0)}%` : ""}
+                            </span>
+                          )}
+                          {roomPct > 0 && (
+                            <span className="stacked-segment" style={{width: `${roomPct}%`, background: "#ebbb76"}}
+                              title={`${tr("룸", "Room")}: ${row.roomMsgs} (${roomPct.toFixed(0)}%)`}>
+                              {roomPct >= 12 ? `${roomPct.toFixed(0)}%` : ""}
+                            </span>
+                          )}
+                          {whispPct > 0 && (
+                            <span className="stacked-segment" style={{width: `${whispPct}%`, background: "#c792ea"}}
+                              title={`${tr("귓속말", "Whisper")}: ${row.whisperMsgs} (${whispPct.toFixed(0)}%)`}>
+                              {whispPct >= 12 ? `${whispPct.toFixed(0)}%` : ""}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <span className="num channel-meta">
+                      {total}{tr("건", "")} · {tr("초대", "Inv")} {row.invitesSent}
+                      {row.inviteResponses > 0 && ` · ${tr("수락", "Acc")} ${row.inviteAcceptRate.toFixed(0)}%`}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          <section className="behavior-card">
+            <h2>{tr("메타인지 · 자기검토 & 규칙 준수", "Metacognition, Self-Review & Compliance")}</h2>
+            <div className="benchmark-table-wrap">
+              <table className="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>{tr("모델", "Model")}</th>
+                    <th>{tr("유효 행동", "Valid Actions")}</th>
+                    <th>{tr("형식·규칙 오류", "Invalid Actions")}</th>
+                    <th>{tr("규칙 준수율", "Compliance")}</th>
+                    <th>{tr("추가 검토 요청", "Review Calls")}</th>
+                    <th>{tr("검토 후 답안 변경률", "Revision Rate")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sortedModels.map((row) => (
+                    <tr key={row.key}>
+                      <td>
+                        <span className="cap-model">
+                          <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
+                          {row.key}
+                        </span>
+                      </td>
+                      <td className="num">{row.actions}</td>
+                      <td className="num">{row.invalidActions}</td>
+                      <td className="num">{formatPct(row.compliance)}</td>
+                      <td className="num">
+                        {row.reviews}
+                        {row.reviewRate != null && <small> ({row.reviewRate.toFixed(1)}%)</small>}
+                      </td>
+                      <td className="num">
+                        {formatPct(row.reviewChangeRate)}
+                        {row.reviews > 0 && <small> ({row.reviewChanged}/{row.reviews})</small>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
       ) : (
         <div className="survival-section">
