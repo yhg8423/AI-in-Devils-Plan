@@ -295,8 +295,8 @@ export function BenchmarkPage() {
         <h1>{tr("LLM 모델 벤치마크", "LLM Model Benchmark")}</h1>
         <p>
           {tr(
-            "서로 다른 모델이 같은 판에서 직접 맞붙은 혼합 플레이 기록만 집계합니다. 단일 모델로만 진행한 기록은 모델 간 우열을 가릴 수 없어 제외합니다.",
-            "Aggregated exclusively from mixed-model replays where multiple models compete head-to-head in the same match. Single-model runs are excluded.",
+            "서로 다른 모델이 같은 판에서 직접 맞붙은 혼합 플레이 기록만 집계합니다.",
+            "Aggregated exclusively from mixed-model replays where multiple models compete head-to-head in the same match.",
           )}
         </p>
       </div>
