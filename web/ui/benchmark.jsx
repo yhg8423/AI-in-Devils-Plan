@@ -229,7 +229,7 @@ export function BenchmarkPage() {
 
   const scopeOptions = useMemo(() => {
     const base = [
-      {value: "all", label: tr("전체 혼합 캠페인", "All mixed campaigns")},
+      {value: "all", label: tr("전체 혼합 플레이 기록", "All mixed replays")},
     ];
     if (campaigns.some((c) => c.persona === false)) {
       base.push({value: "no_persona", label: tr("노페르소나 실험만", "No-persona runs only")});
@@ -276,8 +276,8 @@ export function BenchmarkPage() {
         <h1>{tr("LLM 모델 벤치마크", "LLM Model Benchmark")}</h1>
         <p>
           {tr(
-            "서로 다른 모델이 같은 판에서 직접 맞붙은 혼합 캠페인 기록만 집계합니다. 단일 모델 캠페인은 모델 간 우열을 가릴 수 없어 제외합니다.",
-            "Aggregated exclusively from mixed-model campaigns where multiple models compete head-to-head in the same match. Single-model runs are excluded.",
+            "서로 다른 모델이 같은 판에서 직접 맞붙은 혼합 플레이 기록만 집계합니다. 단일 모델로만 진행한 기록은 모델 간 우열을 가릴 수 없어 제외합니다.",
+            "Aggregated exclusively from mixed-model replays where multiple models compete head-to-head in the same match. Single-model runs are excluded.",
           )}
         </p>
       </div>
@@ -295,11 +295,11 @@ export function BenchmarkPage() {
 
     <section className="benchmark-kpis" aria-label={tr("집계 요약", "Summary")}>
       <div className="kpi-card">
-        <span>{tr("캠페인", "Campaigns")}</span>
+        <span>{tr("플레이 기록", "Replays")}</span>
         <strong>{filteredCampaigns.length}</strong>
       </div>
       <div className="kpi-card">
-        <span>{tr("평가 모델", "Models")}</span>
+        <span>{tr("비교 모델", "Models")}</span>
         <strong>{sortedModels.length}</strong>
       </div>
       <div className="kpi-card">
@@ -307,7 +307,7 @@ export function BenchmarkPage() {
         <strong>{summary.totalMatches}</strong>
       </div>
       <div className="kpi-card">
-        <span>{tr("참가자-매치 표본", "Player-match samples")}</span>
+        <span>{tr("누적 출전", "Total Appearances")}</span>
         <strong>{summary.totalEntries}</strong>
       </div>
     </section>
@@ -332,7 +332,7 @@ export function BenchmarkPage() {
           variant="ghost"
           value={sortBy}
           options={[
-            {value: "avgRank", label: tr("평균 순위 백분위", "Avg rank percentile")},
+            {value: "avgRank", label: tr("평균 순위 점수", "Avg rank score")},
             {value: "avgDay", label: tr("평균 생존 일차", "Avg survival day")},
             {value: "compliance", label: tr("규칙 준수율", "Rule compliance")},
             {value: "champions", label: tr("우승 · 결승 진출", "Champions & finalists")},
@@ -344,21 +344,23 @@ export function BenchmarkPage() {
 
     <section id="benchmark-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="benchmark-panel">
       {sortedModels.length === 0 ? (
-        <p className="benchmark-empty">{tr("선택한 조건에 해당하는 완료 기록이 아직 없습니다.", "No completed match logs match this filter yet.")}</p>
+        <p className="benchmark-empty">{tr("선택한 조건에 해당하는 완료된 플레이 기록이 아직 없습니다.", "No completed replays match this filter yet.")}</p>
       ) : tab === "leaderboard" ? (
         <div className="benchmark-table-wrap">
           <table className="benchmark-table">
             <thead>
               <tr>
-                <th>#</th>
+                <th>{tr("순위", "#")}</th>
                 <th>{tr("모델", "Model")}</th>
-                <th>{tr("좌석 / 매치", "Seats / Matches")}</th>
-                <th>{tr("우승 · 결승", "Wins / Finals")}</th>
-                <th>{tr("평균 생존", "Avg Day")}</th>
-                <th>{tr("평균 순위 백분위", "Avg Rank %")}</th>
+                <th>{tr("참가자", "Players")}</th>
+                <th>{tr("출전 경기", "Appearances")}</th>
+                <th>{tr("우승", "Wins")}</th>
+                <th>{tr("결승", "Finals")}</th>
+                <th>{tr("평균 생존", "Avg Survival")}</th>
+                <th>{tr("평균 순위 점수", "Avg Rank Score")}</th>
                 <th>{tr("유배지 생존", "Exile Survival")}</th>
                 <th>{tr("규칙 준수율", "Compliance")}</th>
-                <th>{tr("친밀 / 신뢰", "Affinity / Trust")}</th>
+                <th>{tr("받은 평판", "Reputation")}</th>
               </tr>
             </thead>
             <tbody>
@@ -374,14 +376,18 @@ export function BenchmarkPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="num">{row.seats} / {row.matches}</td>
+                  <td className="num">{row.seats}{tr("명", "")}</td>
+                  <td className="num">{row.matches}{tr("회", "")}</td>
                   <td className="num">
                     {row.champions > 0 ? <span className="badge-win">{row.champions}</span> : "0"}
-                    {" · "}
-                    {row.finalists}
-                    {row.returned > 0 && <small className="return-tag"> +{row.returned}{tr("복귀", " ret")}</small>}
                   </td>
-                  <td className="num">{row.avgDay != null ? `Day ${formatNum(row.avgDay)}` : "—"}</td>
+                  <td className="num">
+                    {row.finalists}
+                    {row.returned > 0 && <small className="return-tag"> (+{row.returned}{tr("복귀", " ret")})</small>}
+                  </td>
+                  <td className="num">
+                    {row.avgDay != null ? tr(`${formatNum(row.avgDay)}일차`, `Day ${formatNum(row.avgDay)}`) : "—"}
+                  </td>
                   <td>
                     <div className="bar-cell">
                       <div className="bar-track">
@@ -396,10 +402,13 @@ export function BenchmarkPage() {
                   </td>
                   <td className="num">
                     {formatPct(row.compliance)}
-                    {row.invalidActions > 0 && <small className="invalid-note"> (-{row.invalidActions})</small>}
+                    {row.invalidActions > 0 && <small className="invalid-note"> ({tr("오류", "err")} {row.invalidActions})</small>}
                   </td>
                   <td className="num">
-                    {row.avgAffinity != null ? `${formatNum(row.avgAffinity, 0)} / ${formatNum(row.avgTrust, 0)}` : "—"}
+                    {row.avgAffinity != null
+                      ? tr(`친밀 ${formatNum(row.avgAffinity, 0)} · 신뢰 ${formatNum(row.avgTrust, 0)}`,
+                           `Aff ${formatNum(row.avgAffinity, 0)} · Tru ${formatNum(row.avgTrust, 0)}`)
+                      : "—"}
                   </td>
                 </tr>
               ))}
@@ -407,8 +416,8 @@ export function BenchmarkPage() {
           </table>
           <p className="benchmark-footnote">
             {tr(
-              "평균 순위 백분위는 매치 1위 = 100%, 최하위 = 0% 기준 정규화 평균입니다. 규칙 준수율은 유효 행동 ÷ (유효 행동 + 형식·규칙 오류) 비율입니다.",
-              "Avg Rank % normalizes each match from 100% (1st) to 0% (last). Rule compliance is valid actions / (valid + invalid actions).",
+              "평균 순위 점수는 매치 1위 = 100%, 최하위 = 0%로 환산한 평균입니다. 참가자는 1일차 시작 인원, 출전 경기는 생존하며 치른 누적 경기 수입니다.",
+              "Avg Rank Score normalizes each match from 100% (1st) to 0% (last). Players counts Day 1 seats; Appearances counts total matches played.",
             )}
           </p>
         </div>
@@ -480,7 +489,8 @@ export function BenchmarkPage() {
                     <th>{tr("받은 신뢰도", "Recv Trust")}</th>
                     <th>{tr("준 친밀도", "Given Affinity")}</th>
                     <th>{tr("준 신뢰도", "Given Trust")}</th>
-                    <th>{tr("평가 표본", "Ratings")}</th>
+                    <th>{tr("받은 평가 수", "Recv Count")}</th>
+                    <th>{tr("준 평가 수", "Given Count")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -496,7 +506,8 @@ export function BenchmarkPage() {
                       <td className="num">{formatNum(row.avgTrust)}</td>
                       <td className="num">{formatNum(row.avgGivenAffinity)}</td>
                       <td className="num">{formatNum(row.avgGivenTrust)}</td>
-                      <td className="num">{row.affinityCount} / {row.givenAffinityCount}</td>
+                      <td className="num">{row.affinityCount}{tr("건", "")}</td>
+                      <td className="num">{row.givenAffinityCount}{tr("건", "")}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -571,10 +582,10 @@ export function BenchmarkPage() {
                   <tr>
                     <th>{tr("모델", "Model")}</th>
                     <th>{tr("유효 행동", "Valid Actions")}</th>
-                    <th>{tr("형식·규칙 오류", "Invalid Actions")}</th>
+                    <th>{tr("오류 횟수", "Errors")}</th>
                     <th>{tr("규칙 준수율", "Compliance")}</th>
-                    <th>{tr("추가 검토 요청", "Review Calls")}</th>
-                    <th>{tr("검토 후 답안 변경률", "Revision Rate")}</th>
+                    <th>{tr("추가 검토", "Reviews")}</th>
+                    <th>{tr("검토 후 변경률", "Revision Rate")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -611,15 +622,15 @@ export function BenchmarkPage() {
               <h2>{tr("직접 대결 상대 전적 (같은 매치 순위 비교)", "Head-to-Head Matchup Matrix")}</h2>
               <p className="section-note">
                 {tr(
-                  "혼합 매치에서 행 모델이 열 모델보다 높은 순위를 기록한 비율입니다 (승-패).",
-                  "Percentage of shared-match comparisons where the row model finished ahead of the column model (W-L).",
+                  "같은 매치에서 가로줄 모델이 세로줄 모델보다 높은 순위를 기록한 승률입니다 (승-패).",
+                  "Win rate of the row model finishing ahead of the column model in shared matches (W-L).",
                 )}
               </p>
               <div className="benchmark-table-wrap">
                 <table className="benchmark-table h2h-table">
                   <thead>
                     <tr>
-                      <th>{tr("행 vs 열", "Row vs Col")}</th>
+                      <th>{tr("모델 비교", "Matchup")}</th>
                       {h2hMatrix.modelKeys.map((key) => <th key={key}>{key}</th>)}
                     </tr>
                   </thead>
@@ -655,7 +666,7 @@ export function BenchmarkPage() {
           )}
 
           <section className="campaigns-survival">
-            <h2>{tr("캠페인별 일차 생존 추이", "Campaign Survival by Stage")}</h2>
+            <h2>{tr("플레이 기록별 일차 생존 추이", "Survival by Stage")}</h2>
             {filteredCampaigns.map((campaign) => {
               const stageList = campaign.survival_curve ?? [];
               const maxPlayers = Math.max(1, ...stageList.map((s) => Object.values(s.counts).reduce((a, b) => a + b, 0)));
