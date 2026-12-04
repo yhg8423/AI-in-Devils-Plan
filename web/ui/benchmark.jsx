@@ -237,7 +237,6 @@ export function BenchmarkPage() {
   const sortedModels = useMemo(() => {
     const metric = (row) => {
       if (sortBy === "avgDay") return row.avgDay ?? -1;
-      if (sortBy === "compliance") return row.compliance ?? -1;
       if (sortBy === "champions") return row.champions * 100 + row.finalists * 10 + (row.avgRank ?? 0);
       return row.avgRank ?? -1;
     };
@@ -353,7 +352,6 @@ export function BenchmarkPage() {
           options={[
             {value: "avgRank", label: tr("평균 순위 점수", "Avg rank score")},
             {value: "avgDay", label: tr("평균 생존 일차", "Avg survival day")},
-            {value: "compliance", label: tr("규칙 준수율", "Rule compliance")},
             {value: "champions", label: tr("우승 · 결승 진출", "Champions & finalists")},
           ]}
           onChange={setSortBy}
@@ -378,7 +376,6 @@ export function BenchmarkPage() {
                 <th>{tr("평균 생존", "Avg Survival")}</th>
                 <th>{tr("평균 순위 점수", "Avg Rank Score")}</th>
                 <th>{tr("유배지 생존", "Exile Survival")}</th>
-                <th>{tr("규칙 준수율", "Compliance")}</th>
                 <th>{tr("받은 평판", "Reputation")}</th>
               </tr>
             </thead>
@@ -418,10 +415,6 @@ export function BenchmarkPage() {
                   <td className="num">
                     {formatPct(row.exileRate)}
                     {row.exileMatches > 0 && <small> ({row.exileSurvived}/{row.exileMatches})</small>}
-                  </td>
-                  <td className="num">
-                    {formatPct(row.compliance)}
-                    {row.invalidActions > 0 && <small className="invalid-note"> ({tr("오류", "err")} {row.invalidActions})</small>}
                   </td>
                   <td className="num">
                     {row.avgAffinity != null
@@ -514,10 +507,10 @@ export function BenchmarkPage() {
                 <thead>
                   <tr>
                     <th>{tr("모델", "Model")}</th>
-                    <th>{tr("받은 친밀도", "Received Affinity")}</th>
-                    <th>{tr("받은 신뢰도", "Received Trust")}</th>
-                    <th>{tr("상대 평가 친밀도", "Assigned Affinity")}</th>
-                    <th>{tr("상대 평가 신뢰도", "Assigned Trust")}</th>
+                    <th>{tr("상대가 생각하는 친밀도", "Perceived Affinity")}</th>
+                    <th>{tr("상대가 생각하는 신뢰도", "Perceived Trust")}</th>
+                    <th>{tr("상대에 대한 친밀도", "Affinity Toward Others")}</th>
+                    <th>{tr("상대에 대한 신뢰도", "Trust Toward Others")}</th>
                     <th>{tr("받은 평가", "Received")}</th>
                     <th>{tr("작성한 평가", "Submitted")}</th>
                   </tr>
@@ -604,15 +597,13 @@ export function BenchmarkPage() {
           </section>
 
           <section className="behavior-card">
-            <h2>{tr("메타인지 · 자기검토 & 규칙 준수", "Metacognition, Self-Review & Compliance")}</h2>
+            <h2>{tr("메타인지 · 자기검토", "Metacognition & Self-Review")}</h2>
             <div className="benchmark-table-wrap">
               <table className="benchmark-table">
                 <thead>
                   <tr>
                     <th>{tr("모델", "Model")}</th>
-                    <th>{tr("유효 행동", "Valid Actions")}</th>
-                    <th>{tr("오류 횟수", "Errors")}</th>
-                    <th>{tr("규칙 준수율", "Compliance")}</th>
+                    <th>{tr("제출 행동", "Actions")}</th>
                     <th>{tr("추가 검토", "Reviews")}</th>
                     <th>{tr("검토 후 변경률", "Revision Rate")}</th>
                   </tr>
@@ -627,8 +618,6 @@ export function BenchmarkPage() {
                         </span>
                       </td>
                       <td className="num">{row.actions}</td>
-                      <td className="num">{row.invalidActions}</td>
-                      <td className="num">{formatPct(row.compliance)}</td>
                       <td className="num">
                         {row.reviews}
                         {row.reviewRate != null && <small> ({row.reviewRate.toFixed(1)}%)</small>}
