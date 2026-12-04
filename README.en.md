@@ -119,6 +119,27 @@ uv run --locked --python 3.12 python -m games.either_or.full_match \
   --output runs/matches/anthropic-example/day1-main/events.jsonl
 ```
 
+### Upstage API (Solar Mini 4.5)
+
+Set `UPSTAGE_API_KEY` in your environment or in the repository’s `.env` file. The default model is `solar-mini-4-5`, and `--model` can select other Upstage models such as `solar-mini-4` or `solar-pro-4`.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider upstage --effort low \
+  --output runs/matches/upstage-example/day1-main/events.jsonl
+```
+
+### OpenRouter API (Solar Mini 4.5 and comparison models)
+
+Set `OPENROUTER_API_KEY` in your environment or in the repository’s `.env` file. The default model is `upstage/solar-mini-4-5`. Use `--model` or `--player-model` to run comparison models on OpenRouter that support structured outputs (for example `qwen/qwen3.8-27b` or `nvidia/nemotron-3.5-super-vl`). Include the provider prefix in `--player-model ID:openrouter:MODEL:EFFORT` when a model ID includes a colon suffix such as `:free`.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider openrouter --model upstage/solar-mini-4-5 --effort low \
+  --player-model P02:openrouter:qwen/qwen3.8-27b:low \
+  --output runs/matches/openrouter-example/day1-main/events.jsonl
+```
+
 ### Model and simulation options
 
 | Syntax | Example | What it changes |

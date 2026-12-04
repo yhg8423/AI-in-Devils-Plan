@@ -499,11 +499,13 @@ def inherited_players(main_path: Path, main_title: str,
 
 def parse_player_model(value: str) -> tuple[str, str | None, str, str]:
     parts = value.split(":")
-    if (len(parts) not in (3, 4) or not all(parts) or parts[-1] not in EFFORTS
-            or (len(parts) == 4 and parts[1] not in DEFAULT_MODELS) or any(char.isspace() for char in value)):
+    if (len(parts) < 3 or not all(parts) or parts[-1] not in EFFORTS
+            or (len(parts) >= 4 and parts[1] not in DEFAULT_MODELS) or any(char.isspace() for char in value)):
         raise argparse.ArgumentTypeError("ID:모델:effort 또는 ID:제공자:모델:effort 형식으로 지정하세요.")
-    player, *provider, model, effort = parts
-    return player, provider[0] if provider else None, model, effort
+    if len(parts) == 3:
+        player, model, effort = parts
+        return player, None, model, effort
+    return parts[0], parts[1], ":".join(parts[2:-1]), parts[-1]
 
 
 def parse_group_image_model(value: str) -> tuple[str | None, str, str, str, str | None]:

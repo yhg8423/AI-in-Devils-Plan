@@ -119,6 +119,27 @@ uv run --locked --python 3.12 python -m games.either_or.full_match \
   --output runs/matches/anthropic-example/day1-main/events.jsonl
 ```
 
+### Upstage API (Solar Mini 4.5)
+
+`UPSTAGE_API_KEY`를 환경 변수나 프로젝트 루트의 `.env`에 설정합니다. 기본 모델은 `solar-mini-4-5`이며, `--model`로 `solar-mini-4`나 `solar-pro-4` 등 Upstage 라인업 모델을 지정할 수 있습니다.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider upstage --effort low \
+  --output runs/matches/upstage-example/day1-main/events.jsonl
+```
+
+### OpenRouter API (Solar Mini 4.5 및 비교군 모델)
+
+`OPENROUTER_API_KEY`를 환경 변수나 프로젝트 루트의 `.env`에 설정합니다. 기본 모델은 `upstage/solar-mini-4-5`이며, `--model`이나 `--player-model`로 `qwen/qwen3.8-27b`, `nvidia/nemotron-3.5-super-vl` 등 OpenRouter에서 구조화된 출력을 지원하는 비교군 모델을 함께 실행할 수 있습니다. 모델 ID에 `:free` 같은 접미사가 있으면 `--player-model ID:openrouter:MODEL:EFFORT`처럼 제공자를 함께 적습니다.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider openrouter --model upstage/solar-mini-4-5 --effort low \
+  --player-model P02:openrouter:qwen/qwen3.8-27b:low \
+  --output runs/matches/openrouter-example/day1-main/events.jsonl
+```
+
 ### 모델과 시뮬레이션 옵션
 
 | 입력 형식 | 예시 | 적용되는 설정 |

@@ -28,6 +28,8 @@ DEFAULT_MODELS = {
     "openai": "gpt-6-luna",
     "claude-code": "claude-haiku-5-5",
     "anthropic": "claude-haiku-5-5",
+    "upstage": "solar-mini-4-5",
+    "openrouter": "upstage/solar-mini-4-5",
 }
 DEFAULT_EFFORT = "low"
 CODEX_TIMEOUT_ENV = "DEVILS_PLAN_CODEX_TIMEOUT_SECONDS"
@@ -294,6 +296,65 @@ class OpenAILanguageModel(ActionLanguageModel):
         return response.output_text
 
 
+class ChatCompletionsLanguageModel(ActionLanguageModel):
+    def __init__(self, model: str, client: OpenAI, *, provider: str, service: str, effort: str = DEFAULT_EFFORT,
+                 image_model: str | None = None, image_effort: str | None = None):
+        super().__init__(effort=effort, image_effort=image_effort)
+        self.provider = provider
+        self._service = service
+        self._model = model
+        self._image_model = image_model
+        self._client = client
+
+    def _complete(self, model_input: str) -> str:
+        images = self._images.get()
+        model = self._image_model if images and self._image_model else self._model
+        if images:
+            content: str | list[dict] = [
+                {"type": "text", "text": model_input},
+                *(
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": "data:image/png;base64," + b64encode(image).decode("ascii")},
+                    }
+                    for image in images
+                ),
+            ]
+        else:
+            content = model_input
+        schema = self._response_schema()
+        try:
+            response = self._client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": content}],
+                reasoning_effort=self._request_effort(),
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "game_action", "strict": True, "schema": schema},
+                },
+            )
+        except APIStatusError as error:
+            raise RuntimeError(
+                f"{self._service} API 요청 실패 (HTTP {error.status_code}, {error.code or 'unknown'})"
+            ) from None
+        except APIConnectionError:
+            raise RuntimeError(f"{self._service} API에 연결하지 못했습니다.") from None
+        if response.usage:
+            details = getattr(response.usage, "prompt_tokens_details", None)
+            cached = (getattr(details, "cached_tokens", None) or 0) if details is not None else 0
+            self._record_usage({
+                "input_tokens": response.usage.prompt_tokens or 0,
+                "cached_input_tokens": cached,
+                "output_tokens": response.usage.completion_tokens or 0,
+            })
+        choice = response.choices[0] if response.choices else None
+        finish_reason = choice.finish_reason if choice is not None else None
+        text = choice.message.content if choice is not None and choice.message is not None else None
+        if finish_reason != "stop" or not isinstance(text, str) or not text.strip():
+            raise RuntimeError(f"{self._service} API가 행동을 반환하지 않았습니다 (상태 {finish_reason}).")
+        return text
+
+
 def _claude_message(prompt: str, images: Sequence[bytes]) -> dict:
     content = [{"type": "text", "text": prompt}]
     for image in images:
@@ -401,7 +462,13 @@ class AnthropicLanguageModel(ActionLanguageModel):
 
 def _api_key(env_path: Path, variable: str) -> str:
     names = (variable, variable.lower())
-    service = {"OPENAI_API_KEY": "OpenAI", "COHERE_API_KEY": "Cohere"}.get(variable, "Claude")
+    service = {
+        "OPENAI_API_KEY": "OpenAI",
+        "ANTHROPIC_API_KEY": "Claude",
+        "COHERE_API_KEY": "Cohere",
+        "UPSTAGE_API_KEY": "Upstage",
+        "OPENROUTER_API_KEY": "OpenRouter",
+    }.get(variable, variable)
     for name in names:
         value = os.getenv(name, "").strip()
         if value:
@@ -433,6 +500,14 @@ def open_model(provider: str, model: str, *, effort: str = DEFAULT_EFFORT,
             yield OpenAILanguageModel(model, client, **options)
     elif provider == "anthropic":
         yield AnthropicLanguageModel(model, _api_key(env_path, "ANTHROPIC_API_KEY"), **options)
+    elif provider == "upstage":
+        with OpenAI(api_key=_api_key(env_path, "UPSTAGE_API_KEY"),
+                    base_url="https://api.upstage.ai/v1", timeout=90.0) as client:
+            yield ChatCompletionsLanguageModel(model, client, provider="upstage", service="Upstage", **options)
+    elif provider == "openrouter":
+        with OpenAI(api_key=_api_key(env_path, "OPENROUTER_API_KEY"),
+                    base_url="https://openrouter.ai/api/v1", timeout=90.0) as client:
+            yield ChatCompletionsLanguageModel(model, client, provider="openrouter", service="OpenRouter", **options)
     elif provider == "claude-code":
         if which("claude") is None:
             raise ValueError("Claude Code CLI를 설치하고 claude 명령이 PATH에 있는지 확인하세요.")
