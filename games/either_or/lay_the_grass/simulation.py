@@ -61,11 +61,13 @@ class ConcordiaBackend(IntelligenceBackend):
     stateful = True
     type_name = "concordia"
 
-    def __init__(self, player_name: str, model: LanguageModel, *, relationships: Ratings | None = None):
+    def __init__(self, player_name: str, model: LanguageModel, *, relationships: Ratings | None = None,
+                 use_persona: bool = True):
         super().__init__(player_name=player_name)
         self._player_name = player_name
         self._model = model
         self.relationships = relationships if relationships is not None else {}
+        self.use_persona = use_persona
         self.reset()
 
     def reset(self) -> None:
@@ -89,7 +91,7 @@ class ConcordiaBackend(IntelligenceBackend):
                 pre_act_label="\nGoal",
             ),
         }
-        if not isinstance(self._model, NoLanguageModel) and (persona := persona_context(self._player_name)):
+        if self.use_persona and not isinstance(self._model, NoLanguageModel) and (persona := persona_context(self._player_name)):
             components["Persona"] = agent_components.constant.Constant(state=persona, pre_act_label="")
         components.update({
             "Observation": agent_components.observation.ObservationToMemory(),

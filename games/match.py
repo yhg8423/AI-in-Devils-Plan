@@ -99,6 +99,7 @@ class Match:
     def __init__(
         self, players: Sequence[str], seed: int, *, pieces=None, model=None, live_players=(), live_turns=0,
         on_event: Callable[[Message], None] | None = None, allow_review: bool = True,
+        use_persona: bool = True,
         relationships: RelationshipState | None = None,
         models: Mapping[str, LanguageModel] | None = None,
         resume_log: MatchLog | None = None, count_calls: Callable[[], int] | None = None,
@@ -114,6 +115,7 @@ class Match:
         if models is not None:
             self.models.update(models)
         self.allow_review = allow_review
+        self.use_persona = use_persona
         self.relationship_reviews_enabled = True
         self.on_event = on_event
         self.resume_log = resume_log
@@ -129,7 +131,8 @@ class Match:
         }
         self._relationship_reviewed: dict[str, int] = {}
         self.backends = {
-            name: ConcordiaBackend(name, player_model, relationships=self.relationships[name])
+            name: ConcordiaBackend(name, player_model, relationships=self.relationships[name],
+                                   use_persona=self.use_persona)
             for name, player_model in self.models.items()
         }
 
@@ -217,7 +220,8 @@ class Match:
             )
 
         def assess(name: str) -> Ratings | None:
-            prompt = "\n\n".join(filter(None, (persona_context(name), prompts[name])))
+            persona = persona_context(name) if self.use_persona else ""
+            prompt = "\n\n".join(filter(None, (persona, prompts[name])))
             response = self.models[name].sample_text(prompt=prompt)
             try:
                 return parse_ratings(json.loads(response), name, self.players)
@@ -563,6 +567,8 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
     parser.add_argument("--model-turns", type=int, help="모델 호출 상한. 기본값은 전원 실행 2000회, 참가자 지정 3회")
     parser.add_argument("--allow-review", action=argparse.BooleanOptionalAction,
                         help="지원하는 단계에서 제출 전 추가 검토 허용 (기본값 켜짐)")
+    parser.add_argument("--persona", action=argparse.BooleanOptionalAction,
+                        help="참가자 ID별 고정 페르소나 적용 (기본값 켜짐)")
     args = parser.parse_args(argv)
     if args.resume and args.output is None:
         parser.error("--resume에는 중단된 매치의 --output 경로가 필요합니다.")
@@ -589,6 +595,7 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
         effort = args.effort or DEFAULT_EFFORT
         provider = args.provider or "codex"
         allow_review = args.allow_review is not False
+        use_persona = args.persona is not False
         model_name = args.model
         if saved is None and model_name is None and (
             provider != "codex" or args.image_model or args.image_model_for or args.player_model
@@ -786,7 +793,8 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
 
         match = Match(players, seed, pieces=pieces, models=models, live_turns=model_turns if models else 0,
                       on_event=record_event if log is not None or models else None,
-                      allow_review=allow_review, relationships=relationships, resume_log=log, count_calls=count_calls)
+                      allow_review=allow_review, use_persona=use_persona, relationships=relationships,
+                      resume_log=log, count_calls=count_calls)
         match.previous_result = previous_result
         header = {"type": "match", "game": saved["game"] if saved is not None else title,
                   "players": players, "seed": seed,
@@ -794,6 +802,8 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
                   "provider": provider if models else None,
                   "model_players": list(models), "model_turn_limit": match.live_turns,
                   "allow_review": allow_review}
+        if not use_persona:
+            header["persona"] = False
         if models and overrides:
             model_overrides = {}
             for name, (player_provider, model, player_effort) in overrides.items():
@@ -861,11 +871,12 @@ def restore_resume_args(args, saved: dict, *, guest: str | None = None) -> None:
     players = saved["players"]
     model_players = saved["model_players"]
     pieces = saved["pieces"]
+    saved_persona = saved.get("persona", True)
     if (not isinstance(players, list) or not players or not isinstance(model_players, list)
             or not isinstance(pieces, dict) or set(players) != set(pieces)
             or len(set(model_players)) != len(model_players) or set(model_players) - set(players)
             or type(saved["seed"]) is not int or type(saved["model_turn_limit"]) is not int
-            or type(saved["allow_review"]) is not bool
+            or type(saved["allow_review"]) is not bool or type(saved_persona) is not bool
             or (model_players and (not saved["model"] or saved["provider"] not in DEFAULT_MODELS
                                    or saved["effort"] not in EFFORTS))):
         raise ValueError("참가자나 모델 설정의 형식이 올바르지 않습니다.")
@@ -877,10 +888,11 @@ def restore_resume_args(args, saved: dict, *, guest: str | None = None) -> None:
         "provider": saved["provider"],
         "model_turns": saved["model_turn_limit"],
         "allow_review": saved["allow_review"],
+        "persona": saved_persona,
         "image_model": saved.get("image_model"),
     }.items():
         provided = getattr(args, option)
-        if provided is not None and provided != value and (model_players or option in {"seed", "model", "allow_review"}):
+        if provided is not None and provided != value and (model_players or option in {"seed", "model", "allow_review", "persona"}):
             raise ValueError(f"--{option.replace('_', '-')} 값이 저장된 설정과 일치하지 않습니다.")
         setattr(args, option, value)
 

@@ -151,6 +151,7 @@ uv run --locked --python 3.12 python -m games.either_or.full_match \
 | `--model-player <player_id>` | `--model-player P01` | Enables the model for the specified player. Other players follow the scripted policy. Repeat the flag to enable the model for more players. |
 | `--model-turns <call_limit>` | `--model-turns 12` | Sets a match-wide limit on model calls. |
 | `--no-allow-review` | `--no-allow-review` | Disables additional review before submission. This flag takes no value. |
+| `--no-persona` | `--no-persona` | Disables the fixed `P01`–`P16` player personas, useful for controlled model-comparison runs. |
 
 **Mix models across players.** P06, P09, and P16 use Sol low. The other 13 players use Luna medium and send image requests to Terra medium.
 

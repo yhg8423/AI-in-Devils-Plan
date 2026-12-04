@@ -27,11 +27,11 @@ from .simulation import ConcordiaBackend, ask_action, parallel_actions
 class LiveGrassBackend(ConcordiaBackend):
     def __init__(self, name: str, model: ActionLanguageModel, game: LayTheGrass, *,
                  allow_review: bool = True, reserve_review: Callable[[], bool] | None = None,
-                 relationships: Ratings | None = None):
+                 relationships: Ratings | None = None, use_persona: bool = True):
         self.game = game
         self.allow_review = allow_review
         self.reserve_review = reserve_review
-        super().__init__(name, model, relationships=relationships)
+        super().__init__(name, model, relationships=relationships, use_persona=use_persona)
 
     def reset(self) -> None:
         super().reset()
@@ -140,7 +140,7 @@ def transcript(path: Path, rows: list[dict]) -> None:
 
 
 def run(arena: Arena, model: ActionLanguageModel, model_name: str, output: Path, *,
-        allow_review: bool | None = None) -> None:
+        allow_review: bool | None = None, use_persona: bool | None = None) -> None:
     game = arena.environment
     output.mkdir(parents=True, exist_ok=True)
     log = output / "events.jsonl"
@@ -162,19 +162,30 @@ def run(arena: Arena, model: ActionLanguageModel, model_name: str, output: Path,
         if allow_review is not None and allow_review != saved_review:
             raise ValueError("잔디 깔기를 이어갈 때는 처음과 동일한 검토 설정을 사용하세요.")
         allow_review = saved_review
+        saved_persona = rows[0].get("persona", True)
+        if use_persona is not None and use_persona != saved_persona:
+            raise ValueError("잔디 깔기를 이어갈 때는 처음과 동일한 페르소나 설정을 사용하세요.")
+        use_persona = saved_persona
         if any(rows[0][key] != value for key, value in header.items() if key != "events"):
             raise ValueError("The existing match log has different settings")
         game.preview_planning = rows[0].get("preview_planning", False)
         game.discussion_notes = rows[0].get("discussion_notes", False)
     if allow_review is None:
         allow_review = True
+    if use_persona is None:
+        use_persona = True
     for player in arena.players:
         player.backend.allow_review = allow_review
+        if player.backend.use_persona != use_persona:
+            player.backend.use_persona = use_persona
+            player.backend.reset()
     header["effort"] = model.effort
     header["provider"] = model.provider
     header["preview_planning"] = game.preview_planning
     header["discussion_notes"] = game.discussion_notes
     header["allow_review"] = allow_review
+    if not use_persona:
+        header["persona"] = False
     with game.discussion.restore_history():
         for row in rows[1:]:
             if row["type"] == "step":
@@ -262,6 +273,8 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--allow-review", action=argparse.BooleanOptionalAction, default=None,
                         help="선택 5~8에서 제출 전 추가 검토 허용 (새 경기 기본값 켜짐)")
+    parser.add_argument("--persona", action=argparse.BooleanOptionalAction, default=None,
+                        help="참가자 ID별 고정 페르소나 적용 (새 경기 기본값 켜짐)")
     args = parser.parse_args()
     model_name = args.model if args.model is not None else DEFAULT_MODELS[args.provider]
     with ExitStack() as stack:
@@ -270,9 +283,11 @@ def main() -> None:
         except ValueError as error:
             parser.error(str(error))
         game = make_grass_game()
-        players = [Player(name=name, role_desc="잔디 깔기 참가자", backend=LiveGrassBackend(name, model, game))
+        players = [Player(name=name, role_desc="잔디 깔기 참가자",
+                          backend=LiveGrassBackend(name, model, game, use_persona=args.persona is not False))
                    for name in game.player_names]
-        run(Arena(players, game), model, model_name, args.output, allow_review=args.allow_review)
+        run(Arena(players, game), model, model_name, args.output, allow_review=args.allow_review,
+            use_persona=args.persona)
 
 
 if __name__ == "__main__":

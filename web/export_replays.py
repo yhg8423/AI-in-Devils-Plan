@@ -32,7 +32,7 @@ PREDECESSORS = (
 HEADER_FIELDS = (
     "type", "game", "players", "seed", "pieces", "model", "effort", "provider",
     "model_players", "model_overrides", "image_model", "image_model_overrides", "image_effort_overrides",
-    "allow_review", "model_turn_limit",
+    "allow_review", "persona", "model_turn_limit",
     "returnee", "returnee_pieces", "exile_schedule", "final_scores",
 )
 RESULT_FIELDS = (

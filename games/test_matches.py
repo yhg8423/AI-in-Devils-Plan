@@ -638,6 +638,60 @@ class MatchTest(unittest.TestCase):
             ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-super-vl:free", "high"),
         ])
 
+    def test_no_persona_omits_personas_across_actions_grass_relationships_and_resume(self):
+        prompts = []
+        interrupted = True
+        pass_action = '{"type":"pass","note":"다음 차례를 기다린다."}'
+
+        def complete(*, input, **kwargs):
+            text = input[0]["content"][0]["text"]
+            prompts.append(text)
+            if "비공개 관계 평가를 갱신하세요" in text:
+                action = "{}"
+            elif "잔디 깔기" in text or "pass" in text:
+                action = pass_action
+            else:
+                action = "대기"
+            return SimpleNamespace(status="completed", usage=None,
+                                   output_text=json.dumps({"action": action, "note": ""}))
+
+        def play(match):
+            self.assertFalse(match.use_persona)
+            self.assertEqual(match.decide("P01", "first", "첫 번째 선택", "대기", options=("대기",)), "대기")
+            if interrupted:
+                raise RuntimeError("interrupted before grass and relationships")
+            game = LayTheGrass(dict.fromkeys(match.players, 0), match.players, discussion_rounds=1)
+            game.reset()
+            backend = LimitedGrassBackend("P01", game, match, Mock())
+            self.assertEqual(backend.query("P01", "잔디 깔기 참가자", game.get_observation("P01")), pass_action)
+            match.event("placement", "관계 평가 근거", private=("P01", "P02"))
+            match.review_relationships("라운드 종료")
+            return {}
+
+        with (TemporaryDirectory() as directory, redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+              patch("games.models.OpenAI") as openai, patch("games.models._openai_key", return_value="fixture-key")):
+            openai.return_value.__enter__.return_value.responses.create.side_effect = complete
+            output = Path(directory) / "events.jsonl"
+            with self.assertRaisesRegex(RuntimeError, "interrupted before grass and relationships"):
+                run_cli(play, title="노페르소나 경기", seats=16, argv=[
+                    "--provider", "openai", "--model-player", "P01", "--model-turns", "5",
+                    "--no-persona", "--output", str(output),
+                ])
+            with self.assertRaises(SystemExit):
+                run_cli(play, title="노페르소나 경기", seats=16, argv=[
+                    "--resume", "--persona", "--output", str(output),
+                ])
+            interrupted = False
+            run_cli(play, title="노페르소나 경기", seats=16, argv=["--resume", "--output", str(output)])
+            header, *_, result = map(json.loads, output.read_text(encoding="utf-8").splitlines())
+            self.assertIs(header["persona"], False)
+            self.assertEqual(result["model_calls"], 3)
+
+        self.assertEqual(len(prompts), 3)
+        for text in prompts:
+            self.assertNotIn(persona_context("P01"), text)
+            self.assertNotIn("내 경기 페르소나", text)
+
     def test_either_or_preserves_live_grass_log_on_interrupt(self):
         with TemporaryDirectory() as directory, redirect_stderr(StringIO()):
             root = Path(directory)
