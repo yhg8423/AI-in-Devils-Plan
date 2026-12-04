@@ -502,11 +502,11 @@ export function BenchmarkPage() {
       ) : tab === "behavior" ? (
         <div className="behavior-section">
           <section className="behavior-card">
-            <h2>{tr("사회적 평판 (받은 평가 vs 남에게 준 평가)", "Social Reputation (Received vs. Given)")}</h2>
+            <h2>{tr("사회적 평판과 평가 성향", "Social Reputation & Evaluation Tendency")}</h2>
             <p className="section-note">
               {tr(
-                "기준점 50점 대비 다른 AI 참가자들로부터 받은 평균 친밀도·신뢰도와, 이 모델이 다른 참가자에게 부여한 평균 점수입니다.",
-                "Average affinity and trust ratings (baseline 50) received from other AI players compared with ratings given by this model.",
+                "기준점 50점 대비 다른 참가자들이 이 모델에게 매긴 평균 친밀도·신뢰도와, 이 모델이 다른 참가자를 평가할 때 매긴 평균 점수입니다.",
+                "Average affinity and trust scores (baseline 50) that other players assigned to this model, alongside the average scores this model assigned to others.",
               )}
             </p>
             <div className="benchmark-table-wrap">
@@ -514,12 +514,12 @@ export function BenchmarkPage() {
                 <thead>
                   <tr>
                     <th>{tr("모델", "Model")}</th>
-                    <th>{tr("받은 친밀도", "Recv Affinity")}</th>
-                    <th>{tr("받은 신뢰도", "Recv Trust")}</th>
-                    <th>{tr("준 친밀도", "Given Affinity")}</th>
-                    <th>{tr("준 신뢰도", "Given Trust")}</th>
-                    <th>{tr("받은 평가 수", "Recv Count")}</th>
-                    <th>{tr("준 평가 수", "Given Count")}</th>
+                    <th>{tr("받은 친밀도", "Received Affinity")}</th>
+                    <th>{tr("받은 신뢰도", "Received Trust")}</th>
+                    <th>{tr("상대 평가 친밀도", "Assigned Affinity")}</th>
+                    <th>{tr("상대 평가 신뢰도", "Assigned Trust")}</th>
+                    <th>{tr("받은 평가", "Received")}</th>
+                    <th>{tr("작성한 평가", "Submitted")}</th>
                   </tr>
                 </thead>
                 <tbody>
