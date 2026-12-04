@@ -17,17 +17,21 @@ const CAPABILITY_NOTES = {
     ko: "양자택일 · 미스터리 거래소 · 보석 암시장 (다자 협상, 정보 거래, 연맹·배신 판단)",
     en: "Either/Or · Mystery Stock Exchange · Gem Black Market (negotiation, alliances, information trading).",
   },
-  game_theory: {
-    ko: "무거운 13 · 경매 빙고 · HIT, STAY · 그라데이션 · 포인트 오목 (비공개 입찰, 리스크 관리, 상대 수 읽기)",
-    en: "Heavy 13 · Auction Bingo · HIT, STAY · Gradation · Point Gomoku (sealed bidding, risk management, reading opponents).",
+  strategy: {
+    ko: "무거운 13 · 경매 빙고 · 벽바둑 2 · HIT, STAY · 그라데이션 · 카드 장기 · 컬러 링크 · 포인트 오목 (상대 수읽기, 비공개 입찰, 보드 대결)",
+    en: "Heavy 13 · Auction Bingo · Wall Go 2 · HIT, STAY · Gradation · Card Janggi · Color Link · Point Gomoku (board play, sealed bidding, mind games).",
   },
   deduction: {
     ko: "러시안 룰렛 · 히든 워드 · 수식의 탑 · 비밀 코드 · 울타리 치기 · 수식 신호등 (단서 종합, 조건 탐색, 수식·단어 추리)",
     en: "Russian Roulette · Hidden Word · Equation Tower · Secret Code · Loop Fence · Equation Signal (clue synthesis, logic, equation & word deduction).",
   },
-  spatial_memory: {
-    ko: "돼지 저금통 · 벽바둑 2 · 카드 장기 · 컬러 링크 · 피스 퍼즐 · 달라진 그림 찾기 · 대칭 퍼즐 · 만국기 · 네모 세기 (보드 수읽기, 공간 배치, 시각·상태 기억)",
-    en: "Piggy Bank · Wall Go 2 · Card Janggi · Color Link · Piece Puzzle · Spot the Difference · Symmetrical Puzzle · Flags · Rectangle Counting (spatial planning, board play, visual & state memory).",
+  spatial: {
+    ko: "피스 퍼즐 · 대칭 퍼즐 · 네모 세기 (도형 조합, 대칭 구성, 공간 지각)",
+    en: "Piece Puzzle · Symmetrical Puzzle · Rectangle Counting (shape assembly, symmetry, spatial perception).",
+  },
+  memory: {
+    ko: "돼지 저금통 · 달라진 그림 찾기 · 만국기 (단기 기억, 상태 추적, 시각 관찰)",
+    en: "Piggy Bank · Spot the Difference · Flags (short-term memory, state tracking, visual observation).",
   },
 };
 

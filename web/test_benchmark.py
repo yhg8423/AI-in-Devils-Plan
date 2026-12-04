@@ -136,7 +136,7 @@ class BenchmarkTest(unittest.TestCase):
             ])
 
             report = benchmark_report(root)
-            self.assertEqual(len(report["capabilities"]), 4)
+            self.assertEqual(len(report["capabilities"]), 5)
             self.assertEqual(len(report["campaigns"]), 1)
             campaign = report["campaigns"][0]
             self.assertTrue(campaign["mixed"])

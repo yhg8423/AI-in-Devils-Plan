@@ -12,36 +12,37 @@ from .spectator import CASE_STAGES, EXILE_GAMES, case_catalog, find_matches
 
 
 CAPABILITIES = (
-    {"id": "social", "ko": "협상·정치·사회적 추론", "en": "Social & Negotiation"},
-    {"id": "game_theory", "ko": "심리전·베팅·게임이론", "en": "Game Theory & Betting"},
-    {"id": "deduction", "ko": "추리·논리·수리", "en": "Deduction & Logic"},
-    {"id": "spatial_memory", "ko": "공간·기억·보드", "en": "Spatial, Memory & Board"},
+    {"id": "social", "ko": "협상·사회적 추론", "en": "Social & Negotiation"},
+    {"id": "strategy", "ko": "전략·심리전", "en": "Strategy & Mind Games"},
+    {"id": "deduction", "ko": "추리·논리", "en": "Deduction & Logic"},
+    {"id": "spatial", "ko": "공간·도형 퍼즐", "en": "Spatial Puzzles"},
+    {"id": "memory", "ko": "기억·관찰", "en": "Memory & Observation"},
 )
 
 STAGE_CAPABILITY = {
     "1일차 메인 매치": "social",
-    "1일차 감옥 매치": "game_theory",
+    "1일차 감옥 매치": "strategy",
     "2일차 메인 매치": "social",
     "2일차 감옥 매치": "deduction",
     "3일차 메인 매치": "social",
-    "3일차 감옥 매치": "spatial_memory",
-    "4일차 메인 매치": "game_theory",
-    "4일차 감옥 매치": "spatial_memory",
+    "3일차 감옥 매치": "memory",
+    "4일차 메인 매치": "strategy",
+    "4일차 감옥 매치": "strategy",
     "5일차 메인 매치": "deduction",
     "5일차 감옥 매치": "deduction",
-    "6일차 메인 매치": "game_theory",
-    "6일차 감옥 매치": "game_theory",
-    "7일차 결승 1경기": "spatial_memory",
-    "7일차 결승 2경기": "spatial_memory",
+    "6일차 메인 매치": "strategy",
+    "6일차 감옥 매치": "strategy",
+    "7일차 결승 1경기": "strategy",
+    "7일차 결승 2경기": "strategy",
     "7일차 결승 3경기": "deduction",
-    "유배지 매치 1": "spatial_memory",
-    "유배지 매치 2": "spatial_memory",
+    "유배지 매치 1": "spatial",
+    "유배지 매치 2": "memory",
     "유배지 매치 3": "deduction",
     "유배지 매치 4": "deduction",
-    "유배지 매치 5": "spatial_memory",
-    "유배지 매치 6": "spatial_memory",
-    "유배지 매치 7": "spatial_memory",
-    "유배지 매치 8": "game_theory",
+    "유배지 매치 5": "spatial",
+    "유배지 매치 6": "memory",
+    "유배지 매치 7": "spatial",
+    "유배지 매치 8": "strategy",
 }
 
 STAGE_DAY = {
@@ -279,7 +280,7 @@ def benchmark_report(root: Path) -> dict:
             header, result, metrics = scanned
             game = canonical_game_title(header.get("game", ""))
             stage = game.split(" · ", 1)[0]
-            capability = STAGE_CAPABILITY.get(stage, "spatial_memory")
+            capability = STAGE_CAPABILITY.get(stage, "strategy")
             players = [p for p in header.get("players", []) if p != "G01"]
             live_players = [p for p in players if _player_model_info(header, p) is not None]
             if not live_players:
