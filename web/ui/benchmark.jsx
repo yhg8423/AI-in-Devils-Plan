@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from "react";
 import {Selector} from "@astryxdesign/core/Selector";
 import {Tab, TabList} from "@astryxdesign/core/TabList";
-import {caseTitle, shortModelName} from "./cases.js";
+import {caseTitle} from "./cases.js";
 import {runHref} from "./home.jsx";
 import {LoadingStatus} from "./loading-status.jsx";
 import {en, gameTitle, tr} from "./locale.js";
@@ -34,12 +34,6 @@ const CAPABILITY_NOTES = {
     en: "Piggy Bank · Spot the Difference · Flags (short-term memory, state tracking, visual observation).",
   },
 };
-
-function formatModelKey(key) {
-  if (typeof key !== "string") return key;
-  const [model, ...rest] = key.split(" · ");
-  return [shortModelName(model), ...rest].join(" · ");
-}
 
 function formatPct(value) {
   return value == null ? "—" : `${value.toFixed(1)}%`;
@@ -421,7 +415,7 @@ function SurvivalSankey({campaign, colors}) {
           key,
           kind: "living",
           d: sankeyPath(mNode.x + nodeW, y0t, y0b, nextMain.nodes[key].x, y1t, y1b),
-          tip: `${formatModelKey(key)}: ${tr(`${curMain.day}일차 메인 → 생활동 → ${nextLabel}`, `Day ${curMain.day} Main → Living → ${nextLabel}`)} (${living}${tr("명", "")})`,
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 → 생활동 → ${nextLabel}`, `Day ${curMain.day} Main → Living → ${nextLabel}`)} (${living}${tr("명", "")})`,
         });
       }
 
@@ -435,7 +429,7 @@ function SurvivalSankey({campaign, colors}) {
           key,
           kind: "prison",
           d: sankeyPath(mNode.x + nodeW, y0t, y0b, curPrison.nodes[key].x, y1t, y1b),
-          tip: `${formatModelKey(key)}: ${tr(`${curMain.day}일차 메인 → 감옥동`, `Day ${curMain.day} Main → Prison`)} (${toPrison}${tr("명", "")})`,
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 → 감옥동`, `Day ${curMain.day} Main → Prison`)} (${toPrison}${tr("명", "")})`,
         });
       }
 
@@ -450,7 +444,7 @@ function SurvivalSankey({campaign, colors}) {
           count: toExile,
           label: curMain.day <= 5 && hasExiles ? tr(`-${toExile} 유배`, `-${toExile} ex`) : `-${toExile}`,
           ...drop,
-          tip: `${formatModelKey(key)}: ${tr(`${curMain.day}일차 메인 탈락`, `Day ${curMain.day} Main eliminated`)} (${toExile}${tr("명", "")})`,
+          tip: `${key}: ${tr(`${curMain.day}일차 메인 탈락`, `Day ${curMain.day} Main eliminated`)} (${toExile}${tr("명", "")})`,
         });
       }
     }
@@ -470,7 +464,7 @@ function SurvivalSankey({campaign, colors}) {
             key,
             kind: "prison_survive",
             d: sankeyPath(pNode.x + nodeW, y0t, y0b, nextMain.nodes[key].x, y1t, y1b),
-            tip: `${formatModelKey(key)}: ${tr(`${curPrison.day}일차 감옥 생존 → ${nextLabel}`, `Day ${curPrison.day} Prison survived → ${nextLabel}`)} (${surv}${tr("명", "")})`,
+            tip: `${key}: ${tr(`${curPrison.day}일차 감옥 생존 → ${nextLabel}`, `Day ${curPrison.day} Prison survived → ${nextLabel}`)} (${surv}${tr("명", "")})`,
           });
         }
 
@@ -484,7 +478,7 @@ function SurvivalSankey({campaign, colors}) {
             count: elim,
             label: curPrison.day <= 5 && hasExiles ? tr(`-${elim} 유배`, `-${elim} ex`) : `-${elim}`,
             ...drop,
-            tip: `${formatModelKey(key)}: ${tr(`${curPrison.day}일차 감옥 탈락`, `Day ${curPrison.day} Prison eliminated`)} (${elim}${tr("명", "")})`,
+            tip: `${key}: ${tr(`${curPrison.day}일차 감옥 탈락`, `Day ${curPrison.day} Prison eliminated`)} (${elim}${tr("명", "")})`,
           });
         }
       }
@@ -505,7 +499,7 @@ function SurvivalSankey({campaign, colors}) {
           key,
           kind: "living",
           d: sankeyPath(fNode.x + nodeW, y0t, y0b, champNode.nodes[winKey].x, y1t, y1b),
-          tip: `${formatModelKey(key)}: ${tr("결승 우승", "Final Champion")} (${campaign.champion.player})`,
+          tip: `${key}: ${tr("결승 우승", "Final Champion")} (${campaign.champion.player})`,
         });
       }
       const remaining = fNode.count - fNode.outUsed;
@@ -518,7 +512,7 @@ function SurvivalSankey({campaign, colors}) {
           count: remaining,
           label: tr("준우승", "2nd"),
           ...drop,
-          tip: `${formatModelKey(key)}: ${tr("결승 준우승", "Final Runner-up")}`,
+          tip: `${key}: ${tr("결승 준우승", "Final Runner-up")}`,
         });
       }
     }
@@ -542,7 +536,7 @@ function SurvivalSankey({campaign, colors}) {
             key,
             kind: "exile",
             d: sankeyPath(eNode.x + nodeW, y0t, y0b, nextEx.nodes[key].x, y1t, y1b),
-            tip: `${formatModelKey(key)}: ${curEx.meta.stage} → ${nextEx.meta.stage} (${surv}${tr("명", "")})`,
+            tip: `${key}: ${curEx.meta.stage} → ${nextEx.meta.stage} (${surv}${tr("명", "")})`,
           });
         } else if (i === exileNodes.length - 1 && flow?.exile_return?.model_key === key) {
           const day6 = mainNodes.find((m) => m.day === 6);
@@ -554,7 +548,7 @@ function SurvivalSankey({campaign, colors}) {
               key,
               kind: "return",
               d: sankeyPath(eNode.x + nodeW, y0t, y0b, day6.nodes[key].x, y1t, y1b),
-              tip: `${formatModelKey(key)}: ${tr(`유배지 최종 복귀 (${flow.exile_return.player}) → 6일차 메인`, `Exile Return (${flow.exile_return.player}) → Day 6 Main`)}`,
+              tip: `${key}: ${tr(`유배지 최종 복귀 (${flow.exile_return.player}) → 6일차 메인`, `Exile Return (${flow.exile_return.player}) → Day 6 Main`)}`,
             });
           }
         }
@@ -570,7 +564,7 @@ function SurvivalSankey({campaign, colors}) {
           count: elim,
           label: `-${elim}`,
           ...drop,
-          tip: `${formatModelKey(key)}: ${curEx.meta.stage} ${tr("최종 탈락", "eliminated")} (${elim}${tr("명", "")})`,
+          tip: `${key}: ${curEx.meta.stage} ${tr("최종 탈락", "eliminated")} (${elim}${tr("명", "")})`,
         });
       }
     }
@@ -601,7 +595,7 @@ function SurvivalSankey({campaign, colors}) {
               onBlur={() => setHovered(null)}
             >
               <span className="model-dot" style={{background: colors[key] ?? MODEL_COLORS[0]}} aria-hidden="true" />
-              {formatModelKey(key)}
+              {key}
             </button>
           );
         })}
@@ -690,7 +684,7 @@ function SurvivalSankey({campaign, colors}) {
                     stroke="#10161e"
                     strokeWidth="1"
                   >
-                    <title>{`${formatModelKey(key)}: ${node.count}${tr("명", "")}`}</title>
+                    <title>{`${key}: ${node.count}${tr("명", "")}`}</title>
                   </rect>
                   {node.h >= 12 && (
                     <text
@@ -907,7 +901,7 @@ export function BenchmarkPage() {
                     <div className="model-cell">
                       <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
                       <div>
-                        <strong>{shortModelName(row.model)}</strong>
+                        <strong>{row.model}</strong>
                         <small>{[row.provider, row.effort].filter(Boolean).join(" · ") || "—"}</small>
                       </div>
                     </div>
@@ -979,7 +973,7 @@ export function BenchmarkPage() {
                         <div className="cap-row-head">
                           <span className="cap-model">
                             <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
-                            {formatModelKey(row.key)}
+                            {row.key}
                           </span>
                           <span className="cap-meta">
                             <span className="num">
@@ -1041,7 +1035,7 @@ export function BenchmarkPage() {
                       <td>
                         <span className="cap-model">
                           <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
-                          {formatModelKey(row.key)}
+                          {row.key}
                         </span>
                       </td>
                       <td className="num">{formatNum(row.avgAffinity)}</td>
@@ -1080,7 +1074,7 @@ export function BenchmarkPage() {
                   <li key={row.key}>
                     <span className="cap-model">
                       <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
-                      {formatModelKey(row.key)}
+                      {row.key}
                     </span>
                     <div className="stacked-track">
                       {total > 0 && (
@@ -1134,7 +1128,7 @@ export function BenchmarkPage() {
                       <td>
                         <span className="cap-model">
                           <span className="model-dot" style={{background: colors[row.key]}} aria-hidden="true" />
-                          {formatModelKey(row.key)}
+                          {row.key}
                         </span>
                       </td>
                       <td className="num">{row.actions}</td>
@@ -1169,7 +1163,7 @@ export function BenchmarkPage() {
                   <thead>
                     <tr>
                       <th>{tr("모델 비교", "Matchup")}</th>
-                      {h2hMatrix.modelKeys.map((key) => <th key={key}>{formatModelKey(key)}</th>)}
+                      {h2hMatrix.modelKeys.map((key) => <th key={key}>{key}</th>)}
                     </tr>
                   </thead>
                   <tbody>
@@ -1177,7 +1171,7 @@ export function BenchmarkPage() {
                       <tr key={rowKey}>
                         <th scope="row">
                           <span className="model-dot" style={{background: colors[rowKey]}} aria-hidden="true" />
-                          {formatModelKey(rowKey)}
+                          {rowKey}
                         </th>
                         {h2hMatrix.modelKeys.map((colKey) => {
                           if (rowKey === colKey) return <td key={colKey} className="h2h-self">—</td>;
@@ -1213,8 +1207,8 @@ export function BenchmarkPage() {
                     <p>
                       {campaign.champion
                         ? tr(
-                            `우승: ${campaign.champion.player} (${formatModelKey(campaign.champion.model_key)})`,
-                            `Champion: ${campaign.champion.player} (${formatModelKey(campaign.champion.model_key)})`,
+                            `우승: ${campaign.champion.player} (${campaign.champion.model_key})`,
+                            `Champion: ${campaign.champion.player} (${campaign.champion.model_key})`,
                           )
                         : tr("진행 중 / 결승 미완료", "In progress / Final incomplete")}
                     </p>
