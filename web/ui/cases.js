@@ -27,7 +27,7 @@ function caseLabel(record) {
 export function caseTitle(record) {
   const models = new Set([record, ...Object.values(record.model_overrides ?? {})].map(({model}) => modelName(model)));
   if (models.has("upstage/solar-mini-4-5")) {
-    return tr("활성 27B 크기 이하 모델이 겨룹니다.", "Models up to 27B active parameters compete.");
+    return tr("경량·효율 모델 6종이 겨룹니다.", "Six lightweight, efficient models compete.");
   }
   if (models.size >= 3) {
     return tr("다양한 종류의 모델이 겨룹니다.", "A variety of models compete.");
