@@ -200,7 +200,7 @@ function modelColorMap(models) {
 
 function campaignLabel(campaign) {
   const base = caseTitle(campaign);
-  return campaign.persona === false ? `${base} (${tr("노페르소나", "No persona")})` : base;
+  return campaign.persona === false ? `${base} (${tr("페르소나 없음", "No persona")})` : base;
 }
 
 function sankeyPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
@@ -716,7 +716,7 @@ function SurvivalSankey({campaign, colors}) {
 export function BenchmarkPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
-  const [scope, setScope] = useState("all");
+  const [scope, setScope] = useState("");
   const [tab, setTab] = useState("leaderboard");
   const [sortBy, setSortBy] = useState("avgRank");
 
@@ -724,7 +724,10 @@ export function BenchmarkPage() {
     const controller = new AbortController();
     fetchBenchmark(controller.signal)
       .then((report) => {
-        if (!controller.signal.aborted) setData(report);
+        if (!controller.signal.aborted) {
+          setData(report);
+          if (report.campaigns?.length) setScope(report.campaigns[0].id);
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) {
@@ -738,9 +741,9 @@ export function BenchmarkPage() {
   const capabilities = data?.capabilities ?? [];
 
   const filteredCampaigns = useMemo(() => {
-    if (scope === "all") return campaigns;
-    if (scope === "no_persona") return campaigns.filter((c) => c.persona === false);
-    return campaigns.filter((c) => c.id === scope);
+    if (!campaigns.length) return [];
+    const selected = campaigns.find((c) => c.id === scope) ?? campaigns[0];
+    return selected ? [selected] : [];
   }, [campaigns, scope]);
 
   const summary = useMemo(
@@ -759,18 +762,11 @@ export function BenchmarkPage() {
 
   const colors = useMemo(() => modelColorMap(summary.models), [summary.models]);
 
-  const scopeOptions = useMemo(() => {
-    const base = [
-      {value: "all", label: tr("전체 혼합 플레이 기록", "All mixed replays")},
-    ];
-    if (campaigns.some((c) => c.persona === false)) {
-      base.push({value: "no_persona", label: tr("노페르소나 실험만", "No-persona runs only")});
-    }
-    for (const c of campaigns) {
-      base.push({value: c.id, label: campaignLabel(c)});
-    }
-    return base;
-  }, [campaigns]);
+  const scopeOptions = useMemo(
+    () => campaigns.map((c) => ({value: c.id, label: campaignLabel(c)})),
+    [campaigns],
+  );
+  const activeCampaign = filteredCampaigns[0] ?? null;
 
   const h2hMatrix = useMemo(() => {
     const modelKeys = sortedModels.map((m) => m.key);
@@ -815,10 +811,10 @@ export function BenchmarkPage() {
       </div>
       <div className="benchmark-controls">
         <Selector
-          label={tr("집계 범위", "Scope")}
+          label={tr("플레이 기록", "Replay")}
           size="sm"
           variant="secondary"
-          value={scope}
+          value={activeCampaign?.id ?? ""}
           options={scopeOptions}
           onChange={setScope}
         />
@@ -827,8 +823,8 @@ export function BenchmarkPage() {
 
     <section className="benchmark-kpis" aria-label={tr("집계 요약", "Summary")}>
       <div className="kpi-card">
-        <span>{tr("플레이 기록", "Replays")}</span>
-        <strong>{filteredCampaigns.length}</strong>
+        <span>{tr("우승", "Champion")}</span>
+        <strong>{activeCampaign?.champion ? activeCampaign.champion.player : "—"}</strong>
       </div>
       <div className="kpi-card">
         <span>{tr("비교 모델", "Models")}</span>
