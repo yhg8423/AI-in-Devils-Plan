@@ -298,13 +298,15 @@ class OpenAILanguageModel(ActionLanguageModel):
 
 class ChatCompletionsLanguageModel(ActionLanguageModel):
     def __init__(self, model: str, client: OpenAI, *, provider: str, service: str, effort: str = DEFAULT_EFFORT,
-                 image_model: str | None = None, image_effort: str | None = None):
+                 image_model: str | None = None, image_effort: str | None = None,
+                 extra_body: dict | None = None):
         super().__init__(effort=effort, image_effort=image_effort)
         self.provider = provider
         self._service = service
         self._model = model
         self._image_model = image_model
         self._client = client
+        self._extra_body = extra_body
 
     def _complete(self, model_input: str) -> str:
         images = self._images.get()
@@ -323,16 +325,19 @@ class ChatCompletionsLanguageModel(ActionLanguageModel):
         else:
             content = model_input
         schema = self._response_schema()
+        request_kwargs = {
+            "model": model,
+            "messages": [{"role": "user", "content": content}],
+            "reasoning_effort": self._request_effort(),
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "game_action", "strict": True, "schema": schema},
+            },
+        }
+        if self._extra_body:
+            request_kwargs["extra_body"] = self._extra_body
         try:
-            response = self._client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": content}],
-                reasoning_effort=self._request_effort(),
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {"name": "game_action", "strict": True, "schema": schema},
-                },
-            )
+            response = self._client.chat.completions.create(**request_kwargs)
         except APIStatusError as error:
             raise RuntimeError(
                 f"{self._service} API 요청 실패 (HTTP {error.status_code}, {error.code or 'unknown'})"
@@ -505,9 +510,12 @@ def open_model(provider: str, model: str, *, effort: str = DEFAULT_EFFORT,
                     base_url="https://api.upstage.ai/v1", timeout=90.0) as client:
             yield ChatCompletionsLanguageModel(model, client, provider="upstage", service="Upstage", **options)
     elif provider == "openrouter":
+        sort = os.getenv("OPENROUTER_PROVIDER_SORT", "").strip()
+        extra_body = {"provider": {"sort": sort}} if sort else None
         with OpenAI(api_key=_api_key(env_path, "OPENROUTER_API_KEY"),
                     base_url="https://openrouter.ai/api/v1", timeout=90.0) as client:
-            yield ChatCompletionsLanguageModel(model, client, provider="openrouter", service="OpenRouter", **options)
+            yield ChatCompletionsLanguageModel(model, client, provider="openrouter", service="OpenRouter",
+                                               extra_body=extra_body, **options)
     elif provider == "claude-code":
         if which("claude") is None:
             raise ValueError("Claude Code CLI를 설치하고 claude 명령이 PATH에 있는지 확인하세요.")
