@@ -556,6 +556,8 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
     parser.add_argument("--resume", action="store_true", help="--output에 지정한 중단된 매치의 기록에서 이어서 실행")
     parser.add_argument("--model", help="참가자에게 사용할 모델")
     parser.add_argument("--image-model", help="기본 제공자의 이미지 요청에 사용할 모델")
+    parser.add_argument("--image-provider", choices=DEFAULT_MODELS,
+                        help="이미지 요청에 사용할 별도 모델 제공자 (생략 시 참가자의 기본 제공자)")
     parser.add_argument("--image-model-for", action="append", type=parse_group_image_model, default=[],
                         metavar="[PROVIDER:]MODEL:EFFORT:IMAGE_MODEL[:IMAGE_EFFORT]",
                         help="제공자, 모델, effort별 이미지용 모델. 이미지 effort를 지정할 때는 제공자도 써야 합니다.")
@@ -741,19 +743,21 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
                 parser.error("--image-model-for이 저장된 설정과 일치하지 않습니다.")
             image_overrides, image_efforts = saved_images, saved_efforts
 
-        opened_models: dict[tuple[str, str, str, str | None, str | None], ActionLanguageModel] = {}
+        opened_models: dict[tuple[str, str, str, str | None, str | None, str | None], ActionLanguageModel] = {}
         models = {}
         if settings and model_turns:
             assignments = {}
             for name, (player_provider, model, player_effort) in settings.items():
-                default_image = args.image_model if player_provider == provider else None
+                default_image = args.image_model if (player_provider == provider or args.image_provider) else None
                 assignments[name] = (player_provider, model, player_effort,
-                                     image_overrides.get(name, default_image), image_efforts.get(name))
+                                     image_overrides.get(name, default_image), image_efforts.get(name),
+                                     args.image_provider)
             try:
                 for config in dict.fromkeys(assignments.values()):
-                    player_provider, model, model_effort, image_model, image_effort = config
+                    player_provider, model, model_effort, image_model, image_effort, image_provider = config
                     opened_models[config] = stack.enter_context(open_model(
-                        player_provider, model, effort=model_effort, image_model=image_model, image_effort=image_effort,
+                        player_provider, model, effort=model_effort, image_model=image_model,
+                        image_effort=image_effort, image_provider=image_provider,
                     ))
             except ValueError as error:
                 parser.error(str(error))
@@ -814,6 +818,8 @@ def run_cli(play, *, title: str, seats: int | tuple[int, ...],
             header["model_overrides"] = model_overrides
         if models and args.image_model:
             header["image_model"] = args.image_model
+        if models and args.image_provider:
+            header["image_provider"] = args.image_provider
         if models and image_overrides:
             header["image_model_overrides"] = image_overrides
         if models and image_efforts:
@@ -881,6 +887,9 @@ def restore_resume_args(args, saved: dict, *, guest: str | None = None) -> None:
                                    or saved["effort"] not in EFFORTS))):
         raise ValueError("참가자나 모델 설정의 형식이 올바르지 않습니다.")
 
+    saved_image_provider = saved.get("image_provider")
+    if saved_image_provider is not None and saved_image_provider not in DEFAULT_MODELS:
+        raise ValueError("저장된 이미지 제공자 설정이 올바르지 않습니다.")
     for option, value in {
         "seed": saved["seed"],
         "model": saved["model"],
@@ -890,6 +899,7 @@ def restore_resume_args(args, saved: dict, *, guest: str | None = None) -> None:
         "allow_review": saved["allow_review"],
         "persona": saved_persona,
         "image_model": saved.get("image_model"),
+        "image_provider": saved_image_provider,
     }.items():
         provided = getattr(args, option)
         if provided is not None and provided != value and (model_players or option in {"seed", "model", "allow_review", "persona"}):

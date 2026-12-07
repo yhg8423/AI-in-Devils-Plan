@@ -692,6 +692,56 @@ class MatchTest(unittest.TestCase):
             self.assertNotIn(persona_context("P01"), text)
             self.assertNotIn("내 경기 페르소나", text)
 
+    def test_cross_provider_image_provider_routes_images_to_codex_and_resumes(self):
+        codex_calls = []
+        interrupted = True
+
+        def complete_codex(command, *, input, **kwargs):
+            model = command[command.index("--model") + 1]
+            effort = next(json.loads(arg.split("=", 1)[1]) for arg in command if arg.startswith("model_reasoning_effort="))
+            self.assertIn("--image", command)
+            codex_calls.append((model, effort))
+            event = {"type": "item.completed", "item": {"type": "agent_message",
+                     "text": json.dumps({"action": "360", "note": "이미지 확인"})}}
+            return CompletedProcess(command, 0, json.dumps(event), "")
+
+        def play(match):
+            self.assertEqual(match.decide("P01", "text", "텍스트 선택", "대기", options=("대기", "진행")), "진행")
+            if interrupted:
+                raise RuntimeError("interrupted before image turn")
+            self.assertEqual(match.decide("P01", "cubes", "그림을 보세요.", "0", images=(b"img",),
+                                          options=("0", "360")), "360")
+            return {}
+
+        with (TemporaryDirectory() as directory, redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+              patch.dict("os.environ", {"OPENROUTER_API_KEY": "or-key"}, clear=True),
+              patch("games.models.OpenAI") as openai,
+              patch("games.models.subprocess.run", side_effect=complete_codex)):
+            client = openai.return_value.__enter__.return_value
+            client.chat.completions.create.return_value = SimpleNamespace(
+                choices=[SimpleNamespace(finish_reason="stop",
+                                         message=SimpleNamespace(content='{"action":"진행","note":""}'))],
+                usage=None,
+            )
+            output = Path(directory) / "events.jsonl"
+            with self.assertRaisesRegex(RuntimeError, "interrupted before image turn"):
+                run_cli(play, title="교차 이미지 제공자", seats=2, argv=[
+                    "--provider", "openrouter", "--model", "upstage/solar-mini-4-5", "--effort", "medium",
+                    "--image-provider", "codex",
+                    "--image-model-for", "openrouter:upstage/solar-mini-4-5:medium:gpt-6.1-terra:low",
+                    "--model-player", "P01", "--output", str(output),
+                ])
+            interrupted = False
+            run_cli(play, title="교차 이미지 제공자", seats=2, argv=["--resume", "--output", str(output)])
+            header, *_, result = map(json.loads, output.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(header["provider"], "openrouter")
+            self.assertEqual(header["image_provider"], "codex")
+            self.assertEqual(header["image_model_overrides"], {"P01": "gpt-6.1-terra"})
+            self.assertEqual(header["image_effort_overrides"], {"P01": "low"})
+            self.assertEqual(result["model_calls"], 2)
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+        self.assertEqual(codex_calls, [("gpt-6.1-terra", "low")])
+
     def test_either_or_preserves_live_grass_log_on_interrupt(self):
         with TemporaryDirectory() as directory, redirect_stderr(StringIO()):
             root = Path(directory)

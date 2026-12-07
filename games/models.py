@@ -4,7 +4,7 @@ from abc import abstractmethod
 from base64 import b64encode
 from collections import Counter
 from collections.abc import Callable, Sequence
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 import json
@@ -86,6 +86,7 @@ class ActionLanguageModel(LanguageModel):
     def __init__(self, *, effort: str = DEFAULT_EFFORT, image_effort: str | None = None):
         self.effort = effort
         self._image_effort = image_effort
+        self._image_backend: ActionLanguageModel | None = None
         self.calls = 0
         self.usage: Counter[str] = Counter()
         self._stats_lock = Lock()
@@ -161,7 +162,16 @@ class ActionLanguageModel(LanguageModel):
         if (turn := self._turn.get()) is not None:
             turn.calls += 1
             turn.record_prompt(model_input)
-        response = json.loads(self._complete(model_input))
+        images = self._images.get()
+        if images and self._image_backend is not None:
+            with (
+                self._image_backend.attached_images(images),
+                self._image_backend.capture_strategy(allow_review=note.allow_review) if note is not None else nullcontext(),
+            ):
+                raw = self._image_backend._complete(model_input)
+        else:
+            raw = self._complete(model_input)
+        response = json.loads(raw)
         if note is not None:
             note.text = response.get("note", "").strip()[:STRATEGY_NOTE_LIMIT]
             note.review_requested = note.allow_review and response.get("review") is True
@@ -497,7 +507,16 @@ def _openai_key(env_path: Path) -> str:
 
 @contextmanager
 def open_model(provider: str, model: str, *, effort: str = DEFAULT_EFFORT,
-               image_model: str | None = None, image_effort: str | None = None):
+               image_model: str | None = None, image_effort: str | None = None,
+               image_provider: str | None = None):
+    if image_model and image_provider and image_provider != provider:
+        with (
+            open_model(provider, model, effort=effort) as text_model,
+            open_model(image_provider, image_model, effort=image_effort or effort) as image_backend,
+        ):
+            text_model._image_backend = image_backend
+            yield text_model
+        return
     env_path = Path(__file__).resolve().parents[1] / ".env"
     options = {"effort": effort, "image_model": image_model, "image_effort": image_effort}
     if provider == "openai":
