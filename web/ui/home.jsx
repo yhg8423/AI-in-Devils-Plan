@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
-import {caseTitle, gameOrder} from "./cases.js";
+import {caseTitle, gameOrder, shortModelName} from "./cases.js";
 import {drawSet, setHeight, setPoint, setWidth} from "./floor.js";
 import {fetchCases} from "./replay.js";
 import {Sprite} from "./scene.jsx";
@@ -210,12 +210,12 @@ export function CasePicker({game, onClose}) {
                   {match.model_counts?.map(({provider, model, effort, count, guest, image_model: imageModel}) => (
                     <li key={`${provider}-${model}-${effort}-${imageModel}-${Boolean(guest)}`}>
                       {guest && tr("게스트 G01: ", "Guest G01: ")}
-                      {provider && `${provider} · `}{model ?? tr("스크립트", "Scripted")}{effort && ` ${effort}`}
+                      {provider && `${provider} · `}{model ? shortModelName(model) : tr("스크립트", "Scripted")}{effort && ` ${effort}`}
                       {count !== null && tr(` (${count}명)`, ` (${count} ${count === 1 ? "player" : "players"})`)}
-                      {imageModel && (!sharedImageModel || guest) && <ul><li>↳ {tr("이미지 모델", "Image model")}: {imageModel}</li></ul>}
+                      {imageModel && (!sharedImageModel || guest) && <ul><li>↳ {tr("이미지 모델", "Image model")}: {shortModelName(imageModel)}</li></ul>}
                     </li>
                   ))}
-                  {footerImageModel && <li>{tr("이미지 모델", "Image model")}: {footerImageModel}</li>}
+                  {footerImageModel && <li>{tr("이미지 모델", "Image model")}: {shortModelName(footerImageModel)}</li>}
                 </ul>
               </div>}
               <span className="home-card-state">{tr("플레이 확인하기", "Watch the replay")} <span aria-hidden="true">→</span></span>

@@ -3,7 +3,7 @@ import {Button} from "@astryxdesign/core/Button";
 import {Selector} from "@astryxdesign/core/Selector";
 import {Tab, TabList} from "@astryxdesign/core/TabList";
 import {choiceCountLabel, choiceOptionLabel, choiceResults, optionsByChoice} from "./choice-results.js";
-import {caseMatches} from "./cases.js";
+import {caseMatches, shortModelName} from "./cases.js";
 import {BingoInformation, BingoStage, bingoSetPoint, bingoWhisperPoints, drawBingoSet} from "./auction-bingo.jsx";
 import {applyBingoEvent, bingoActionText, bingoEventText} from "./auction-bingo-state.js";
 import {applyHiddenEvent, hiddenActionText, hiddenEventText, HiddenWordStage, HiddenWordInformation} from "./hidden-word.jsx";
@@ -1235,9 +1235,11 @@ function Stage({state, replay, choiceResult, gemExchange}) {
 }
 
 function modelSettings(model, effort, provider, imageModel, imageEffort = effort) {
-  const settings = effort ? `${model} ${effort} effort` : model;
+  const shortModel = shortModelName(model);
+  const shortImage = shortModelName(imageModel);
+  const settings = effort ? `${shortModel} ${effort} effort` : shortModel;
   const text = provider ? `${provider} · ${settings}` : settings;
-  const image = imageEffort ? `${imageModel} ${imageEffort} effort` : imageModel;
+  const image = imageEffort ? `${shortImage} ${imageEffort} effort` : shortImage;
   return imageModel ? `${text} · ${tr("이미지", "Image")}: ${image}` : text;
 }
 

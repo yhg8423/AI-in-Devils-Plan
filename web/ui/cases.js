@@ -13,9 +13,16 @@ export function caseMatches({matches, exile_matches: exileMatches = []}) {
   return [...matches, ...exileMatches].sort((first, second) => position(first) - position(second));
 }
 
+export function shortModelName(id) {
+  if (typeof id !== "string") return id;
+  const slash = id.indexOf("/");
+  return slash >= 0 ? id.slice(slash + 1) : id;
+}
+
 function modelName(id) {
-  const family = id?.match(/^gpt-\d+(?:\.\d+)?-(luna|sol|terra|astra)$/)?.[1];
-  return family ? family[0].toUpperCase() + family.slice(1) : id;
+  const short = shortModelName(id);
+  const family = short?.match(/^gpt-\d+(?:\.\d+)?-(luna|sol|terra|astra)$/)?.[1];
+  return family ? family[0].toUpperCase() + family.slice(1) : short;
 }
 
 function caseLabel(record) {
@@ -26,7 +33,7 @@ function caseLabel(record) {
 
 export function caseTitle(record) {
   const models = new Set([record, ...Object.values(record.model_overrides ?? {})].map(({model}) => modelName(model)));
-  if (models.has("upstage/solar-mini-4-5")) {
+  if (models.has("solar-mini-4-5")) {
     return tr("경량·효율 모델 6종이 겨룹니다.", "Six lightweight, efficient models compete.");
   }
   if (models.size >= 3) {
