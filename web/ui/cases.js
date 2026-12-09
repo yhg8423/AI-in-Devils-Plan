@@ -33,6 +33,9 @@ function caseLabel(record) {
 
 export function caseTitle(record) {
   const models = new Set([record, ...Object.values(record.model_overrides ?? {})].map(({model}) => modelName(model)));
+  if (models.has("solar-mini-4-5") && models.has("qwen4-35b-a3b")) {
+    return tr("소형 모델이 겨룹니다.", "Compact models compete.");
+  }
   if (models.has("solar-mini-4-5")) {
     return tr("경량·효율 모델 6종이 겨룹니다.", "Six lightweight, efficient models compete.");
   }

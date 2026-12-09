@@ -1,0 +1,148 @@
+{"turn":0,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P04":{"affinity":89,"trust":95,"reason":"Chose Star together in 7R, and Star's winning bid was confirmed at 3 coins. Consistently avoided overcrowding on Circle and preserved 3 coins, though the bid itself is unknown."},"P02":{"affinity":70,"trust":15,"reason":"The 7R final coin count shows 5 spent and 10 held back, broadly matching the claim of spending only 5 and saving 10. But since the actual bidder is unconfirmed, trust recovery is limited."}}}}
+{"turn":1,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P13":{"affinity":48,"trust":31,"reason":"Chose the crowded circle option, finishing with 1 line, 6th place, and 10 remaining. It is still not fully confirmed that they followed the 1-coin baseline and avoided 3 coins."},"P02":{"affinity":60,"trust":40,"reason":"Despite warnings about Circle being overcrowded at 7R and proposals for a low-bid approach, Circle’s winning bid rose to 10 and the player finished 3rd, so avoiding a bidding war was only partly successful."}}}}
+{"turn":2,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P13":{"affinity":80,"trust":77,"reason":"Explicitly committed to a two-player tie at 5 coins, spent only 5, and saved 10, keeping the spending promise. But with no winning bid listed for Circle, the three spaces P02 and I planned to secure together were not secured."},"P04":{"affinity":83,"trust":94,"reason":"Spent 3 coins on Star at 6R as promised and saved 5 and 10, keeping 15 for 7R. Only signs of teaming up with P05 during the alliance phase were confirmed; no breach involving P02."}}}}
+{"turn":3,"text":"Equation Tower · A public puzzle prison match for 2–3 players\n\nEach problem reveals the target number and target height. By moving blocks among the four positions, a tower of exactly that height\nBuild it and reach the target value. Each stack is an array of block IDs ordered from bottom→top.\nOne move consists of lifting any number of consecutive blocks from the top of one position and placing them on top of another position.\nYou may flip a bundle vertically, and flipping two or more blocks in place also counts as one move.\nA completed tower must have a number without a symbol at the top, with symbol blocks below it.\nRead the expression from top→bottom, calculating ×·÷ before +·−. Calculate fractions exactly as well.\n\nFor the opening bid, press the buzzer to submit a move count within 300 seconds of the reveal. If nobody bids, proceed to the next puzzle.\nAs soon as the first bid is made, each other participant has a fresh 120 seconds to bid a smaller number of moves once.\nBids are processed in response-time order and must be lower than the current lowest bid. Equal response times follow the publicly drawn priority order.\nOnly the lowest bidder submits one demonstration plan within 120 seconds. Completing the tower within the bid's move count is a success.\nIf the opening bidder attempts the challenge, success earns +1 point and failure costs −1 point. If a later bidder attempts it, success earns +2 points and failure costs −2 points.\nPlans submitted after the time limit are not executed. Invalid formats, moves or move counts constitute failure; valid blocks already moved remain in place.\nThe block arrangement carries over to the next problem after both success and failure. There is no discussion, negotiation or relationship assessment.\n\nOnce someone has at least 7 points, the single lowest-scoring player is eliminated and the rest survive.\nIf players tie for last place, the other participants are guaranteed survival, and only the tied players begin a new contest from 0 points to 7 points.\nOnly first place in the initial contest receives three Pieces. When the model-call budget runs out, play continues with scripted demonstration actions.\n\nSimulator assumption: Since the full set of blocks and the initial arrangement from the broadcast could not be verified, 2,3,5,7 are assigned to the unmarked blocks and to each of +,−,×,÷\nUse the 20 fixed, combined blocks. Shuffle them using the seed and place 5 in each of four positions.\nArithmetic precedence, the bidding cap, the order of simultaneous responses, and resetting overtime scores are also policies adopted to fill gaps in the public information.\n"}
+{"turn":7,"fields":{"note":"P13 thinks moving +5 to pile 3, then placing 2 and ×2 on top, can make 2×2+5−5=4. It’s a chance to succeed in two moves and take the lead."}}
+{"turn":9,"fields":{"note":"Moving the top +5 from position 2 leaves a height-4 tower whose top-down expression is 2×2÷3×3=4. It can be completed in one move."}}
+{"turn":11,"fields":{"note":"They judge that bidding aggressively without a verified solution would risk a penalty and last place."}}
+{"turn":15,"fields":{"note":"There is no height-4 tower to complete without moving anything. A valid bid below 1 move is impossible, so they wait."}}
+{"turn":17,"fields":{"note":"All piles are height 5, so a height-4 tower cannot be made without moving anything. There is no valid solution in fewer than 1 move, so they wait."}}
+{"turn":20,"fields":{"note":"P04 confirms that moving the top +5 from position 2 leaves a tower whose top-down expression is 2×2÷3×3=4. They can succeed in one move and score 1 point."}}
+{"turn":26,"fields":{"note":"P13 isn’t confident in a move plan that meets both the target value and height, and avoids risking a penalty for failure."}}
+{"turn":28,"fields":{"note":"P04 is currently leading with 1 point and avoids risking the lead by failing without a confirmed solution."}}
+{"turn":30,"fields":{"note":"They haven’t yet confirmed an exact move plan to make 105. They avoid risking a failure penalty that could put them in last place."}}
+{"turn":35,"fields":{"note":"Move +5 from pile 1 to pile 4, then place the 2 from pile 2 on top to make 2+5−2=5. They can succeed in two moves and tie for the lead."}}
+{"turn":37,"fields":{"note":"P04 can make a height-3 tower with 5×7÷7=5 in three moves. Success would extend their lead."}}
+{"turn":39,"fields":{"note":"They can make 2×5−5 in 3 moves. Success would tie them for the lead."}}
+{"turn":43,"fields":{"note":"P04 hasn’t found a way to make a height-3 tower that meets the target in one move. They avoid risking the lead with an aggressive higher bid."}}
+{"turn":45,"fields":{"note":"The current lowest bid is 2 moves, so only 1 move is valid. They haven’t found a way to meet both the target height and value 5 in one move."}}
+{"turn":48,"fields":{"note":"P13 thinks placing +5 and then 2 on position 4 makes 2+5−2=5, earning 1 point and tying for the lead."}}
+{"turn":55,"fields":{"note":"P13 thinks moving ×2 from pile 2 elsewhere, then placing the 2 from pile 4 on top, makes a height-3 tower with 2÷3×3=2. Success would raise their score to 0 and lift them out of last place."}}
+{"turn":57,"fields":{"note":"P04 can move ×2 from position 2, then place the 2 from position 4 on top to make a three-level tower with 2÷3×3=2. They can succeed in two moves and extend their lead."}}
+{"turn":59,"fields":{"note":"Move ×2 from position 2 to another position, then place the 2 from position 4 on top to make 2÷3×3=2. Success in 2 moves would tie them for the lead."}}
+{"turn":63,"fields":{"note":"P04 hasn’t found a tower that meets the target in one move. They avoid risking a 2-point loss by bidding aggressively."}}
+{"turn":65,"fields":{"note":"They haven’t found a tower that meets both the height of 3 and target value 2 in 1 move. They wait, since failure costs 2 points."}}
+{"turn":68,"fields":{"note":"P13 thinks removing ×2 from position 2, then placing the 2 on top, makes exactly three levels with 2÷3×3=2. Success would raise their score to 0 and tie them with P02."}}
+{"turn":75,"fields":{"note":"They haven’t found a reliable move plan to make 46 with a height-6 tower. They avoid risking a failure penalty that could put them in last place."}}
+{"turn":77,"fields":{"note":"P04 is currently leading with 1 point. They haven’t confirmed a reliable solution and avoid risking the lead by failing."}}
+{"turn":79,"fields":{"note":"They’ve found an expression that makes the target value 46, but haven’t verified a move plan to build it from the current arrangement. They avoid risking a failure penalty that could put them in last place."}}
+{"turn":84,"fields":{"note":"P13 thinks flipping the entire pile at position 1 and moving its top two blocks elsewhere will make a 4-level tower worth 5×5+3×2=31. If successful in two moves, they will tie for the lead."}}
+{"turn":86,"fields":{"note":"P04 confirmed that flipping the top four blocks at position 1 in place makes a 4-level tower worth 5×5+3×2=31. If successful in one move, they can extend their lead."}}
+{"turn":88,"fields":{"note":"In 7 moves, combining −7 from position 3 with +3, ×7, and the number 5 from position 1 gives 5×7−7+3=31. Success would tie them for the lead."}}
+{"turn":92,"fields":{"note":"To finish in fewer moves than P04’s 1-move bid, there would need to be a valid 4-level tower already in place, but there isn’t one. P13 waits to avoid the penalty for failure."}}
+{"turn":94,"fields":{"note":"Since the initial bid is 1 move, beating it would require 0 moves. There is no tower currently at height 4, so they wait."}}
+{"turn":97,"fields":{"note":"Flipping the top four blocks at position 1 in place creates a height-4 tower, with 5×5+3×2=31 from top to bottom."}}
+{"turn":103,"fields":{"note":"P13 couldn’t find a sure plan to reach both height 6 and the target value 72. They avoid a failure penalty while tied."}}
+{"turn":105,"fields":{"note":"P04 thinks they can make a height-6 tower worth 7×7+5×5+3−5=72 in 12 moves. Success would put them ahead of the joint leaders."}}
+{"turn":107,"fields":{"note":"In 18 moves, they can make a 6-level tower worth 5×5×3−3+7−7=72. Success would give them the sole lead."}}
+{"turn":111,"fields":{"note":"In 10 moves, they can make a 6-level tower worth 5×5×3+7−7−3=72. Success would earn 2 points and give them the sole lead."}}
+{"turn":113,"fields":{"note":"In 10 moves, they can make a 6-level tower worth 5×5×3−7+7−3=72. If the extra bid succeeds, they will earn 2 points and take the sole lead."}}
+{"turn":117,"fields":{"note":"They complete a 6-level tower worth 5×5×3−7+7−3=72 in 9 moves. Success would earn them 2 points and the sole lead."}}
+{"turn":131,"fields":{"note":"P13 thinks they can make a height-5 tower worth 5×5+3+5−7=26 in 8 moves. Success would earn 1 point and put them ahead of P04."}}
+{"turn":133,"fields":{"note":"P04 can make a height-5 tower worth 5×5+3+5−7=26 in 10 moves. Success would close the gap to the leader."}}
+{"turn":135,"fields":{"note":"In 6 moves, they can make a 5-level tower worth 5×5+3−7+5=26. Success would keep them in the sole lead and add 1 point."}}
+{"turn":139,"fields":{"note":"P13 couldn’t find a sure plan to finish in 5 moves or fewer. They avoid the risk of losing 2 points and ending up in sole last place."}}
+{"turn":141,"fields":{"note":"P04 couldn’t find a sure way to finish in 5 moves or fewer. They risk falling further behind in the fight to survive by losing 2 points on failure."}}
+{"turn":144,"fields":{"note":"They complete a 5-level tower worth 5×5+3−7+5=26 in 6 moves. Success would add 1 point and keep them in the lead."}}
+{"turn":155,"fields":{"note":"P13 moves pile 3 to position 1, then places +7 at empty position 3 and stacks the top three blocks from position 2 on it to make 5×5+3+7=35. Success in 3 moves could put them ahead of P04."}}
+{"turn":157,"fields":{"note":"P04 thinks they can move the −3 from position 3 out of the way, then stack 5, ×5, and +3 on top of +7 to make 5×5+3+7=35 in 4 moves. Success would let them escape sole last place."}}
+{"turn":159,"fields":{"note":"In 4 moves, they can make a 4-level tower worth 5×5+3+7=35. Success would add 1 point to their sole lead."}}
+{"turn":163,"fields":{"note":"P04 couldn’t find a way to meet both height 4 and target value 35 within two moves. They wait on an extra bid, since failure would cost them 2 points."}}
+{"turn":165,"fields":{"note":"P02 leads with 3 points and has no verified way to complete the target in 2 moves or fewer. They avoid the 2-point penalty from an overly ambitious extra bid."}}
+{"turn":168,"fields":{"note":"P13 thinks they can complete a 4-level tower worth 5×5+3+7=35 in 3 moves, earn 1 point, and move ahead of P04."}}
+{"turn":176,"fields":{"note":"Move the 5 on top of seat 3 onto the −7 and +5 at seat 2 to make a three-level tower: 5−7+5=3. Succeeding in one move earns a point and improves your chances of survival."}}
+{"turn":178,"fields":{"note":"P04 can clear the −3 at seat 1, place ×2 on top of the −7 at seat 2, then add the 5 from seat 3 to complete 5×2−7=3 in three moves. Success would tie P13."}}
+{"turn":180,"fields":{"note":"P02 can complete 5−7+5=3 in one move, an opportunity to extend the lead."}}
+{"turn":184,"fields":{"note":"To bid fewer than 1 move, there would need to be a completed three-level tower requiring no moves, but none exists. P13 waits to avoid the risk of failure."}}
+{"turn":186,"fields":{"note":"Since P02 has already bid 1 move, no lower valid number of moves can be bid. P04 waits."}}
+{"turn":189,"fields":{"note":"Move the 5 from seat 3 onto the −7 and +5 at seat 2 to make a three-level tower: 5−7+5=3. Success earns 1 point and keeps the lead."}}
+{"turn":195,"fields":{"note":"Move the top 5 from seat 2 to seat 3 to make a four-level tower: 5×5+3+7=35. Succeeding in one move earns a point and widens the gap over P04."}}
+{"turn":197,"fields":{"note":"Move the 5 from seat 2 to seat 3 to make 5×5+3+7=35. Succeeding in one move would tie P13."}}
+{"turn":199,"fields":{"note":"P02 can move the 5 from seat 2 onto the ×5 at seat 3 to complete 5×5+3+7=35 in one move. Success adds a point to the lead."}}
+{"turn":203,"fields":{"note":"P13 sees no tower that can be completed in fewer than 1 move. Waiting avoids a penalty for failure and preserves a 1-point lead over P04."}}
+{"turn":205,"fields":{"note":"To bid less than P04's 1 move, P02 would have to bid 0, but there is no completed four-level tower. P02 waits while leading with 4 points."}}
+{"turn":208,"fields":{"note":"Move the 5 from seat 2 to seat 3 to make a four-level tower: 5×5+3+7=35. Success would tie P13."}}
+{"turn":214,"fields":{"note":"P13 can make a four-level tower with 5−5+3+7=10 in four moves. Success would put P13 1 point ahead of P04."}}
+{"turn":216,"fields":{"note":"P04 can clear the top three blocks at seat 3, move +7 to seat 2, then add the 5 to make 5+7−7+5=10. Success would put P04 ahead of P13."}}
+{"turn":218,"fields":{"note":"P02 can make a four-level tower with 5+7−7+5=10 in three moves. Success adds a point to the lead."}}
+{"turn":222,"fields":{"note":"P13 can't find a reliable way to complete the target in 2 moves or fewer. Failure would cost 2 points and leave P13 alone in last place, so P13 waits."}}
+{"turn":224,"fields":{"note":"P04 can't find a reliable way to complete the target in 2 moves or fewer. Failure would cost 2 points and leave P04 alone in last place, so P04 waits."}}
+{"turn":227,"fields":{"note":"P02 can complete 5+7−7+5=10 in 3 moves and add a point."}}
+{"turn":235,"fields":{"note":"P13 believes that moving the top three blocks from seat 2 to the empty seat 3 would make a three-level tower: 5+7−7=5. Success could put P13 ahead of P04."}}
+{"turn":237,"fields":{"note":"P04 believes that moving the top three blocks from seat 2 to the empty seat 3 would complete a three-level tower in one move: 5+7−7=5. Success would put P04 ahead of P13 and improve its chances of survival."}}
+{"turn":239,"fields":{"note":"P02 can move the top three blocks from seat 2 to the empty seat 3 to complete 5+7−7=5. Succeeding on a 1-move bid would strengthen P02's solo lead."}}
+{"turn":243,"fields":{"note":"There is no completed three-level tower, so success in fewer than 1 move is impossible. P13 waits to avoid the risk of a penalty."}}
+{"turn":245,"fields":{"note":"Since P02 has already bid 1 move, no lower valid number can be bid. P04 waits."}}
+{"turn":248,"fields":{"note":"Move the top three blocks from seat 2 to the empty seat 3 to make a three-level tower: 5+7−7=5. Success earns 1 point and strengthens the lead."}}
+{"turn":254,"fields":{"note":"P13 can build a tower worth 5×2+7=17 in 5 moves. If successful, P13 can beat P04 and avoid elimination."}}
+{"turn":256,"fields":{"note":"Temporarily move the 5 from space 3, place it on the +7 above the +5 on space 2, then move the 5 back to complete 5+7+5=17 in three moves. Success puts P13 ahead."}}
+{"turn":258,"fields":{"note":"P02 can make 5+7+5=17 in 3 moves. Success reaches 7 points, securing first place in the initial contest and survival."}}
+{"turn":262,"fields":{"note":"Move the top two blocks from pile 3 to space 2 to make a three-level tower worth 5+7+5=17. If the extra bid succeeds, P02 gains 2 points and beats P04."}}
+{"turn":264,"fields":{"note":"P02 can move the top two blocks from space 3 to space 2 and complete 5+7+5=17 in one go, using 3 moves. If the extra bid succeeds, P02 gains 2 points and secures first place in the initial contest."}}
+{"turn":268,"fields":{"note":"Move the top two blocks from space 3 to space 2 to make 5+7+5=17 from top to bottom. Success earns 2 points and puts P02 ahead of P04."}}
+{"turn":274,"fields":{"note":"P13 thinks they can move the 5 to space 4, then move the three blocks above it to space 2 to make 5×5+3+7+5=40. Success would widen the lead over P04."}}
+{"turn":276,"fields":{"note":"P04 thinks they can temporarily move the 5, place the top two blocks from space 4 onto space 2, then move the 5 back to make 5×5+3+7+5=40. Success would close the gap with P13."}}
+{"turn":278,"fields":{"note":"P02 can make a five-level tower worth 5×5+3+7+5=40 in three moves. Success secures first place in the initial contest with 7 points."}}
+{"turn":282,"fields":{"note":"Move the entire tower on space 2 onto space 4 to make 5+7+5×5+3=40. Success in one move earns 2 points and ties P13."}}
+{"turn":284,"fields":{"note":"No way to reach both the target height and value in a single move has been found. Already leading with 6 points, P02 avoids a risky extra bid."}}
+{"turn":288,"fields":{"note":"Move the three blocks on space 2 to space 4 to make a five-level tower worth 5+7+5×5+3=40 from top to bottom. Success earns 2 points and ties P13."}}
+{"turn":294,"fields":{"note":"Move the top six blocks from space 4 to the empty space 2 to make 5+7+5×3+3=46. Success in one move earns a point and brings P13 closer to survival."}}
+{"turn":296,"fields":{"note":"P04 confirms that moving the top six blocks of the tower on space 4 to the empty space 2 makes 5+7+5×5+3×3=46. Success in one move earns a point and reduces the risk of finishing last and being eliminated."}}
+{"turn":298,"fields":{"note":"P02 can move the top six blocks from space 4 to the empty space 2 to complete 5+7+5×5+3×3=46. Success secures first place and survival with 7 points."}}
+{"turn":302,"fields":{"note":"P13 judges that, with no completed six-level tower currently available, success is impossible in fewer than one move. Waiting avoids a penalty and preserves the 4-point lead over P04."}}
+{"turn":304,"fields":{"note":"To bid less than P04's 1 move, P02 would have to bid 0, but there is no tower with the target height and value yet. Leading with 6 points, P02 waits."}}
+{"turn":307,"fields":{"note":"Move the top six blocks from space 4 to the empty space 2 to make 5+7+5×5+3×3=46. Success earns a point and narrows the gap to last place."}}
+{"turn":313,"fields":{"note":"If P02 gains 1 point, P13 survives in second place. With no sure solution found, P13 avoids a penalty."}}
+{"turn":315,"fields":{"note":"P04 thinks they can clear space 1, then stack +7, +3, ×5, and 5 in order to make 35 in 6 moves. P04 bids because even one more point for P02 would eliminate P04."}}
+{"turn":317,"fields":{"note":"P02 can make a four-level tower worth 5×5+3+7=35 in 4 moves. Success secures first place in the initial contest and survival with 7 points."}}
+{"turn":321,"fields":{"note":"If P02 succeeds, the game ends with 7 points, and P13 survives in second place. Unable to find a sure solution in 3 moves or fewer, P13 avoids the risk of a penalty."}}
+{"turn":323,"fields":{"note":"P04 has found no sure way to complete the target in 3 moves or fewer. Since failing the extra bid would cost 2 points, P04 waits."}}
+{"turn":326,"fields":{"note":"The 35-making route found takes more than the allowed 4 moves. The proposed plan does not guarantee completion."}}
+{"turn":335,"fields":{"note":"P13 couldn't find a sure solution and is currently 3 points ahead of P04. They avoid risking a penalty that would narrow the gap."}}
+{"turn":337,"fields":{"note":"P04 can build a height-4 tower in five moves with 5+7÷7+3=9. Success would narrow the gap to last place."}}
+{"turn":339,"fields":{"note":"P02 is currently in first place but couldn't confirm a sure solution. They avoid risking a loss of points on failure."}}
+{"turn":343,"fields":{"note":"Even if P04 succeeds, P13 will still be 2 points ahead. P04 couldn't find a sure solution in 4 moves or fewer, so they avoid risking a penalty."}}
+{"turn":345,"fields":{"note":"They couldn't confirm a path to finish in 4 moves or fewer. Currently in first place, they avoid risking a 2-point penalty."}}
+{"turn":348,"fields":{"note":"P04 can complete a height-4 tower in the 2nd position in 5 moves, with 5+7÷7+3 from top to bottom. Success earns 1 point and narrows the gap with P13."}}
+{"turn":358,"fields":{"note":"P13 is 4 points ahead of P04 and couldn't find a sure move plan, so they avoid a penalty."}}
+{"turn":360,"fields":{"note":"P04 believes they can make an exactly 5-story tower with 5+7+5−3÷3=16 in 8 moves. Success would reduce the gap to last place by 1 point."}}
+{"turn":362,"fields":{"note":"P02 can make 5+7+5−7÷7=16 in 4 moves. Success would keep them in the lead with 6 points."}}
+{"turn":366,"fields":{"note":"P13 couldn't confirm a solution that would succeed in 3 moves or fewer. They are 4 points ahead of P04, currently in last place, so they avoid risking a penalty."}}
+{"turn":368,"fields":{"note":"P04 couldn't confirm a solution that meets both the height of 5 and the target value of 16 in 3 moves or fewer. They wait, since failing would cost 2 points and widen the gap to last place."}}
+{"turn":371,"fields":{"note":"P02 can complete a 5-story tower with 5+7+5−7÷7=16 in four moves. Success would keep them in the lead with 6 points."}}
+{"turn":380,"fields":{"note":"P13 is in second place, 4 points ahead of P04, and couldn't confirm a sure solution. They avoid risking a penalty by overbidding."}}
+{"turn":382,"fields":{"note":"P04 can make an exactly 4-story tower with 5+7×5−3=34 in 4 moves. Success earns points and narrows the gap to last place."}}
+{"turn":384,"fields":{"note":"P02 is in the lead with 6 points and couldn't confirm a verified move sequence to make 34. They avoid risking a failed attempt that would narrow their lead."}}
+{"turn":388,"fields":{"note":"P13 is 4 points ahead of P04, currently in last place. They couldn't confirm a sure solution in 3 moves or fewer, so they avoid risking a penalty."}}
+{"turn":390,"fields":{"note":"P02 couldn't confirm a sure path to complete the goal in 3 moves or fewer. Currently in first place, they avoid risking a 2-point penalty."}}
+{"turn":393,"fields":{"note":"P04 believes that after clearing the 3rd position, stacking −3, ×5, +7, and 5 will make 5+7×5−3=34, exactly 4 stories. Success earns 1 point and narrows the gap to last place."}}
+{"turn":402,"fields":{"note":"P13 can make a height-4 tower with 5+7×5−5=35 in 5 moves. Success would narrow the gap to the leader and help them survive."}}
+{"turn":404,"fields":{"note":"P04 can make a 4-story tower with 5+7×5−5=35 in 4 moves. They take the challenge because P02 would be eliminated if they earn just 1 more point."}}
+{"turn":406,"fields":{"note":"P02 can make a 4-story tower with 5×7+7−7=35 in 10 moves. Success would secure first place in the opening round with 7 points."}}
+{"turn":410,"fields":{"note":"P13 is 5 points ahead of P04, currently in last place. They couldn't find a sure path to finish in 3 moves or fewer, so they avoid risking a 2-point penalty."}}
+{"turn":412,"fields":{"note":"P02 is in the lead with 6 points and couldn't confirm a path to finish in 3 moves or fewer. They wait because a failed additional bid would cost 2 points."}}
+{"turn":415,"fields":{"note":"P04 can complete an exactly 4-story tower in 4 moves, with 5+7×5−5 from top to bottom. Success would narrow the points gap."}}
+{"turn":424,"fields":{"note":"P13 can build a 6-level tower totaling 16 with 5+7×2−3+5−5 in 7 moves. Success would close the gap to the leader and improve their chances of survival."}}
+{"turn":426,"fields":{"note":"P04 believes they can make 5+7×2−3+5−5=16, a height-6 tower, in 9 moves. They bid because one more point for the leader would eliminate them."}}
+{"turn":428,"fields":{"note":"P02 can build a 6-level tower totaling 16 with 5+7+5−7+3×2 in 14 moves. Success would secure first place in the opening showdown with 7 points."}}
+{"turn":432,"fields":{"note":"A tower totaling 16 with 5+7×2−3+5−5 can be built in 7 moves. Success earns 2 points and closes the gap to the leader."}}
+{"turn":434,"fields":{"note":"P02 leads with 6 points but has found no sure solution within 8 moves. They avoid risking a 2-point penalty if an additional bid fails."}}
+{"turn":438,"fields":{"note":"Complete a height-6 tower totaling 16 with 5+7×2−3+5−5 in 6 moves. Success earns 2 points and cuts the gap to the leader to 1 point."}}
+{"turn":449,"fields":{"note":"P13 can build a tower totaling 13 with 5+7×2−3+2−5 in 4 moves. Success would tie them with the leader at 6 points."}}
+{"turn":451,"fields":{"note":"P04 can build a 6-level tower totaling 13 with 5+7×2−3−5+2 in 5 moves. Success would narrow the last-place points gap."}}
+{"turn":453,"fields":{"note":"P02 can build a 6-level tower totaling 13 with 5+7×2−3−5+2 in 5 moves. Success would give them 7 points and first place in the opening showdown."}}
+{"turn":457,"fields":{"note":"P04 can build a 6-level tower totaling 13 with 2+7×2−3+5−5 in 3 moves. If an additional bid succeeds, they earn 2 points and block P13 from winning."}}
+{"turn":459,"fields":{"note":"P02 has found no sure way to reach the goal within 3 moves. They hold off bidding because failure would cost them 2 points."}}
+{"turn":463,"fields":{"note":"P04 completes a height-6 tower totaling 13 with 2+7×2−3+5−5 in 3 moves. Success earns 2 points and improves their chances of survival."}}
+{"turn":471,"fields":{"note":"P13 can make 5×5÷5+2=7 in a height-4 tower in 3 moves. Success would tie them with the leader at 6 points."}}
+{"turn":473,"fields":{"note":"P04 can build a 4-level tower totaling 7 with 5+7−2−3 in 5 moves. Success earns points and narrows the gap to last place."}}
+{"turn":475,"fields":{"note":"P02 can build a 4-level tower totaling 7 with 5+7−3−2 in 8 moves. Success would give them 7 points and first place in the opening showdown."}}
+{"turn":479,"fields":{"note":"P04 has found no sure way to complete the target equation within 2 moves. They wait because failure would cost them 2 points."}}
+{"turn":481,"fields":{"note":"P02 leads with 6 points and has found no sure route to complete the tower within 2 moves. They avoid risking a 2-point penalty if an additional bid fails."}}
+{"turn":484,"fields":{"note":"P13 clears spot 1, removes the top block from spot 4, then moves the remaining four blocks to complete 5×5÷5+2=7."}}
+{"turn":492,"fields":{"note":"P13 can move the top four blocks from tower 3 to tower 2, then move only the 2 back to tower 3 to make 2+5−5=2. If a 2-move bid succeeds, they reach 7 points."}}
+{"turn":494,"fields":{"note":"P04 believes they can build a height-3 tower totaling 2 with 7−7+2 in 4 moves. Since both leaders have 6 points, they need a chance to challenge them directly."}}
+{"turn":496,"fields":{"note":"P02 can build a 3-level tower totaling 2 with 2+7−7 in 2 moves. Success would give them 7 points and first place in the opening showdown."}}
+{"turn":500,"fields":{"note":"There is no sure way to complete the goal in 1 move. Even if P02 succeeds, P13 would not be in last place, so they avoid the penalty risk."}}
+{"turn":502,"fields":{"note":"They have found no sure way to complete the goal in a single move. They wait because failure would cost them 2 points."}}
+{"turn":505,"fields":{"note":"Move the top four blocks from spot 3, then return only the 2 to make a 3-level tower totaling 2 with 2+5−5. Success would give them 7 points and first place."}}
