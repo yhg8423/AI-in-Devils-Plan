@@ -63,6 +63,19 @@ STAGE_DAY = {
     "7일차 결승 3경기": 7,
 }
 
+CAMPAIGN_ORDER = (
+    "matches/solar-4x4-qwen4-medium/day1-main",
+    "matches/solar-mini-4-5-vs-peers-medium/day1-main",
+    "matches/luna-8-terra-5-sol-3-exile4-8-20261128-011833/day1-main",
+)
+
+
+def _campaign_sort_key(campaign: dict) -> tuple[int, int, int]:
+    cid = campaign["id"]
+    if cid in CAMPAIGN_ORDER:
+        return (1, CAMPAIGN_ORDER.index(cid), -campaign.get("started_at", 0))
+    return (0, 0, -campaign.get("started_at", 0))
+
 
 def _player_model_info(header: dict, player: str) -> dict | None:
     if player == "G01":
@@ -506,6 +519,7 @@ def benchmark_report(root: Path) -> dict:
             ],
         })
 
+    campaigns.sort(key=_campaign_sort_key)
     return {
         "capabilities": list(CAPABILITIES),
         "campaigns": campaigns,
