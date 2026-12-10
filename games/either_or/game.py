@@ -18,7 +18,7 @@ class LimitedGrassBackend(LiveGrassBackend):
         self.previous = match.observations(name)
         self.scripted = scripted
         super().__init__(name, match.models[name], game, allow_review=match.allow_review, reserve_review=match.take_model_turn,
-                         relationships=match.relationships[name])
+                         relationships=match.relationships[name], use_persona=match.use_persona)
 
     def query(self, agent_name, role_desc, history_messages, global_prompt=None, request_msg=None):
         self.last_decision_note = ""

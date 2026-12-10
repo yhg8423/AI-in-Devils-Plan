@@ -1,0 +1,93 @@
+{"turn":0,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P11":{"affinity":55,"trust":42,"reason":"In Round 18, I kept calling P03's raises and stayed through the final showdown. P03 won, leaving me with 0 chips, but my willingness to stay in and fight is consistent evidence of trustworthiness."}}}}
+{"turn":1,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P03":{"affinity":46,"trust":58,"reason":"Rounds 29–30: Went to a fair showdown with P09; no broken promises or rule violations were found, so trust remains intact. No direct interaction with P11, so affinity is unchanged."}}}}
+{"turn":3,"fields":{"name":"Card Janggi"}}
+{"turn":4,"text":"Card Janggi · Final Game 1\nEach player has 1 king and 3 pawns on a 5×6 board. x runs from 1–5 from the left,\nand y from 1–6 from the top. Win by capturing the opposing king or moving your king onto the opposing king's starting cell.\nThe first to win two rounds wins this game. The first player in Round 1 is drawn at random; the first player alternates in subsequent rounds.\n\nEvery piece moves according to the currently revealed movement card. rat moves 1 cell orthogonally; horse moves 2 cells in one direction and\nand one perpendicular cell in a knight's move; monkey moves to any of the eight adjacent cells; elephant moves one or two cells along a diagonal;\ngiraffe moves exactly two cells up, down, left or right. You cannot move onto your own piece; moving onto an opponent's piece captures it.\nelephant cannot cross intervening pieces. In this simulator, horse and giraffe jump over intervening pieces.\n\nEach player privately sets the order of the five cards within 180 seconds. Only for the second player's first set, choose four of the five card types\nand arrange them. Reveal the first cards simultaneously, then alternate moves beginning with the first player. Each move has a 90-second limit; immediately after moving,\nreveal your next card. After using your last card, rearrange all five cards within 180 seconds before your opponent's next move\norder them and reveal the first card. The opponent sees only your current card, never the face-down order.\nIf you exceed 90 seconds, your opponent moves one of your pieces using that card. There is no discussion or relationship assessment.\n\nSimulator completion rules: If no legal move is available, consume only that card. If the piece positions, turn, and both players' remaining card orders\nIf exactly the same state occurs three times, the round is drawn and replayed on a fresh board. Switch the first player for the replay and\nkeep the scores unchanged. Piece counts and move limits do not decide the winner. After an ordering timeout, an invalid response, or\nAfter the model call limit is reached, use demonstration actions that pass the same rule checks. If the opponent is also late making the delegated move, use a demonstration move.\n"}
+{"turn":7,"fields":{"note":"He aims to secure an advance with horse and pressure the opponent’s side with giraffe. He’ll respond to the situation afterward with a short-range movement card."}}
+{"turn":9,"fields":{"note":"As the second player, he’ll use a highly mobile piece card to respond to the opponent’s opening move, then prepare a long-range attack and close-range defense."}}
+{"turn":15,"fields":{"note":"He advances a small piece to a safe central square, then uses the next giraffe card to pressure an opposing piece."}}
+{"turn":20,"fields":{"note":"P11 develops a front piece to a safe square and avoids an immediate capture by the opponent’s giraffe card."}}
+{"turn":25,"fields":{"note":"He advances a small piece to threaten an opposing large piece with the next rat card and force it to retreat."}}
+{"turn":30,"fields":{"note":"P11 tries to prevent an opposing pawn from capturing his large piece with the next rat card."}}
+{"turn":35,"fields":{"note":"He pressures the opponent’s side while leaving an opportunity to counter with the next monkey card if the opponent captures his advanced piece."}}
+{"turn":40,"fields":{"note":"P11 captures an opposing piece that has encroached near his large piece, removing the threat, and uses another small piece to guard the large piece."}}
+{"turn":45,"fields":{"note":"He captures an opposing small piece to even the piece count while avoiding an immediate elephant counterattack."}}
+{"turn":50,"fields":{"note":"P11 develops a small piece with elephant while avoiding an immediate capture by the opponent’s elephant."}}
+{"turn":53,"fields":{"note":"P11 looks for a chance to capture an opposing pawn or approach an opposing large piece with a horse card. He then prepares for close-range responses with monkey and rat cards."}}
+{"turn":57,"fields":{"note":"He moves a threatened small piece to a safe central square, pressuring both an opposing large piece and a small piece."}}
+{"turn":60,"fields":{"note":"He immediately threatens an opposing large piece with elephant, then plans to respond with a short-range move."}}
+{"turn":64,"fields":{"note":"P11 moves his large piece out of the opponent’s elephant’s diagonal attack, then targets an opposing pawn with the next monkey card."}}
+{"turn":69,"fields":{"note":"He moves a threatened small piece to a safe square on the opponent’s side to pressure a large piece on his next turn."}}
+{"turn":74,"fields":{"note":"P11 keeps his large piece out of the opponent’s monkey’s immediate attack range and advances a small piece."}}
+{"turn":79,"fields":{"note":"He advances a small piece to respond to the opponent’s approach while keeping his large piece safe."}}
+{"turn":84,"fields":{"note":"P11 moves a small piece out of the opponent’s rat card’s immediate capture range while keeping his large piece safe."}}
+{"turn":89,"fields":{"note":"He moves a small piece to 4,4 to threaten an opposing large piece on the next horse turn. He also avoids an immediate capture by the opponent’s elephant."}}
+{"turn":94,"fields":{"note":"P11 moves his large piece to a safe square while avoiding the opponent’s knight attack."}}
+{"turn":99,"fields":{"note":"He captures an opposing small piece with horse to gain a piece advantage, while avoiding a square where the opponent’s revealed giraffe could immediately capture him."}}
+{"turn":104,"fields":{"note":"P11 captures an opposing small piece with giraffe to make up the material deficit while keeping his large piece safe."}}
+{"turn":107,"fields":{"note":"P11 aims to create an opportunity to capture an opposing small piece with monkey while staying flexible against the opponent’s giraffe moves."}}
+{"turn":111,"fields":{"note":"He moves a small piece out of the opposing large piece’s monkey attack range while keeping his own large piece safe."}}
+{"turn":114,"fields":{"note":"He plans to use horse to threaten the opponent’s large piece and force it to move, then respond with a short-range move."}}
+{"turn":118,"fields":{"note":"P11 secures a position to counter with the next piece card while avoiding an immediate capture by the opponent’s piece card."}}
+{"turn":123,"fields":{"note":"He advances a small piece to threaten the opponent’s large piece with the next monkey move. His large piece is currently out of the opponent horse’s immediate capture range."}}
+{"turn":128,"fields":{"note":"P11 moves his large piece to the opponent’s large piece’s starting square to win the round immediately."}}
+{"turn":133,"fields":{"note":"He plans to use horse to respond flexibly to early attacks, then pressure the center with monkey and elephant while defending with rat."}}
+{"turn":135,"fields":{"note":"P11 quickly develops a small piece with elephant, then plans to use horse and monkey to respond to the opponent’s revealed cards."}}
+{"turn":141,"fields":{"note":"P11 safely develops a small piece while avoiding an immediate attack from the opponent’s piece card."}}
+{"turn":146,"fields":{"note":"He advances a small piece toward the center, avoiding an immediate attack from the opponent’s horse and preparing for the next monkey move."}}
+{"turn":151,"fields":{"note":"P11 develops a small piece outside the opponent monkey’s immediate capture range and keeps his large piece safe."}}
+{"turn":156,"fields":{"note":"He develops a small piece while holding the center, looking for a chance to capture an opponent’s small piece with the next elephant move."}}
+{"turn":161,"fields":{"note":"P11 safely advances a small piece, looking for a chance to capture an opponent’s piece with the next rat card."}}
+{"turn":166,"fields":{"note":"He uses a threatened small piece to capture an opponent’s small piece and gain a material advantage. The captured piece cannot be immediately recaptured with the opponent’s current rat card."}}
+{"turn":171,"fields":{"note":"P11 safely advances a small piece to pressure the opponent’s side with the next giraffe card."}}
+{"turn":176,"fields":{"note":"He moves a small piece out of giraffe’s immediate capture range. If the opponent captures another small piece, he can recapture with the next horse move."}}
+{"turn":179,"fields":{"note":"He reveals horse first to threaten the opponent’s large piece, while also looking for a chance to recapture if the opponent takes a small piece."}}
+{"turn":183,"fields":{"note":"P11 moves his large piece to safety because the opponent’s piece card can capture it right now."}}
+{"turn":186,"fields":{"note":"P11 prepares to counter with monkey if the opponent’s large piece comes out to capture a small piece."}}
+{"turn":190,"fields":{"note":"He uses horse to capture an opponent’s small piece and extend his advantage. Even if the opponent recaptures with monkey, he can take another small piece in return."}}
+{"turn":195,"fields":{"note":"P11 moves his remaining small piece out of the opponent monkey’s immediate capture range."}}
+{"turn":200,"fields":{"note":"He advances a small piece to threaten the opponent’s large piece with the next elephant move. The piece cannot be immediately captured by the opponent’s horse."}}
+{"turn":205,"fields":{"note":"P11’s large piece must avoid an immediate attack from the opponent’s elephant. The destination square is not capturable by the revealed elephant move."}}
+{"turn":210,"fields":{"note":"He uses elephant to capture the opponent’s last small piece and extend his material advantage. The opponent’s large piece cannot immediately recapture it with the current elephant."}}
+{"turn":215,"fields":{"note":"P11 moves his large piece out of the rat card’s immediate capture range to avoid defeat."}}
+{"turn":220,"fields":{"note":"He advances a small piece to threaten the opponent’s large piece on two squares with the next giraffe move."}}
+{"turn":225,"fields":{"note":"P11 chooses a square the giraffe can reach where it won't be immediately captured by the opponent's revealed giraffe."}}
+{"turn":230,"fields":{"note":"He moves a small piece to the center, threatening the squares the opponent's large piece can move to with horse."}}
+{"turn":233,"fields":{"note":"He deploys horse first to threaten several rat moves for the opponent's large piece, then plans to continue the pursuit with elephant."}}
+{"turn":237,"fields":{"note":"P11 moves his large piece to a square where it can't be captured immediately by the opponent's piece cards."}}
+{"turn":240,"fields":{"note":"P11 plays monkey first to counter the opponent's approach and preserve options for his large piece."}}
+{"turn":244,"fields":{"note":"He advances a small piece to threaten the opponent's large piece's movement squares with elephant. He keeps up the pursuit while maintaining his piece-count advantage."}}
+{"turn":249,"fields":{"note":"P11 moves his large piece to a square that avoids the opponent's elephant's diagonal attack."}}
+{"turn":254,"fields":{"note":"He moves a small piece to (2,3), letting his next monkey attack every square horse can reach."}}
+{"turn":259,"fields":{"note":"Every square P11 can move to is within the opponent's monkey's range. He chooses one threatened by only a single piece."}}
+{"turn":264,"fields":{"note":"He aims to win the round by immediately capturing the opponent's large piece with monkey."}}
+{"turn":269,"fields":{"note":"He opens by advancing quickly with horse, then plans to continue the attack with his follow-up card based on the opponent's response."}}
+{"turn":271,"fields":{"note":"P11 responds flexibly to the first player's opening move with monkey, keeping his powerful piece and elephant in reserve."}}
+{"turn":277,"fields":{"note":"He advances a small piece toward the center to protect his large piece and prepare a follow-up elephant attack."}}
+{"turn":282,"fields":{"note":"P11 advances the central small piece to avoid an immediate attack from the opponent's elephant and look for an opportunity with his next piece card."}}
+{"turn":287,"fields":{"note":"He safely advances a small piece, aiming to capture the opponent's central piece with his next monkey."}}
+{"turn":292,"fields":{"note":"P11 moves the threatened small piece to safety while targeting the opponent's large piece with his next elephant card."}}
+{"turn":297,"fields":{"note":"He blocks the opponent's diagonal attack path to protect his large piece. If the opponent captures the blocking piece, he can recapture with his next rat."}}
+{"turn":302,"fields":{"note":"P11 captures an opponent's piece with a small piece while avoiding an immediate counterattack from the revealed rat card."}}
+{"turn":307,"fields":{"note":"He moves a small piece to the center to avoid an immediate attack from the opponent's giraffe and prepare to advance on his next turn."}}
+{"turn":312,"fields":{"note":"P11 safely advances a small piece to threaten the opponent's large piece with his next card and force a response."}}
+{"turn":315,"fields":{"note":"P11 deploys elephant first to threaten the opponent's large piece immediately; if it moves away, he looks for another attack opportunity."}}
+{"turn":319,"fields":{"note":"He moves the large piece threatened by elephant to the safe square (1,6) to prevent an immediate loss."}}
+{"turn":322,"fields":{"note":"He aims to recapture the opponent's central piece with his elephant if they take it with elephant. He'll respond afterward with a more mobile card."}}
+{"turn":326,"fields":{"note":"P11 moves a small piece deep into the opponent's territory to create an attacking opportunity while avoiding an immediate counterattack from the revealed elephant card."}}
+{"turn":331,"fields":{"note":"He moves his big piece to a square the opponent's horse can't capture immediately, securing its safety and mobility."}}
+{"turn":336,"fields":{"note":"P11 moves a small piece to a square outside the opponent's immediate attack range, then threatens the opponent's big piece with the next monkey card."}}
+{"turn":341,"fields":{"note":"He moves his big piece to safety to avoid the opponent's monkey's immediate capture threat."}}
+{"turn":346,"fields":{"note":"P11 moves a small piece outside the opponent's monkey's immediate attack range while keeping the next giraffe card opportunity open."}}
+{"turn":351,"fields":{"note":"He moves a small piece to safety, looking for a chance to capture the opponent's small piece with the next rat. His big piece also avoids an immediate capture by the opponent's giraffe."}}
+{"turn":356,"fields":{"note":"P11 moves a small piece outside the opponent's rat card's immediate attack range, maintaining his piece-count advantage."}}
+{"turn":361,"fields":{"note":"He advances a small piece to set up a chance to capture an opponent's piece with the next giraffe, while keeping his big piece safe."}}
+{"turn":366,"fields":{"note":"P11 safely advances a small piece that was at risk of being captured by the giraffe card."}}
+{"turn":369,"fields":{"note":"P11 plays the monkey first, looking for a chance to capture the opponent's small piece, then follows up with a horse card. He can adjust his response based on the opponent's number of giraffes."}}
+{"turn":373,"fields":{"note":"He moves a small piece that was at risk of being captured by the opponent's monkey to safety, preserving his forces."}}
+{"turn":376,"fields":{"note":"He directly threatens the opponent's big piece with a horse, forcing it to move, then looks for a chance to respond with an elephant."}}
+{"turn":380,"fields":{"note":"P11's big piece is under attack from the opponent's small piece using a horse card. Moving to 4,2 prevents an immediate capture of the big piece."}}
+{"turn":385,"fields":{"note":"He captures an opponent's piece with a small piece and secures a chance to counterattack with an elephant if the opponent recaptures."}}
+{"turn":390,"fields":{"note":"P11 uses a horse card to capture the opponent's small piece and regain his piece-count advantage. Even if the opponent recaptures with an elephant, his big piece won't be under immediate threat."}}
+{"turn":395,"fields":{"note":"He captures the opponent's small piece with his big piece, gaining a material advantage. The opponent's elephant can't capture his big piece immediately from there."}}
+{"turn":400,"fields":{"note":"P11 moves his big piece outside the opponent's monkey card's immediate capture range."}}
+{"turn":405,"fields":{"note":"He moves his big piece to the square where the opponent's big piece started, winning immediately."}}

@@ -1,0 +1,529 @@
+{"turn":0,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P01":{"affinity":40,"trust":45,"reason":"Responded directly to P15's 1 Piece proposal, offered an alternative, and asked P15 for a clear commitment."},"P02":{"affinity":80,"trust":70,"reason":"Accepted P15's invitation to the three-player team room again, joined, and reaffirmed their willingness to cooperate."},"P06":{"affinity":60,"trust":55,"reason":"In the grassland choice, directly selected “cooperate with P15” and successfully placed tile 9, reaffirming their intent to work with P15."},"P13":{"affinity":45,"trust":40,"reason":"Negotiated terms privately with P15, but ultimately declared they would stay at 0 Pieces and sit out, confirming they were avoiding cooperation."}}}}
+{"turn":1,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P13":{"affinity":35,"trust":41,"reason":"They kept insisting on 0, saying “I’m out, no additional payment,” and demanded firm commitments only from P12·P01·P06. Their alternatives kept changing, and they made no actual contribution."},"P15":{"affinity":33,"trust":33,"reason":"As demands for a firm 4Piece commitment continued, they kept insisting on just 1Piece, saying “I won’t pay 4,” and blocked the fundraiser from going through. They deferred the demand only to P02 and contributed nothing."},"P01":{"affinity":57,"trust":58,"reason":"Directly proposed adjusting to “P06 9, P01 7” in a whisper and yielded. Repeatedly confirmed in public that P06 would keep 9. Their stance remained consistent with earlier behavior."},"P02":{"affinity":60,"trust":60,"reason":"Throughout the fundraising discussion, they kept their 1Piece pledge and repeatedly made only closing remarks without further demands. Their successful placement of tile 3 also showed consistency between words and actions."},"P07":{"affinity":45,"trust":41,"reason":"After repeating their 1Piece pledge several times, they changed it to 0 with “no payment if we’re under 8.” Their inconsistent statements make it hard to trust any firm commitment."},"P11":{"affinity":45,"trust":45,"reason":"They repeatedly insisted on 0Piece and said raising 8 was difficult, only telling others to prepare for the bottom 2 to be eliminated, without helping coordinate. There is no evidence of hostility."}}}}
+{"turn":2,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P01":{"affinity":75,"trust":65,"reason":"After agreeing with P11 in a whisper to tile 9, they submitted tile 11 and failed to place it (-4). Confirmed failure to keep their promise."},"P15":{"affinity":35,"trust":25,"reason":"P15 reversed their 4Piece commitment and held firm at 1Piece, causing the attempt to collect 8 to fail (6 committed, 2 eliminated). Ignored P11’s request for 4Piece."}}}}
+{"turn":3,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P01":{"affinity":50,"trust":50,"reason":"P01 discussed a plan to pledge 1Piece, including P07, and tried to coordinate an 8Piece deal during fundraising, but it did not come together."},"P02":{"affinity":70,"trust":70,"reason":"P02 stuck to a 1Piece pledge, pressed P15 to confirm 4Piece, and showed consideration for the joint plan involving P07."},"P13":{"affinity":30,"trust":25,"reason":"Asked P07 for 1Piece, then switched to 0 and declared non-participation, damaging trust."},"P15":{"affinity":25,"trust":20,"reason":"Promised a firm 4Piece, then backed down to 1Piece, causing the 8-pot to fail and 2 players to be eliminated."},"P06":{"affinity":50,"trust":50,"reason":"Explicitly expressed willingness to pledge conditionally before the deal was finalized and did not shift the burden one-sidedly to P07."},"P11":{"affinity":50,"trust":50,"reason":"Consistently kept a 0 pledge, prioritizing preserving their own rank without shifting the burden to P07."}}}}
+{"turn":4,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P01":{"affinity":52,"trust":48,"reason":"Held firm at 0Piece but kept proposing alternative combinations and said they could offer a backup 1Piece. However, this was contingent on nobody paying."},"P06":{"affinity":55,"trust":50,"reason":"Repeatedly insisted on 0 until the plan was confirmed, and only mentioned considering 1Piece conditionally. Never made a firm commitment."},"P13":{"affinity":40,"trust":37,"reason":"Kept insisting on 0 and firmly stated, “not participating, no additional payment.” Mentioned only that they might switch, without confirming."},"P15":{"affinity":50,"trust":36,"reason":"Kept refusing to pledge 4Piece, saying they were willing to risk failure, and advised P02 to pledge only 1Piece too. They kept their 1Piece, but the collection stalled at 6 and ended with two eliminations."},"P07":{"affinity":54,"trust":47,"reason":"Kept a 1Piece pledge for a while, then immediately flipped to 0 once P15 settled on 1Piece. The statement was conditional, but their promise was inconsistent."},"P11":{"affinity":41,"trust":36,"reason":"Consistently stuck to the 0 pledge and prioritized protecting their rank. As the plan looked less likely to pass, they only mentioned preparing for 2 players to be eliminated."}}}}
+{"turn":5,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P01":{"affinity":60,"trust":70,"reason":"Pledged 1Piece in the fundraiser and kept their word, while continuing to coordinate the tile. However, failing because of the duplicate 11 leaves some uncertainty about their ability to follow through on cooperation."},"P06":{"affinity":55,"trust":50,"reason":"Succeeded on the tile, but insisted on keeping 0 in the fundraiser while asking others to pledge 1Piece. Their focus on setting conditions rather than following through slightly lowers trust."},"P07":{"affinity":50,"trust":45,"reason":"Said they would conditionally pledge 1Piece in the fundraiser, then switched to 0 and said they would not pay if the 8-fundraiser failed. Their clear prioritization of self-preservation lowers trust."},"P15":{"affinity":55,"trust":70,"reason":"Stated from the outset that they would only contribute 1Piece in the fundraiser and stuck to that, earning trust through honest terms. They consistently held to 1Piece despite the demand for 4Piece."},"P02":{"affinity":55,"trust":60,"reason":"Kept their 1Piece pledge in the fundraiser, earning above-average trust. However, focusing their statements on personal gain and sharing losses makes their willingness to cooperate seem limited."}}}}
+{"turn":6,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P11":{"affinity":85,"trust":85,"reason":"Chose to compete and failed to place 13 (0). Previously showed strong willingness to cooperate, but recent signals have weakened."},"P13":{"affinity":70,"trust":50,"reason":"Chose win-win with P12 but failed to place 13. Cooperation remains, but trust has declined over the competition for 13."},"P15":{"affinity":60,"trust":50,"reason":"Chose to compete despite win-win offers from P02 and P06, and successfully placed 4. Cooperation is low, and the claim of 0 points for a duplicate was also inaccurate."},"P02":{"affinity":60,"trust":45,"reason":"Chose cooperation with P15 and successfully placed tile 3. However, the claim that a duplicate earns 0 points, and the duplicate with P03, don’t match the actual ruling, lowering trust."},"P06":{"affinity":60,"trust":60,"reason":"Correctly clarified that there is no 0-point rule for duplicates, and successfully placed tile 9 while choosing cooperation. Still emphasizes personal priority."},"P07":{"affinity":55,"trust":45,"reason":"Chose to interfere and successfully placed tile 6. The claims of exclusive rights to 6 and 0 points for duplicates conflict with another placement of 6, lowering trust."}}}}
+{"turn":7,"text":"Heavy 13 · 7 participants, a total of 14 rounds\n\n1. Preparation\nThree bases of red, green, and blue are used. Each participant receives one rock card from 0 to 6, two red, green, and blue chips, and one rainbow chip. The participant with the highest main match ranking among the Prison Wing participants is the starting line for the first round. In the broadcast, they choose their seats before the start and maintain their seats during the game.\n\n2. Private submission\nSubmit and consume one remaining rock card and one color chip per round. The card number is the weight of the cube to be placed this time, and the color chip determines the base to be placed. The submission time limit for the broadcast is 3 minutes. If everyone submits, the chips will be revealed first, followed by the card numbers.\n\n3. Placement order and pass\nThe person who puts down the rainbow chip goes first. In the same priority, the person with the larger card number goes first, and if the numbers are the same, the order is determined clockwise from the first player. General chips are placed on the same colored base, and rainbow chips choose one of the three bases when placing. Each participant can pass once per turn during the placement. The person who passes places the chips from the person who passed later after the rest of the placements are finished.\n\n4. Penalty points and next round\nWhen the sum of the new cubes is 13 or more, all the existing cubes on the base are removed. The newly placed cube remains, and the player who placed it receives 1 penalty point for each cube collected. Cubes weighing 0 are also collected as one. The last penalty point scorer of that round becomes the starting point of the next round. At the start of round 8, the player receives the same cards and chips as at the beginning, and the base and cumulative penalty points continue.\n\n5. Compensation and elimination\nAfter round 14 is over, the ranking will be determined in order of the lowest cumulative penalty points. If the penalty points are the same, the one who received the last penalty point more recently will be placed in the lowest ranking. 6th and 7th places will be eliminated. Participants with the minimum penalty points will divide 4 pieces of Piece equally, and discard the remaining pieces.\n\nSimulation Procedure\nThe execution order is the clockwise seating order: P15 → P06 → P11 → P07 → P02 → P13 → P01. P15 goes first. The simulator collects each participant’s submission and reveals them all at once."}
+{"turn":9,"fields":{"note":"All platforms are empty in Round 1, so even playing the maximum weight of 6 incurs no penalty. Safely use the most dangerous card, 6, and stack it on the red platform, hoping another player later brings it to 13 or more and takes the penalty instead."}}
+{"turn":10,"fields":{"action":"6 Red"}}
+{"turn":11,"fields":{"note":"P06’s reasoning: All three platforms are empty in Round 1, so no number can immediately trigger a 13-point penalty. 0 is the safest submission because it can never push a total over 13. A low number is placed later (and may be passed), letting me judge after seeing how much others have stacked. Save the rainbow chip to avoid standing later in the game. There’s no color information yet, so choose blue at random. Starting in Round 2, reconsider where to place heavy cards based on each platform’s weight and color distribution, including whether to put them on an empty platform."}}
+{"turn":12,"fields":{"action":"0 blue"}}
+{"turn":13,"fields":{"note":"I place third, after the first two players in Round 1, and can’t see their moves beforehand. The highest existing stack total is 12 (6+6), so playing a 0 means I’m safe from a 13-or-more penalty regardless of color. Avoiding a penalty in the first round is the top priority for survival. Use the 0 early to preserve safe placement options for riskier rounds. There’s no particular color information, so choose green."}}
+{"turn":14,"fields":{"action":"0 green"}}
+{"turn":15,"fields":{"note":"All platforms are empty in Round 1, so a 0 won’t bring any color to 13 or more and risks no penalty. Save the rainbow chip for later and choose neutral green from the regular chips for the safest start."}}
+{"turn":16,"fields":{"action":"0 green"}}
+{"turn":17,"fields":{"note":"All platforms are empty in Round 1, so no submission can reach 13 and penalties are zero. Start with the middle value, 3, to balance the stacks, and save high-value cards and the rainbow chip for later, when they may help with penalty calculations (the number collected determines the penalty). Going first has no value yet, as there’s no ranking or penalty information, so weight distribution takes priority."}}
+{"turn":18,"fields":{"action":"3 Green"}}
+{"turn":19,"fields":{"note":"P13 sees that all platforms are empty in Round 1, so there’s no immediate penalty risk. Use the most dangerous card, 6, early to reduce the burden of high cards later, and save the rainbow chip and low cards for flexibility and safe plays. With no color information, choose red."}}
+{"turn":20,"fields":{"action":"6 Red"}}
+{"turn":21,"fields":{"note":"There’s no immediate penalty risk in Round 1 because all platforms are empty. With a weight of 0, I’m least likely to push the total over 13 and take a collection penalty, while other players may later cross the threshold and increase the number collected. Save the rainbow chip."}}
+{"turn":22,"fields":{"action":"0 red"}}
+{"turn":23,"fields":{"P15":"Red","P13":"Red","P02":"Green","P06":"Blue","P11":"Green","P07":"Green","P01":"Red"}}
+{"turn":25,"fields":{"note":"All platforms are empty, so placing weight 6 on red incurs no penalty. Use the risky card first and try to get an opponent to exceed 13 later."}}
+{"turn":26,"fields":{"action":"Red"}}
+{"turn":27,"fields":{"color":"Red"}}
+{"turn":28,"fields":{"note":"Adding 6 to the red platform brings it to 12, below 13, so P13 can place it safely without a penalty. There’s no benefit to passing, so place it on red."}}
+{"turn":29,"fields":{"action":"Red"}}
+{"turn":30,"fields":{"color":"Red"}}
+{"turn":31,"fields":{"note":"The green platform is empty, so placing weight 3 keeps the total below 13 and guarantees no penalty. Red is already at 12, so anyone who plays there will trigger a collection penalty. Don’t interfere; make a safe placement instead of taking an unnecessary pass."}}
+{"turn":32,"fields":{"action":"Green"}}
+{"turn":33,"fields":{"color":"Green"}}
+{"turn":34,"fields":{"note":"With a weight of 0, placing on blue can’t bring the total to 13, so there’s no immediate penalty. Filling blue with a 0 may make an opponent take the penalty if they later add a heavy card there. Passing would lead to the same placement anyway, with little information gained."}}
+{"turn":35,"fields":{"action":"Blue"}}
+{"turn":36,"fields":{"color":"Blue"}}
+{"turn":37,"fields":{"note":"The green stack totals 3, so adding weight 0 keeps it below 13 and carries no penalty risk. Use the 0 early to preserve a safe placement option for riskier rounds."}}
+{"turn":38,"fields":{"action":"Green"}}
+{"turn":39,"fields":{"color":"Green"}}
+{"turn":40,"fields":{"note":"Even after placing a weight of 0 on the green platform, the total is 3, below 13, so there’s no penalty risk. There’s no reason to pass; place it on the submitted color, green."}}
+{"turn":41,"fields":{"action":"Green"}}
+{"turn":42,"fields":{"color":"Green"}}
+{"turn":43,"fields":{"note":"Even with a 0 on red, the total stays at 12, so there’s no immediate penalty risk. If another player later pushes red over 13, this can add one to the penalty they collect."}}
+{"turn":44,"fields":{"action":"Red"}}
+{"turn":45,"fields":{"color":"Red"}}
+{"turn":47,"fields":{"note":"Red totals 12, so even 1 more would trigger a penalty. Put a 0 on red to keep the total at 12 while increasing the number of cubes to 4, making the penalty bigger for anyone who later brings it to 13. Avoid a penalty yourself and keep the red trap in place to improve your survival and ranking."}}
+{"turn":48,"fields":{"action":"0 red"}}
+{"turn":49,"fields":{"note":"Red is at 12, so adding 1 would immediately incur a 3-point penalty. Place 1 on blue[0] to keep the total safe and the platform’s weight as low as possible. Save the rainbow chip for linh hoạt later in the game."}}
+{"turn":50,"fields":{"action":"1 blue"}}
+{"turn":51,"fields":{"note":"Red is at 12, so rule it out because adding anything would risk a penalty. Green is at 3, but if another player puts down a high card first, my 6 could bring it to 13 or more. Blue is at 0, so even adding 6 keeps it at 12 or less. Use the 6 early to move up in placement order, then respond with low cards in riskier rounds."}}
+{"turn":52,"fields":{"action":"Blue stack 6"}}
+{"turn":53,"fields":{"note":"The green stack totals 3, so even adding 6 only brings it to 9, with no penalty risk. Red is already at 12, so any card would push it over 13 and incur a penalty. Putting a heavy cube on green first may make it easier for a later player to bring the total to 13, passing the penalty on to them. Everyone currently has zero penalties, so keep the placement safe and protect your ranking."}}
+{"turn":54,"fields":{"action":"6 Green"}}
+{"turn":55,"fields":{"note":"Red is at 12, so adding 1 or more would give me a 3-point penalty; rule it out. Green is at 3, so a 0 is always safe even if the stack rises to 9. Blue is also safe at 0, but it’s advantageous to leave green room for later weights of 1–3."}}
+{"turn":56,"fields":{"action":"0 green"}}
+{"turn":57,"fields":{"note":"Red is at 12 and could immediately reach 13 or more, so avoid positive cards there. Blue is still at 0 and is the safest option; adding 1 brings it to just 1. Since 1 is a low card, it preserves flexibility and leaves the 0 available for a safe placement later. A high card like 5 could be a burden later, so 1 on blue is a sensible choice now."}}
+{"turn":58,"fields":{"action":"1 blue"}}
+{"turn":59,"fields":{"note":"Red totals 12, so adding 1 or more would create a significant immediate penalty risk. Blue is at 0, and adding 1 leaves it at just 1, making it the lowest-risk option this round. Save the rainbow chip and high cards."}}
+{"turn":60,"fields":{"action":"1 blue"}}
+{"turn":61,"fields":{"P11":"Blue","P07":"Green","P06":"Blue","P13":"Blue","P01":"Blue","P15":"Red","P02":"Green"}}
+{"turn":63,"fields":{"note":"The blue platform currently totals 0, so placing a 6 brings it to just 6, with no penalty risk. Use the heavy 6 safely now and preserve the option to respond with low cards in later rounds."}}
+{"turn":64,"fields":{"action":"Blue"}}
+{"turn":65,"fields":{"color":"Blue"}}
+{"turn":66,"fields":{"note":"The green stack totals 3, so adding 6 brings it to 9, still under 13; I can place it safely without a penalty."}}
+{"turn":67,"fields":{"action":"Green"}}
+{"turn":68,"fields":{"color":"Green"}}
+{"turn":69,"fields":{"note":"Adding 1 to blue [0,6] brings it to 7, with no immediate penalty, and keeps the weight on the lightest stack. Green already has many cubes and is more likely to be collected later; passing offers no information advantage since I’d make the same choice on my next turn."}}
+{"turn":70,"fields":{"action":"Blue"}}
+{"turn":71,"fields":{"color":"Blue"}}
+{"turn":72,"fields":{"note":"P13’s blue stack totals 7, so adding 1 brings it to 8, still under 13 and with no penalty risk. There’s nothing to gain by passing, so a safe placement is better."}}
+{"turn":73,"fields":{"action":"Blue"}}
+{"turn":74,"fields":{"color":"Blue"}}
+{"turn":75,"fields":{"note":"P01 judges that blue is currently at 8, so adding 1 brings it to 9, still under 13. I can avoid the dangerous red 12 and incur no penalty."}}
+{"turn":76,"fields":{"action":"Blue"}}
+{"turn":77,"fields":{"color":"Blue"}}
+{"turn":78,"fields":{"note":"Red totals 12, but placing a weight of 0 won’t push it over 13, so I avoid a penalty and add a cube that could later make an opponent exceed 13."}}
+{"turn":79,"fields":{"action":"Red"}}
+{"turn":80,"fields":{"color":"Red"}}
+{"turn":81,"fields":{"note":"A weight of 0 won’t push any stack over 13, so the penalty is guaranteed to be 0. Adding it to green, currently at 9, gives an opponent one more cube to collect, which could indirectly increase their penalty. Passing makes no difference to my penalty, so there’s no downside."}}
+{"turn":82,"fields":{"action":"Green"}}
+{"turn":83,"fields":{"color":"Green"}}
+{"turn":85,"fields":{"note":"Red is already at 12, so I avoid it and set a trap by bringing green to 12, forcing the next player to exceed 13. Placing a 3 on green brings it to 12, avoids a penalty, and puts pressure on the opponent."}}
+{"turn":86,"fields":{"action":"3 Green"}}
+{"turn":87,"fields":{"note":"Red is at 12, so any choice pushes it over 13 and guarantees collecting 4 cubes and taking a penalty; rule it out. Blue (9) and green (9) are safe only up to 2 and 3. Add the minimum weight, 2, to reduce my own risk and force an opponent to bust on red. Rainbow lets me choose where to place it, so I can leave green at 9 and bring it to 11, while retaining blue as an alternative if things change."}}
+{"turn":88,"fields":{"action":"2 Rainbow"}}
+{"turn":89,"fields":{"note":"Red is already at 12, so any card carries a penalty risk. P06, who acts earlier, may play the same color on blue, making it risky too. Green is at 9, so placing a 3 brings it to 12 safely; P15 and P06 are unlikely to choose green, so there’s little risk of it changing first. I can keep my penalty at 0, hold my position, and use a card early so I can respond safely later."}}
+{"turn":90,"fields":{"action":"3 Green"}}
+{"turn":91,"fields":{"note":"Red is already at 12, so any weight guarantees a penalty. Blue is currently at 9, but its fixed color makes it risky if another player fills it first. With Rainbow, I can choose the safer of green or blue when placing, so taking the minimal risk with a weight of 1 is best for survival and keeping my position."}}
+{"turn":92,"fields":{"action":"1 Rainbow"}}
+{"turn":93,"fields":{"action":"2 Green"}}
+{"turn":94,"fields":{"action":"1 blue"}}
+{"turn":95,"fields":{"note":"Keep the total below 13. Save 0 as the last safe card; with a 2 Rainbow, I can place it first on a stack at 9. This reduces the risk of reaching 13 due to an earlier player’s card and puts off the burden of playing the high cards 3, 4, and 5."}}
+{"turn":96,"fields":{"action":"2 Rainbow"}}
+{"turn":97,"fields":{"note":"Red is at 12, green and blue are each at 9, and I have no 0 or 1 card, so I can only play 2–6. A 4 or higher immediately reaches 13 or more and incurs a large collection penalty. Placing a 3 on green, at 9, brings it to 12 without an immediate penalty and reduces the risk. I keep the lower 2 for a future stack at 10 or 11, where it can be played safely. I also save Rainbow and 2."}}
+{"turn":98,"fields":{"action":"3 Green"}}
+{"turn":99,"fields":{"P06":"Rainbow","P13":"Rainbow","P07":"Rainbow","P15":"Green","P11":"Green","P01":"Green","P02":"Blue"}}
+{"turn":101,"fields":{"note":"Adding 2 to blue (9) or green (9) brings it to 11 with no immediate penalty. Red (12) would certainly make me collect 4 cubes and take a penalty, so I had to rule it out. Although this is Rainbow, I need to make sure the placement is safe, so I placed it safely rather than taking a risk to provoke a bust."}}
+{"turn":102,"fields":{"action":"Blue"}}
+{"turn":103,"fields":{"color":"Blue"}}
+{"turn":104,"fields":{"note":"Green totals 9, so adding 2 brings it to 11, still under 13 and with no penalty risk. Red and blue could reach 13 or more and incur a large penalty."}}
+{"turn":105,"fields":{"action":"Green"}}
+{"turn":106,"fields":{"color":"Green"}}
+{"turn":107,"fields":{"note":"The green stack totals 11, so placing a weight of 1 brings it to 12 and avoids a penalty. If P15, the next player to place on green, plays a 3, the total will reach 15 and they’ll take a penalty, which helps our ranking."}}
+{"turn":108,"fields":{"action":"Green"}}
+{"turn":109,"fields":{"color":"Green"}}
+{"turn":110,"fields":{"note":"Green already totals 12, so placing a 3 would bring it to 15, forcing me to collect the 7 existing cubes and take a 7-point penalty. I’ll pass and let someone else fall into the trap before placing safely."}}
+{"turn":111,"fields":{"action":"Pass"}}
+{"turn":112,"fields":{"note":"The green stack totals 12, so placing a weight of 3 would bring it to 15, forcing me to collect all the existing cubes and take a 7-point penalty. It’s better to pass and encourage someone else to empty the stack first, then place safely."}}
+{"turn":113,"fields":{"action":"Pass"}}
+{"turn":114,"fields":{"note":"The green stack is currently at 12, so placing a 3 would immediately reach 13 or more, forcing me to collect the existing cubes and take a large penalty. I’ll pass to avoid the risk."}}
+{"turn":115,"fields":{"action":"Pass"}}
+{"turn":116,"fields":{"note":"Blue totals 11, so adding a weight of 1 brings it to 12, still under 13, and can be placed safely without a penalty. Raising it to 12 also increases the risk that an opponent who places 2 or more on blue next round will have to collect cubes, so placing is better than passing."}}
+{"turn":117,"fields":{"action":"Blue"}}
+{"turn":118,"fields":{"color":"Blue"}}
+{"turn":119,"fields":{"color":"Green"}}
+{"turn":120,"fields":{"color":"Green"}}
+{"turn":121,"fields":{"color":"Green"}}
+{"turn":123,"fields":{"note":"Red is at 12, green at 9, and blue at 12, so a 4 or higher carries an immediate penalty risk. I’ll play my remaining 2 as Rainbow first and place it on green, bringing it to 11 and avoiding another penalty this round while setting up a risky move later."}}
+{"turn":124,"fields":{"action":"2 Rainbow"}}
+{"turn":125,"fields":{"note":"Add 2 to green at 9, bringing it to 11. I avoid a penalty while strengthening the trap for the next player to exceed 13. Red and blue are already at 12, so green is the only safe placement."}}
+{"turn":126,"fields":{"action":"2 Green"}}
+{"turn":127,"fields":{"note":"Red is at 12, so any number immediately exceeds 13 and guarantees collecting 4 cubes (a 4-point penalty); rule it out. Blue isn’t an option either. Adding 3 to green at 9 brings it to 12 safely and keeps my penalty at 0 (currently tied for the lead with 0 points and out of the elimination zone). If an opponent plays a 3 too, they’ll be the one to bust, which helps my ranking."}}
+{"turn":128,"fields":{"action":"3 Green"}}
+{"turn":129,"fields":{"note":"The red and blue stacks both total 12, so any card carries a high penalty risk. Green is at 9 and safe, but green isn’t among my direct placement choices, so I’ll use Rainbow and choose green when placing. A weight of 1 brings it to 10 and avoids a penalty; even if another player places first and raises green to 11, adding 1 brings it to 12, still safe. This is the safest choice for survival and preserving my points."}}
+{"turn":130,"fields":{"action":"1 Rainbow"}}
+{"turn":131,"fields":{"note":"The red and blue stacks both total 12, so any weight incurs a penalty. Red has 4 existing cubes and blue has 7, so choosing red means a smaller, 4-point penalty. I’ll set the weight to 2 to reduce the chance of placing first, and even if I take a penalty, leaving lighter cubes behind reduces the risk in later rounds."}}
+{"turn":132,"fields":{"action":"2 Red"}}
+{"turn":133,"fields":{"note":"Red and blue total 12, so adding 2 or more makes me collect cubes for a penalty (4–7). Choosing green with Rainbow (total 9) and playing 2 makes 11, guaranteeing 0 penalty. With 4 or more, green reaches 13 or higher and causes a penalty. Keeping 0 penalties is best for ranking and avoiding elimination."}}
+{"turn":134,"fields":{"action":"2 Rainbow"}}
+{"turn":135,"fields":{"note":"Avoiding a 13-point penalty is the top priority. Any positive red or blue card immediately brings the total to 13 or higher; only 3 on green is safe. However, P06 has a 6, so playing 3 on green risks a bust. A 0 on blue is safe in any order and adds blue cubes, increasing opponents’ penalties later."}}
+{"turn":136,"fields":{"action":"0 blue"}}
+{"turn":137,"fields":{"P01":"Rainbow","P02":"Rainbow","P11":"Rainbow","P06":"Green","P15":"Green","P07":"Red","P13":"Blue"}}
+{"turn":139,"fields":{"note":"P01 figures green totals 9, so adding 2 only brings it to 11, below 13 and safe from penalties. Red and blue total 12, so playing 2 would immediately trigger a large collection penalty and make it harder for anyone else who plays 2 to place safely."}}
+{"turn":140,"fields":{"action":"Green"}}
+{"turn":141,"fields":{"color":"Green"}}
+{"turn":142,"fields":{"note":"Playing 2 on blue, red, or green guarantees collection penalties of 7, 4, or 4 points, respectively. Passing to keep 0 penalties is the best way to avoid elimination."}}
+{"turn":143,"fields":{"action":"Pass"}}
+{"turn":144,"fields":{"note":"Red and blue total 12, so playing 1 brings them to 13 and incurs a penalty. Green totals 11, so adding 1 keeps it at 12 or less and is safe."}}
+{"turn":145,"fields":{"action":"Green"}}
+{"turn":146,"fields":{"color":"Green"}}
+{"turn":147,"fields":{"note":"Green already totals 12, so adding 3 brings it to 15 and immediately collects 5 cubes (5 penalty points), raising the risk of elimination while tied for 0 points. Every stack would go over 13, so placing offers no benefit; passing is best this turn."}}
+{"turn":148,"fields":{"action":"Pass"}}
+{"turn":149,"fields":{"note":"Green already totals 12; playing weight 2 would bring it to 14 and collect the 5 cubes already there, giving 5 penalty points. Pass to avoid the penalty and keep the trap in place."}}
+{"turn":150,"fields":{"action":"Pass"}}
+{"turn":151,"fields":{"note":"Red totals 12, so playing weight 2 would exceed 13 and make a 4-point penalty unavoidable. Place now to clear the red stack while it is low. If another player takes a penalty on green later, you can avoid the disadvantage of being the last player penalized and leading the next round."}}
+{"turn":152,"fields":{"action":"Red"}}
+{"turn":153,"fields":{"color":"Red"}}
+{"turn":154,"fields":{"note":"P13 can place 0 on blue without changing its total of 12, so there is no penalty risk. This adds blue cubes, increasing the penalty if an opponent later pushes it over 13."}}
+{"turn":155,"fields":{"action":"Blue"}}
+{"turn":156,"fields":{"color":"Blue"}}
+{"turn":157,"fields":{"color":"Green"}}
+{"turn":158,"fields":{"color":"Green"}}
+{"turn":159,"fields":{"note":"Blue totals 12, so playing 2 would bust it at 14 and guarantee an 8-point penalty; rule it out. Adding 2 to green (5) brings it to 7 with no penalty, but raises the risk that an opponent playing 6 or more will have to collect it next round. Red (2) can stay at 4 as a completely safe spot, so playing on green is preferable."}}
+{"turn":160,"fields":{"action":"Green"}}
+{"turn":161,"fields":{"color":"Green"}}
+{"turn":163,"fields":{"note":"Blue totals 12, so avoid it due to the high overflow risk from any positive card. Use Rainbow to add 5 to green (7), setting it to exactly 12 as a trap: I avoid a penalty, while a later player is more likely to overflow on green or blue and take a penalty. This helps P15, currently in 6th with 5 points, improve their rank and survive."}}
+{"turn":164,"fields":{"action":"5 Rainbow"}}
+{"turn":165,"fields":{"note":"Green 7+5=12, keeping my penalty at 0. A 6 on green would exceed 13 and make me collect 3 cubes (3 penalty points), so rule it out. After blue, set green to 12 as well to increase opponents’ bust risk. Red has fewer spare cards, making it easier for me to play there later. Staying tied for the lead at 0 points is the top priority."}}
+{"turn":166,"fields":{"action":"5 green"}}
+{"turn":167,"fields":{"note":"The red stack totals 2, so playing 5 brings it to 7 and is safe from penalties. Blue totals 11, making any card a major overflow risk, and green isn’t an available choice. Follow the existing strategy: use the heavy 5 early to move up in placement order, then respond to dangerous rounds with low cards. Keep 0 points to stay near the lead while looking for chances to lure opponents into penalties."}}
+{"turn":168,"fields":{"action":"5 red"}}
+{"turn":169,"fields":{"note":"The blue stack totals 11, so playing 3 or more would exceed 13 and collect its 8 cubes, giving me 8 penalty points and risking a drop to last with 12 total. Red totals 2, so any weight stays below 13 and avoids a penalty. Choose weight 5 to place before players choosing the same color, play safely, and use up a heavy card to reduce future risk."}}
+{"turn":170,"fields":{"action":"5 red"}}
+{"turn":171,"fields":{"note":"With blue at 12, adding 4–6 would collect 8 cubes for a guaranteed 8-point penalty, so rule out blue. Red is at 2, so adding a card leaves it at 6–8 and is safe, keeping penalties at 0. Use a high number to bring red to 7, increasing the chance an opponent will collect it later, while leaving cards of 5 or less for safe plays afterward. Staying at 0 points is the top priority."}}
+{"turn":172,"fields":{"action":"5 red"}}
+{"turn":173,"fields":{"note":"Green totals 7 and red totals 2. Since my turn is late, adding 5 to green is safe at 12. Using the 5 now makes it easier to adjust my remaining low cards and colors to reduce penalty risk."}}
+{"turn":174,"fields":{"action":"5 green"}}
+{"turn":175,"fields":{"note":"Red totals 2, so even playing 6 brings it to 8, below 13 and with the lowest immediate penalty risk. Use the 6 first to preserve options for the remaining 4 and 5, while avoiding the large penalties on blue (12) and green (6)."}}
+{"turn":176,"fields":{"action":"6 Red"}}
+{"turn":177,"fields":{"P15":"Rainbow","P01":"Red","P06":"Green","P11":"Red","P07":"Red","P02":"Red","P13":"Green"}}
+{"turn":179,"fields":{"note":"Use Rainbow to play 5 on green, bringing it exactly to 12 and avoiding a penalty while setting a trap for the next player to overflow on green. Red is low and safe, but makes a weaker trap; blue is already at 12, so playing 5 would guarantee an overflow penalty. Green is best for survival and improving rank."}}
+{"turn":180,"fields":{"action":"Green"}}
+{"turn":181,"fields":{"color":"Green"}}
+{"turn":182,"fields":{"note":"Red currently totals 2, so adding 6 brings it only to 8, below 13, allowing a safe placement with no collection or penalty. Avoid green and blue, both at 12 and immediately dangerous."}}
+{"turn":183,"fields":{"action":"Red"}}
+{"turn":184,"fields":{"color":"Red"}}
+{"turn":185,"fields":{"note":"Green totals 12, so adding 5 brings it to 17 and immediately collects 4 cubes, guaranteeing a 4-point penalty. With 0 total points and near the top, I can’t risk dropping into the elimination zone, so I pass."}}
+{"turn":186,"fields":{"action":"Pass"}}
+{"turn":187,"fields":{"note":"The red stack totals 8, so playing 5 brings it to 13 and collects the 2 cubes already there, giving me 2 penalty points. Pass and let another player bust red first; then placing safely later is better for maintaining my rank."}}
+{"turn":188,"fields":{"action":"Pass"}}
+{"turn":189,"fields":{"note":"The red stack totals 8, so playing weight 5 brings it to 13 and guarantees a 2-point penalty. Pass and let another player bust red, so I can place safely later and reduce my penalties."}}
+{"turn":190,"fields":{"action":"Pass"}}
+{"turn":191,"fields":{"note":"Playing 5 on red at 8 brings it to 13, busting the stack and collecting the existing 2 cubes (2 and 6) for a guaranteed 2-point penalty. I still have 0 penalties and am near the top, so passing keeps my score clean and leaves red as a trap at 8—if an opponent adds 5–6, they collect it. This is better for my rank and survival."}}
+{"turn":192,"fields":{"action":"Pass"}}
+{"turn":193,"fields":{"note":"P13 sees that green totals 12, so adding 5 brings it to 17 and risks collecting the existing cubes for a penalty. Choose the safe pass."}}
+{"turn":194,"fields":{"action":"Pass"}}
+{"turn":195,"fields":{"color":"Green"}}
+{"turn":196,"fields":{"color":"Red"}}
+{"turn":197,"fields":{"color":"Red"}}
+{"turn":198,"fields":{"color":"Red"}}
+{"turn":199,"fields":{"color":"Green"}}
+{"turn":201,"fields":{"note":"Further review · provisional answer: 3 red · current totals: red 5, green 10, blue 12. Playing 4 green would bring green to 14, with a high risk of taking the stack and incurring penalty points. 3 green would bring it to 13, also risky. 4 red would bring it to 9, which is safe, but it comes after red 5, so an opponent could raise it. 3 red is the most stable at 8 and best for avoiding penalties."}}
+{"turn":202,"fields":{"note":"The blue stack totals 12, so any card would bring it to 13 or more and incur penalty points; never choose it. The red stack totals 5, and playing 4 would bring it to 9, which is safe. This also fits the existing strategy of using a heavy card early so lower cards are available to respond in later, riskier rounds. I currently have 2 penalty points, tied with P02, while P06 leads with 0. Avoiding a penalty this round and raising the red stack to increase opponents' risk of taking it will help maintain my rank and widen the gap."}}
+{"turn":203,"fields":{"action":"4 Red"}}
+{"turn":204,"fields":{"note":"The blue stack totals 12, so either 3 or 4 would make me take the existing 8 cubes and incur 8 penalty points, bringing my total to 12. Choose 3 to leave a lighter cube behind and keep the stack total lower, slightly slowing its growth if more blue cards are played later."}}
+{"turn":205,"fields":{"action":"3 Blue"}}
+{"turn":206,"fields":{"note":"Blue is already at 12, so adding 4 or 6 would push it to 16 and guarantee an 8-point penalty; rule it out immediately. Adding 6 to red (5) brings it to 11 with no penalty, while increasing the risk that an opponent who plays 2 or more next round will have to take the stack at 13 or more. That could increase opponents' penalties. I currently have 2 penalty points and am near the top, so avoiding a penalty is the priority."}}
+{"turn":207,"fields":{"action":"6 Red"}}
+{"turn":208,"fields":{"note":"Green 3 or 4 would bring the total to 13 or more and risk a large penalty for taking the stack. 4 red could also come close to 13 after the earlier play. 3 red brings it to 8 and is the safest, best for avoiding penalties and staying in the game."}}
+{"turn":209,"fields":{"action":"3 Red"}}
+{"turn":210,"fields":{"note":"Adding 4 or 5 to green (10) would bring it to 13 or more, making me take the existing 2 cubes and incur 2 penalty points. Blue would cost 8 points for taking 8 cubes, which would be devastating. Use 5 first and keep 4 for later to reduce the risk from high cards and the burden of playing a high card afterward."}}
+{"turn":211,"fields":{"action":"5 green"}}
+{"turn":212,"fields":{"note":"The blue stack already totals 12, so even adding 1 carries a high risk of overflow. But it has a lower weight than 4, leaving a lighter stack afterward, and the unavoidable penalty would be the same. Choose the less risky 1 to stay in the game."}}
+{"turn":213,"fields":{"action":"1 blue"}}
+{"turn":214,"fields":{"note":"Adding 6 to red 5 brings it to 11 safely, keeping my penalty at 0. Opponents who play 2 or more afterward will immediately bust, adding penalty points only to them. Playing on green 10 or blue 12 would guarantee a penalty, so rule those out. Passing is free and costs no future flexibility. This is the best way to stay the sole leader at 0 points."}}
+{"turn":215,"fields":{"action":"6 Red"}}
+{"turn":216,"fields":{"P02":"Red","P06":"Red","P01":"Green","P11":"Red","P07":"Blue","P13":"Red","P15":"Blue"}}
+{"turn":218,"fields":{"note":"Adding 6 to red 5 brings it to 11, so I can play without incurring penalty points. But it raises the risk that an opponent who adds 2 or more next round will have to take the stack, making this better than passing."}}
+{"turn":219,"fields":{"action":"Red"}}
+{"turn":220,"fields":{"color":"Red"}}
+{"turn":221,"fields":{"note":"Red already totals 11, so adding 6 would bring it to 17, guaranteeing that I take 2 cubes and incur 2 penalty points. I’m near the top with 0 penalty points, so there’s no reason to risk elimination; I’ll pass."}}
+{"turn":222,"fields":{"action":"Pass"}}
+{"turn":223,"fields":{"note":"The green stack already totals 10, so playing 5 would bring it to 15, making me take the existing 2 cubes and incur 2 more penalty points. I already have the most penalty points, so it’s safer to avoid immediate risk."}}
+{"turn":224,"fields":{"action":"Pass"}}
+{"turn":225,"fields":{"note":"The red stack totals 11, so playing a weight of 4 would bring it to 15, making me take the existing 2 cubes and incur 2 penalty points. It’s better to pass and let another player bust the stack first, then play safely once it’s cleared. That will help me maintain my current 2-point penalty total and protect my rank."}}
+{"turn":226,"fields":{"action":"Pass"}}
+{"turn":227,"fields":{"note":"The blue stack totals 12, so playing a weight of 3 would make me take the existing 8 cubes and incur 8 penalty points for certain. It’s better to pass, let another player bust the stack, then play safely to reduce penalties."}}
+{"turn":228,"fields":{"action":"Pass"}}
+{"turn":229,"fields":{"note":"Playing red 3 now would bring it to 14, making me take red 5 and 6 and guaranteeing 2 penalty points. But passing only delays my play, and more safe cubes could be added later, increasing the penalty. Playing now to minimize the penalty and reset the red stack to 3 is better for staying in the game."}}
+{"turn":230,"fields":{"action":"Red"}}
+{"turn":231,"fields":{"color":"Red"}}
+{"turn":232,"fields":{"note":"The blue stack already totals 12. Playing weight 1 would push it over 13, making me take the existing 8 cubes and incur 8 penalty points. I’ll pass to avoid a penalty and protect my rank."}}
+{"turn":233,"fields":{"action":"Pass"}}
+{"turn":234,"fields":{"color":"Blue"}}
+{"turn":235,"fields":{"color":"Blue"}}
+{"turn":236,"fields":{"color":"Red"}}
+{"turn":237,"fields":{"color":"Green"}}
+{"turn":238,"fields":{"color":"Red"}}
+{"turn":240,"fields":{"note":"Adding 4 to red 6 brings it to 10, with no immediate pickup or penalty, while increasing the risk that an opponent who plays 4 or more will bust. Blue is 1+3=4 and green is 5, so there’s little room to play higher cards on those stacks. The only card available now is 4, and although red would be safe at 10 (green would be 9 and blue 8, also safe), making red heavier increases opponents' risk of taking it and helps secure my rank. I’m mid-table with 2 penalty points, so this keeps things manageable."}}
+{"turn":241,"fields":{"action":"4 Red"}}
+{"turn":242,"fields":{"note":"The blue stack totals 4, so playing 2 would bring it to just 6 with no penalty risk. It’s a safe choice that lets me stay tied for the lead with P06 and P02 at 2 penalty points."}}
+{"turn":243,"fields":{"action":"2 Blue"}}
+{"turn":244,"fields":{"note":"The blue stack totals 4, so even playing weight 4 would bring it to only 8, below 13, with no penalty. I have 4 penalty points and am in the top four; this is a safe choice for staying in the game."}}
+{"turn":245,"fields":{"action":"4 Blue"}}
+{"turn":246,"fields":{"note":"Adding 4 to blue 4 brings it to 8, keeping my penalty at 0 and defending my position among the lowest at 2 total penalty points."}}
+{"turn":247,"fields":{"action":"4 Blue"}}
+{"turn":248,"fields":{"note":"The green stack currently totals 5, and adding 4 brings it to 9, below 13, with no risk of taking the stack or incurring a penalty. This is a good choice for staying in the game without increasing my penalty total."}}
+{"turn":249,"fields":{"action":"4 Green"}}
+{"turn":250,"fields":{"note":"P01's only available play is 4 blue, so I’ll submit that. Given the current penalty and ranking risks, this avoids taking a large stack immediately."}}
+{"turn":251,"fields":{"action":"4 Blue"}}
+{"turn":252,"fields":{"note":"Even after playing 4 on blue's total of 4, it reaches only 8, below 13, so I can avoid a penalty this round. P15 is in last place with 13 total penalty points, so avoiding further penalties is the top priority. Blue has the lowest stack total, making it the safest choice."}}
+{"turn":253,"fields":{"action":"4 Blue"}}
+{"turn":254,"fields":{"P06":"Red","P07":"Blue","P02":"Blue","P13":"Green","P01":"Blue","P15":"Blue","P11":"Blue"}}
+{"turn":256,"fields":{"note":"Adding 4 to red 6 brings it to 10 with no immediate pickup or penalty, ensuring I keep my 2 points. Red also becomes heavier, so opponents who add to it only increase the risk of a bust, helping secure my rank."}}
+{"turn":257,"fields":{"action":"Red"}}
+{"turn":258,"fields":{"color":"Red"}}
+{"turn":259,"fields":{"note":"Even after adding weight 4 to blue's total of 4, it reaches only 8, below 13, so there’s no penalty. This is a safe choice for staying in contention with 4 total penalty points."}}
+{"turn":260,"fields":{"action":"Blue"}}
+{"turn":261,"fields":{"color":"Blue"}}
+{"turn":262,"fields":{"note":"Adding 4 to the blue stack’s total of 8 makes 12 without bursting, keeping my penalty at 0. It also raises the risk that whoever plays next round will have to collect it, potentially increasing an opponent’s penalty, so it’s better than passing."}}
+{"turn":263,"fields":{"action":"Blue"}}
+{"turn":264,"fields":{"color":"Blue"}}
+{"turn":265,"fields":{"note":"If P13 plays a green 4, the green total becomes 9, below 13, with no risk of collection or penalty. A safe play now is best."}}
+{"turn":266,"fields":{"action":"Green"}}
+{"turn":267,"fields":{"color":"Green"}}
+{"turn":268,"fields":{"note":"The blue stack totals 12, so adding 4 would bring it to 16, forcing me to collect the existing 4 cubes and take 4 more penalty points. With 9 points, I’m at serious risk of finishing last, so passing safely avoids an immediate penalty."}}
+{"turn":269,"fields":{"action":"Pass"}}
+{"turn":270,"fields":{"note":"The blue stack already totals 12. Playing a weight of 4 would overflow it, forcing me to collect the existing cubes and add to my penalty, increasing my risk of finishing last. I’ll pass to avoid a penalty this round."}}
+{"turn":271,"fields":{"action":"Pass"}}
+{"turn":272,"fields":{"note":"The blue stack totals 12, so playing a weight of 2 would bring it to 14, forcing me to collect all the existing cubes and take 4 penalty points. Passing and letting someone else trigger the burst keeps my penalty in the 2-point range and helps protect my rank."}}
+{"turn":273,"fields":{"action":"Pass"}}
+{"turn":274,"fields":{"color":"Blue"}}
+{"turn":275,"fields":{"color":"Blue"}}
+{"turn":276,"fields":{"color":"Blue"}}
+{"turn":277,"fields":{"checkpoint":"Heavy 13 end of the first half","ratings":{"P13":{"affinity":25,"trust":20,"reason":"Repeatedly played 0 after asking P07 for 1Piece; penalties of 4 and 2 were incurred, and the uncooperative behavior continued."},"P15":{"affinity":20,"trust":15,"reason":"Repeatedly played 1Piece after promising 4Piece; penalties of 5 and 8 accumulated, confirming the failure of the joint plan."}}}}
+{"turn":278,"fields":{"checkpoint":"Heavy 13 end of the first half","ratings":{"P15":{"affinity":55,"trust":45,"reason":"P15 made multiple plays and incurred two penalties (5, 8). Combined with earlier low cooperation and the large penalties, trust and affinity dip slightly."},"P06":{"affinity":65,"trust":65,"reason":"P06 mostly played successfully and incurred one minor penalty. Trust holds after the earlier rule correction, though concerns about prioritizing themself remain, so it rises slightly."},"P11":{"affinity":80,"trust":75,"reason":"P11 made multiple plays and incurred two penalties. Despite the previously high rating, recent play has become less reliable, so trust and affinity dip slightly."},"P07":{"affinity":50,"trust":40,"reason":"P07 made multiple plays and incurred one penalty. The discrepancy between their claim about 6 and another play of 6 has surfaced again, so trust and affinity dip slightly."},"P02":{"affinity":65,"trust":45,"reason":"P02 made multiple successful plays and incurred one penalty. They consistently participate in cooperation, but the disputed duplicate 0 issue remains unresolved by this record alone, so trust holds."},"P13":{"affinity":65,"trust":45,"reason":"P13 played successfully after two penalties. Their willingness to cooperate remains, but the penalties cause trust and affinity to dip slightly."}}}}
+{"turn":280,"fields":{"note":"Further review · Tentative answer 3 Rainbow · P01 is currently in 6th place and at risk of finishing last. After the round 8 reset, playing 3+Rainbow to bring green to 12 could make an opponent who plays 1 or more on green collect 3 cubes and take 3 penalty points, potentially improving P01’s rank. However, opponents’ actual choices and play order, as well as whether 0/1 cards remain, are hidden, so this needs final confirmation."}}
+{"turn":281,"fields":{"note":"P11 has 6 penalty points, behind P06 and P02 (2 points each), so avoiding a penalty this round is the top priority. The red stack totals 10, so playing 0 won’t burst it. Since P11’s card number is lower than those of players on the same color, they’ll play later in the order, letting someone else trigger the burst before they make a safe play. A 0 can also serve as a safety option in a later tight spot, but surviving now is more urgent."}}
+{"turn":282,"fields":{"action":"0 red"}}
+{"turn":283,"fields":{"note":"Play 2 on green, whose total is 9, bringing it safely to 11 and putting pressure on opponents. Blue chips are depleted, with 1 red chip left. Save the 6 card for a safe stack later. With 4 penalty points, stay clear of the elimination zone (6th–7th)."}}
+{"turn":284,"fields":{"action":"2 Green"}}
+{"turn":285,"fields":{"note":"Adding 3 to green’s total of 9 brings it to 12 without a burst, keeping my penalty at 0 (avoiding 13 or more). Blue and red both total 10, so playing 3 or more risks immediate collection. Bringing green to 12 means anyone who adds any number will have to collect it, increasing opponents’ penalties. With 2 penalty points, I’m close to the elimination zone (6th–7th), so a safe play is the top priority."}}
+{"turn":286,"fields":{"action":"3 Green"}}
+{"turn":287,"fields":{"note":"The stacks currently total 10 for red, 9 for green, and 10 for blue. Playing 3 on green safely brings it to 12, and it’s the highest safe card, leaving more room to adjust later. An opponent may also trigger a collection on blue or red first, so this is a sensible choice that doesn’t immediately increase my penalty risk."}}
+{"turn":288,"fields":{"action":"3 Green"}}
+{"turn":289,"fields":{"note":"At 9 penalty points, I’m at risk of finishing near the bottom. Playing 3 Rainbow to bring green to 12 could make an opponent who plays 1 or more on green collect 3 cubes and take 3 penalty points. This lets me avoid a penalty this round while putting opponents at risk."}}
+{"turn":290,"fields":{"action":"3 Rainbow"}}
+{"turn":291,"fields":{"note":"P15 is last (7th) with 13 penalty points, so avoiding a penalty this round is the top priority. Use a Rainbow chip to play first, then place weight 2 on the blue stack, currently at 10, bringing it to 12. This avoids an overflow for me while setting a trap: if a later player puts 1 or more on blue, they’ll collect the existing 4 cubes and take 4 penalty points. Other players may also crowd onto red or green and trigger an overflow, improving my chances of moving up."}}
+{"turn":292,"fields":{"action":"2 Rainbow"}}
+{"turn":293,"fields":{"note":"Adding to blue (10) or red (10) risks an immediate burst; green (9) is the lightest. Play 0 to avoid raising the total and increasing my penalty, while preserving as many options as possible for next round, including passing. Opponents can see the totals and will avoid them, so a low-weight play is safe."}}
+{"turn":294,"fields":{"action":"0 green"}}
+{"turn":295,"fields":{"P01":"Rainbow","P15":"Rainbow","P02":"Green","P13":"Green","P07":"Green","P11":"Red","P06":"Green"}}
+{"turn":297,"fields":{"note":"The green stack currently totals 9, so adding 3 brings it to 12, still below 13. Red and blue would immediately force me to collect the existing cubes and add to my penalty, so I’ll choose the safe green stack to reduce my risk of finishing near the bottom."}}
+{"turn":298,"fields":{"action":"Green"}}
+{"turn":299,"fields":{"color":"Green"}}
+{"turn":300,"fields":{"note":"Green already totals 12, so playing 2 would cause an overflow and penalty; avoid it. Red and blue both total 10, so playing 2 on either brings it to 12 and safely avoids a penalty. Blue has 4 existing cubes compared with red’s 2, making it a stronger trap: if another player triggers an overflow later, they’ll take a larger penalty. No one is playing blue this round, so it’s safe."}}
+{"turn":301,"fields":{"action":"Blue"}}
+{"turn":302,"fields":{"color":"Blue"}}
+{"turn":303,"fields":{"note":"Adding 3 to green’s total of 12 would push it to 15, triggering a pickup and locking in 3 penalty points, with the risk of dropping down further at 5 cumulative points. With only 2 penalty points, you’re currently near the top, so passing to keep your score clean is better; the total-12 trap leaves only opponents at risk of bursting."}}
+{"turn":304,"fields":{"action":"Pass"}}
+{"turn":305,"fields":{"note":"If P13 places 3 on green, its total reaches 15, and the 3 existing cubes are collected, locking in 3 penalty points. Passing now and letting another player place on green first—or delaying your turn—is better for survival and rank."}}
+{"turn":306,"fields":{"action":"Pass"}}
+{"turn":307,"fields":{"note":"Green’s stack totals 12, so placing weight 2 would bring it to 14, collect the 3 existing cubes, and give you 3 penalty points. Passing and letting another player burst the green stack before placing safely is better for reducing penalties."}}
+{"turn":308,"fields":{"action":"Pass"}}
+{"turn":309,"fields":{"note":"Red’s stack totals 10, so placing weight 0 won’t exceed 13 and avoids a penalty. Placing a 0 cube first also increases the number of cubes an opponent must collect when red bursts, potentially raising their penalty."}}
+{"turn":310,"fields":{"action":"Red"}}
+{"turn":311,"fields":{"color":"Red"}}
+{"turn":312,"fields":{"note":"Adding 0 to green’s total of 12 keeps it below 13, so there’s no immediate pickup and my 2 penalty points are safe. It also means that a later opponent placing even 1 will collect 4 cubes and take the penalty, making this better than passing, which pressures opponents at no cost."}}
+{"turn":313,"fields":{"action":"Green"}}
+{"turn":314,"fields":{"color":"Green"}}
+{"turn":315,"fields":{"color":"Green"}}
+{"turn":316,"fields":{"color":"Green"}}
+{"turn":317,"fields":{"color":"Green"}}
+{"turn":319,"fields":{"note":"Additional review · provisional answer: 4 green · At the start of round 9, the stack totals are red 10, green 8, and blue 12. Blue is risky, since 1 or more could immediately trigger a pickup of 4 or more cubes, so it’s safer to avoid it. Green remains safe at 12 after placing 4, making 4 green the most reasonable immediate play. However, P13 is third in turn order, so the players ahead may play on blue or green first. If the actual placement turn becomes risky and a pickup or penalty is likely, passing is preferable. With 6 cumulative penalty points, you’re mid-table, but further penalties could put you at risk of elimination in 6th–7th place, so prioritize safe choices."}}
+{"turn":320,"fields":{"note":"Additional review · provisional answer: 4 green · Start of round 9: P01 has 9 penalty points and is at risk of finishing last. Green totals 8 (3 cubes), red 10 (3 cubes), and blue 12 (4 cubes). Playing 4 on green would bring it to 12, forcing the next player to collect 4 cubes if they play 1 or more on green. But if a higher card is played on green before P01’s turn, P01 could be forced to collect. No higher green play is a priority, and it seems most likely that green will remain at 8 or less before P01 places. However, opponents’ remaining cards and chips, including P07’s, and the actual placement order are hidden, so this needs confirmation."}}
+{"turn":321,"fields":{"note":"P07 has 8 cumulative penalty points and is in 5th place, close to 6th-place P01 (9 points). To stay alive, you must absolutely avoid taking a penalty this round. Green totals 8, and placing weight 0 is safe on any stack, causing no overflow. Since you still have a green chip, submit 0 green to get through the round without a penalty and avoid dropping in rank."}}
+{"turn":322,"fields":{"action":"0 green"}}
+{"turn":323,"fields":{"note":"Adding 0 to blue’s total of 12 causes no pickup, keeping my 2 penalty points unchanged and defending my place near the bottom. At the same time, blue remains a dangerous trap: any number (1–6) would trigger a 5-cube pickup. Green (8) and red (10) also become less tempting for opponents to play on, improving my safety. Final submission: 0 blue."}}
+{"turn":324,"fields":{"action":"0 blue"}}
+{"turn":325,"fields":{"note":"At the current stack totals, 0 keeps every color below 13, making it the safest choice against an immediate penalty. Save Rainbow for later and preserve flexibility against high cards."}}
+{"turn":326,"fields":{"action":"0 green"}}
+{"turn":327,"fields":{"note":"Playing 4 green would raise green’s current total of 8 to 12, securing the highest score without an immediate pickup, but if another 4 green is played first, I risk taking the pickup penalty. Survival comes first, so play 2 red for safe pressure and points."}}
+{"turn":328,"fields":{"action":"2 Red"}}
+{"turn":329,"fields":{"note":"P15 has 13 cumulative penalty points and is in last place (7th), so you must absolutely avoid taking a penalty this round. Blue already totals 12, and playing 0 won’t exceed 13, so it’s safe. It also adds one cube, creating a trap: if another player later places 1 or more on blue, the overflow penalty could rise from 4 to 5 points. A 0 on another color would also be safe, but blue is the riskiest and already near the limit, so choose blue to add pressure."}}
+{"turn":330,"fields":{"action":"0 blue"}}
+{"turn":331,"fields":{"note":"Blue at 12 risks a burst (collecting 4 cubes) with any number; green at 8 and red at 10 are safe with a 1. With only 2 cumulative penalty points, avoiding a burst is the top priority. Place 1 lightly on green among the three stacks to guarantee no increase in penalty points."}}
+{"turn":332,"fields":{"action":"1 green"}}
+{"turn":333,"fields":{"note":"Green’s stack totals 8, so placing weight 4 brings it to 12 and safely avoids a penalty. It also increases the risk that later players will burst the green stack, potentially giving opponents penalties. Red chips are depleted, and blue is risky at 12, so green is best."}}
+{"turn":334,"fields":{"action":"4 Green"}}
+{"turn":335,"fields":{"P11":"Green","P01":"Red","P06":"Green","P07":"Green","P02":"Blue","P13":"Green","P15":"Blue"}}
+{"turn":337,"fields":{"note":"P11’s green stack totals 8, so placing weight 4 brings it to 12 without taking a penalty. Raising the stack to 12 increases the risk that the next player will burst it when placing a green card, potentially giving an opponent a penalty. This helps protect your rank while keeping your current penalty score in the 6-point range."}}
+{"turn":338,"fields":{"action":"Green"}}
+{"turn":339,"fields":{"color":"Green"}}
+{"turn":340,"fields":{"note":"Adding 2 to the current red stack total of 10 brings it to 12, below 13, so there’s no risk of a pickup. Safely secure a cube to improve your chances of survival and scoring."}}
+{"turn":341,"fields":{"action":"Red"}}
+{"turn":342,"fields":{"color":"Red"}}
+{"turn":343,"fields":{"note":"All three stacks total 12, so any card you play guarantees an immediate pickup and at least 4 penalty points. With only 2 cumulative points, I’m near the bottom, so passing at no cost is safest for my rank and survival, while an opponent bursts first and the gap widens."}}
+{"turn":344,"fields":{"action":"Pass"}}
+{"turn":345,"fields":{"note":"Weight 0 won’t push any stack over 13, so placing it on green avoids a penalty and preserves your current rank."}}
+{"turn":346,"fields":{"action":"Green"}}
+{"turn":347,"fields":{"color":"Green"}}
+{"turn":348,"fields":{"note":"Adding weight 0 to blue’s total of 12 keeps it at 12, so there’s no pickup and my 2 penalty points remain unchanged. It also leaves a five-cube trap that will burst heavily no matter what number an opponent plays, widening the penalty gap—better than passing."}}
+{"turn":349,"fields":{"action":"Blue"}}
+{"turn":350,"fields":{"color":"Blue"}}
+{"turn":351,"fields":{"note":"Adding weight 0 to green’s total of 12 keeps it below 13, so there’s no pickup or penalty. Completing the play safely is a solid choice for survival from the middle of the standings."}}
+{"turn":352,"fields":{"action":"Green"}}
+{"turn":353,"fields":{"color":"Green"}}
+{"turn":354,"fields":{"note":"Blue’s stack already totals 12. Placing weight 0 won’t exceed 13, avoiding an overflow penalty while increasing the cube count and keeping the trap in place."}}
+{"turn":355,"fields":{"action":"Blue"}}
+{"turn":356,"fields":{"color":"Blue"}}
+{"turn":357,"fields":{"color":"Green"}}
+{"turn":359,"fields":{"note":"Additional review · provisional answer: 1 red · At the start of round 10, P01 has 9 penalty points and is at risk of finishing last. Red is currently 12 (blue 12, green 1). Playing 1 red could be safe if a 2 or higher is played on blue or red first, resetting the stack, but an immediate pickup could add 4 penalty points, making this the most uncertain option. For survival, 1 green is completely safe, but offers little pressure to improve rank."}}
+{"turn":360,"fields":{"note":"Red 12 and blue 12 guarantee 4–6 penalty points with any number. I have 8 penalty points and am in 5th place; taking just 1 more would tie me with P01 (9), and losing the tiebreak as the most recent player to take a penalty would leave me eliminated in 6th. Only green (1) is safe, so use Rainbow to choose green. A 6 is placed first with Rainbow, and in a tie the starting player (me) goes first, guaranteeing immediate placement (1+6=7, 0 penalty points)."}}
+{"turn":361,"fields":{"action":"6 Rainbow"}}
+{"turn":362,"fields":{"note":"Green’s stack totals 1, so any submitted card from 1–6 can be placed without bursting or taking a penalty. Red and blue both total 12, so any card on either guarantees a burst and penalty. Since cards are placed in descending order, playing the highest card, 6, means it is placed earliest while green is still low, minimizing the risk of a burst on my turn and using up the most dangerous 6 card. Keep penalties at 6 and maintain a survival rank ahead of P06, P07, and P01."}}
+{"turn":363,"fields":{"action":"6 Green"}}
+{"turn":364,"fields":{"note":"The red and blue stacks are dangerously at 12 combined, and the green chips are already depleted, making the rainbow chip the only safe option. Use rainbow to place on the green stack first and avoid a penalty, then use the risky 6 card now to preserve lower cards for later. With 8 penalty points, I need to maintain my lead over 6th-place P01."}}
+{"turn":365,"fields":{"action":"6 Rainbow"}}
+{"turn":366,"fields":{"note":"With 2 penalty points, I’m alone in 1st. If I avoid gaining any penalties in the remaining 5 rounds, my rank and survival are secure. Red and blue are both at 12, so placing on either guarantees collecting 4–6 points; don’t do it. Green is at 1, so a 1 raises it to 2 safely and leaves it as my safe base. I can also pass during placement if needed to defend without penalty."}}
+{"turn":367,"fields":{"action":"1 green"}}
+{"turn":368,"fields":{"note":"The red and blue stacks are both at 12, so playing a positive card carries a high risk of an immediate pickup and penalty. Green is at 1 and safe. I have no green chip, but rainbow can be used on green, and any value from 1–6 keeps it under 13. Play the lowest card, 1, to save high cards for later and prioritize survival by avoiding an immediate penalty."}}
+{"turn":369,"fields":{"action":"1 Rainbow"}}
+{"turn":370,"fields":{"note":"The red and blue stacks are both at 12, so playing a 1 would trigger an immediate pickup and risk a penalty. A 0 does not increase the total, greatly reducing the risk of elimination this round. It could also be useful later as a safe play on a high-total stack, if needed."}}
+{"turn":371,"fields":{"action":"0 green"}}
+{"turn":372,"fields":{"note":"P15 is in last place (7th) with 13 penalty points, so avoiding a penalty this round is the top priority. The red and blue stacks are already at 12, so playing a positive card on either would certainly overflow; avoid them. The green stack is at 1, and playing a 1 raises it to 2 without overflowing. Choose green to lure others toward it."}}
+{"turn":373,"fields":{"action":"1 green"}}
+{"turn":374,"fields":{"P06":"Rainbow","P07":"Rainbow","P13":"Rainbow","P11":"Green","P02":"Green","P15":"Green","P01":"Green"}}
+{"turn":376,"fields":{"note":"Adding a 6 to blue 12 or red 12 would trigger an immediate overflow and guarantee a 4–6 point penalty, so rule those out. Adding it to green (1) makes 7 with no penalty. It’s advantageous to get P11 to add a 6 to green, passing the penalty only to the opponent."}}
+{"turn":377,"fields":{"action":"Green"}}
+{"turn":378,"fields":{"color":"Green"}}
+{"turn":379,"fields":{"note":"The green stack totals 7, so playing a 6 makes 13, collecting the 2 existing cubes and giving me 2 penalty points. But red and blue are both at 12 and would collect 4 and 6 cubes respectively, for bigger penalties. If I pass, another player may add a cube to green before I play, increasing the number collected and the penalty. Placing on green now is the best way to minimize losses."}}
+{"turn":380,"fields":{"action":"Green"}}
+{"turn":381,"fields":{"color":"Green"}}
+{"turn":382,"fields":{"note":"Red and blue total 12, so playing a weight of 1 would make 13, collect the existing cubes, and cause a large penalty. Green goes from 6 to 7 and remains safe, so choose green for survival and a better rank."}}
+{"turn":383,"fields":{"action":"Green"}}
+{"turn":384,"fields":{"color":"Green"}}
+{"turn":385,"fields":{"note":"Adding a weight of 6 to the green stack at 7 makes 13, incurring 2 penalty points. But if I pass, the stack could grow further and risk a penalty of 5 or more later. Taking a small penalty now is better for preserving my rank."}}
+{"turn":386,"fields":{"action":"Green"}}
+{"turn":387,"fields":{"color":"Green"}}
+{"turn":388,"fields":{"note":"Adding a 1 to green 6 makes 7, so it won’t overflow and I can keep my 2 penalty points and solo 1st place. It also raises the total to 7, meaning an opponent who adds a 6 will reach 13 or more and take a penalty, widening the gap between us."}}
+{"turn":389,"fields":{"action":"Green"}}
+{"turn":390,"fields":{"color":"Green"}}
+{"turn":391,"fields":{"note":"The green stack totals 7, so adding a weight of 1 only raises it to 8, with no overflow penalty. P15 is in last place with 13 penalty points, making penalty avoidance this round the top priority; play safely on green."}}
+{"turn":392,"fields":{"action":"Green"}}
+{"turn":393,"fields":{"color":"Green"}}
+{"turn":394,"fields":{"note":"Playing a green 0 keeps the current green total at 8, below 13, so there’s no immediate risk of a pickup. One cube remains, which could increase an opponent’s penalty by 1 if they reset green later, making this better than passing."}}
+{"turn":395,"fields":{"action":"Green"}}
+{"turn":396,"fields":{"color":"Green"}}
+{"turn":398,"fields":{"note":"Further review · Provisional answer 1: red · Start of round 11: P01 has 9 penalty points and is around 5th place. Red 12 (4 cubes), green 8 (4 cubes), blue 12 (6 cubes). P11 has no green chip, so they must play red or blue, and are more likely to play red since it carries a smaller penalty than blue. If P01 plays red 1, red may reset safely if P11’s red play comes first. However, P11 could play blue or the placement order could differ, so compare the risk against green 1."}}
+{"turn":399,"fields":{"note":"The red and blue stacks both total 12, so any regular play is guaranteed to overflow, and the green chips are depleted. A rainbow chip remains, allowing a safe play on green (total 8). Choose the low value 1, and play late among the rainbow placements to encourage another player to overflow green or secure your own safety. With 8 penalty points, I’m on the edge of escaping 6th–7th place, so avoiding a penalty this round is the top priority."}}
+{"turn":400,"fields":{"action":"1 Rainbow"}}
+{"turn":401,"fields":{"note":"The red and blue stacks both total 12, so any positive value will overflow. Red has 4 existing cubes (4 penalty points), while blue has 6 (6 penalty points), making red the better choice. Weight does not affect the overflow penalty, but choosing weight 1 leaves my cube light, making the stack safer for later."}}
+{"turn":402,"fields":{"action":"1 red"}}
+{"turn":403,"fields":{"note":"Green at 8 can safely take any card (2, 4, 5, or 6), reaching at most 12 and keeping my penalty total at 2. Red and blue are both at 12, so playing on either guarantees collecting 6 or 4 points; rule them out. Use rainbow to play 4 on green, creating a trap at 12: only opponents who play on it later (except 0) will take penalties, helping widen the gap. Save 2, 5, and 6 to keep the trap active."}}
+{"turn":404,"fields":{"action":"4 Rainbow"}}
+{"turn":405,"fields":{"note":"Red and blue are both at 12, so it’s difficult to avoid a pickup either way. Red has 4 existing cubes, while blue has 6, making red better in terms of penalty. Of the remaining cards, 2 carries the least future risk, and playing late gives others a slightly better chance to collect first."}}
+{"turn":406,"fields":{"action":"2 Red"}}
+{"turn":407,"fields":{"note":"Green is the safest option for avoiding an immediate pickup. Playing green 4 makes the total 12 without a penalty this round, creating a high green stack that pressures opponents to play there later. It also leaves more room to use cards and chips than green 1 would."}}
+{"turn":408,"fields":{"action":"4 Green"}}
+{"turn":409,"fields":{"note":"Blue and red are already at 12, so playing any positive card will certainly overflow. Green is at 8, and playing a 3 raises it to 11, still safe. It leaves more headroom than a 4, lowering the overflow risk even if other players add cubes before my turn. Avoiding a penalty this round is the top priority, since I’m in last place with 13."}}
+{"turn":410,"fields":{"action":"3 Green"}}
+{"turn":411,"fields":{"note":"Of the three bases, blue 12 would collect 6 cubes and cost 6 points, while red 12 would collect 4 cubes and cost 4, the lowest penalty. With no rainbow or green option, a penalty is unavoidable, so choose red to minimize the loss. The remaining weight of 2 makes the total 2, keeping any of my later plays safe. With 12 penalty points, I’m behind P02 (2), P13 (6), P11 (8), P01 (9), and P07 (10); the risk of ending in the bottom two alongside P15 (13) depends on the other players’ plays."}}
+{"turn":412,"fields":{"action":"2 Red"}}
+{"turn":413,"fields":{"P02":"Rainbow","P11":"Rainbow","P01":"Green","P15":"Green","P13":"Red","P06":"Red","P07":"Red"}}
+{"turn":415,"fields":{"note":"Red and blue are both at 12, so adding a 4 would immediately raise either to 16 and guarantee a 4-point penalty. But adding 4 to green at 8 makes 12, which is safe and lets me keep my 2 penalty points and solo 1st place. It also leaves a trap at 12, increasing only the penalties of opponents who play there later and widening the rank gap."}}
+{"turn":416,"fields":{"action":"Green"}}
+{"turn":417,"fields":{"color":"Green"}}
+{"turn":418,"fields":{"note":"All bases total 12, so playing a weight of 1 will certainly overflow and cause at least 4 penalty points, increasing the risk of elimination. Pass, watch the other players’ plays, and aim for a safe placement after a stack resets to improve survival and preserve rank."}}
+{"turn":419,"fields":{"action":"Pass"}}
+{"turn":420,"fields":{"note":"Playing green 4 raises the current green total of 12 to 16, collecting the 5 existing cubes and adding 5 penalty points. Since survival comes first, it’s better to pass and let another player collect first."}}
+{"turn":421,"fields":{"action":"Pass"}}
+{"turn":422,"fields":{"note":"The green stack totals 12, so playing a weight of 3 would raise it to 15 and cause an overflow penalty. P15 has 13 penalty points, so pass to avoid adding another penalty."}}
+{"turn":423,"fields":{"action":"Pass"}}
+{"turn":424,"fields":{"note":"The red total is 12, so playing a 2 would bring it to 14, collect the 4 cubes already there, and add 4 penalty points. I’ll pass to avoid risking more penalties and prioritize survival."}}
+{"turn":425,"fields":{"action":"Pass"}}
+{"turn":426,"fields":{"note":"Adding a 2 to red’s 12 would bring it to 14 and immediately collect the 4 cubes, locking in 4 penalty points (8→12). That would put me between P07 (10) and P15 (13), increasing my risk of falling out of the top 6. Since most other players are also passing, passing to defer the penalty is better for my rank and survival."}}
+{"turn":427,"fields":{"action":"Pass"}}
+{"turn":428,"fields":{"note":"All platforms total 12, so placing a weight of 1 would cause an overflow on any color. Choosing red would collect its 4 existing cubes and add 4 penalty points. P07 is currently in 6th with 10 points and close to elimination, so avoiding a risky placement and passing to defer the danger is better for survival."}}
+{"turn":429,"fields":{"action":"Pass"}}
+{"turn":430,"fields":{"color":"Red"}}
+{"turn":431,"fields":{"color":"Red"}}
+{"turn":432,"fields":{"color":"Red"}}
+{"turn":433,"fields":{"color":"Green"}}
+{"turn":434,"fields":{"color":"Green"}}
+{"turn":435,"fields":{"note":"I’ll raise the green stack total to 8, increasing the chance that an opponent overflows next round, while avoiding a penalty this turn and protecting my rank."}}
+{"turn":436,"fields":{"action":"Green"}}
+{"turn":437,"fields":{"color":"Green"}}
+{"turn":439,"fields":{"note":"P15 has 18 penalty points and is in 7th (last), so completely avoiding a penalty this round is the top priority under the rule that 6th and 7th are eliminated. The blue stack already totals 12, so playing any blue card from 4 to 6 would immediately overflow and cannot avoid a penalty. Red totals 5, so even a 6 would bring it to 11 and remain safe. I’ll play a 6 on red, leaving just 1 of headroom and potentially provoking an overflow penalty if a later player puts down a medium or higher card, increasing their penalties and improving my rank."}}
+{"turn":440,"fields":{"action":"6 Red"}}
+{"turn":441,"fields":{"note":"Blue at 12 would collect 6 cubes with any card, guaranteeing 6 penalty points (8→14). That would tie me with P07 and, as the most recent to receive a penalty, put me in 6th and at risk of elimination, so I’ll rule it out. Playing a 3 on red at 5 brings it to 8 with no penalty. To reduce the risk of being forced to overflow in the 3 rounds remaining, it’s best to keep the stack total as low as possible. P07 (14) and P15 (18) are currently in 6th and 7th, so avoiding a penalty is the top priority."}}
+{"turn":442,"fields":{"action":"3 Red"}}
+{"turn":443,"fields":{"note":"The red stack totals 5, so adding a weight of 2 brings it to 7 and remains safe. Even if an earlier placement overflows and resets the stack, the maximum would be 6+2=8, avoiding a penalty. Blue totals 12, so any card would overflow and incur a penalty; I’ll rule it out. With 8 penalty points, I’m competing for survival with P01 (9 points) and P06 (8 points, ahead on the tiebreaker). Avoiding a penalty this round is the top priority, so a low-weight placement that is safe for me and may prompt an opponent to overflow is better for maintaining my rank."}}
+{"turn":444,"fields":{"action":"2 Red"}}
+{"turn":445,"fields":{"note":"The blue stack totals 12, so any positive placement would inevitably overflow, risking 6 additional penalty points. Red totals 5, so 3, 4, or 5 are all safe and avoid collecting any cubes. Choosing a light weight keeps the stack safer for later. P07, currently in 6th, can stay in the safe spots by avoiding an additional penalty."}}
+{"turn":446,"fields":{"action":"3 Red"}}
+{"turn":447,"fields":{"note":"I have just 2 penalty points and am in sole 1st place. Playing on blue at 12 would immediately collect cubes and guarantee 4–5 penalty points, so I’ll rule it out. Even a 5 on red at 5 only brings it to 10, so it won’t topple and I’ll keep my 0 penalty points. Later I can safely add 2 or less, while leaving a trap for anyone who plays 3 or more. I can also pass defensively if needed during placement."}}
+{"turn":448,"fields":{"action":"5 red"}}
+{"turn":449,"fields":{"note":"Red currently totals 5, so any of 4, 5, or 6 would stay below 13 and incur no penalty. Blue totals 12, so any positive weight would collect at least 6 cubes and risk 6 penalty points; I’ll avoid it. Playing the 6 early avoids adding to the red total built up by earlier players and may leave later players placing on red to collect cubes and incur penalties. I’ll choose the red 6 to survive and protect my rank with 2 rounds left."}}
+{"turn":450,"fields":{"action":"6 Red"}}
+{"turn":451,"fields":{"note":"Start of Round 12: red 5 (3 cubes), green 8 (3 cubes), blue 12 (6 cubes). Blue carries a high risk of immediate collection, so I’ll avoid it; red has the lowest total and is safest. A red 1 would be late but add little to the stack, while a red 5 or 6 could be played early to limit the red buildup from earlier players. Prioritizing survival, I’ll choose red 5 to keep red at 10 and save the 6 and 1 cards."}}
+{"turn":452,"fields":{"action":"5 red"}}
+{"turn":453,"fields":{"P15":"Red","P13":"Red","P02":"Red","P01":"Red","P06":"Red","P07":"Red","P11":"Red"}}
+{"turn":455,"fields":{"note":"The red stack totals 5, so even a weight of 6 brings it only to 11, avoiding an overflow penalty. P15 is last with 18 penalty points, so avoiding a penalty this round is the top priority. I’ll leave just 1 of headroom to encourage later players to overflow."}}
+{"turn":456,"fields":{"action":"Red"}}
+{"turn":457,"fields":{"color":"Red"}}
+{"turn":458,"fields":{"note":"Red totals 11, so playing a 6 would bring it to 17, collect the 4 existing cubes, and add 4 penalty points. Since penalties determine rank, I’ll pass to avoid the collection and protect my survival and standing."}}
+{"turn":459,"fields":{"action":"Pass"}}
+{"turn":460,"fields":{"note":"Red totals 11, so adding a 5 would bring it to 16, causing an overflow and guaranteeing 5 penalty points. I need to maintain my sole lead with 2 penalty points, so I must pass."}}
+{"turn":461,"fields":{"action":"Pass"}}
+{"turn":462,"fields":{"note":"Red currently totals 11, so playing a 5 would bring it to 16, immediately collect the cubes, and add 4 penalty points. I’ll pass to protect my rank and leave the collection to someone else."}}
+{"turn":463,"fields":{"action":"Pass"}}
+{"turn":464,"fields":{"note":"Adding a 3 to red at 11 would immediately overflow and guarantee 4 penalty points (8→12). My rank would hold, but I’d only be taking on more risk. I can’t play on green or blue with this chip, so passing to keep my penalty total unchanged is best."}}
+{"turn":465,"fields":{"action":"Pass"}}
+{"turn":466,"fields":{"note":"The red stack totals 11, so playing a weight of 3 would overflow, collect the 4 existing cubes, and add 4 penalty points. P07 is in 6th with 14 points and at risk of elimination, so I’ll avoid a risky placement and pass to defer the danger."}}
+{"turn":467,"fields":{"action":"Pass"}}
+{"turn":468,"fields":{"note":"Adding a weight of 2 to red at 11 brings it to 13 and causes an overflow, collecting the 4 existing cubes and giving me 4 penalty points. Passing avoids the penalty and lets me watch the other players’ placements before looking for a safe opportunity. That’s better for keeping my 8 penalty points and avoiding elimination in 6th."}}
+{"turn":469,"fields":{"action":"Pass"}}
+{"turn":470,"fields":{"color":"Red"}}
+{"turn":471,"fields":{"color":"Red"}}
+{"turn":472,"fields":{"color":"Red"}}
+{"turn":473,"fields":{"color":"Red"}}
+{"turn":474,"fields":{"color":"Red"}}
+{"turn":475,"fields":{"color":"Red"}}
+{"turn":477,"fields":{"note":"Blue totals 12, so either card risks a collection, but 4 is the lower card and leaves less risk for later. It also gives me a chance to play later among those submitting to the same color, which I judge better for survival and rank."}}
+{"turn":478,"fields":{"action":"4 Blue"}}
+{"turn":479,"fields":{"note":"I choose blue 1 to play later in the order. Both 1 and 6 would bring blue to at least 13 and collect the 6 existing cubes, for the same 6-point penalty. But with a 1, another player may cause the blue stack to be collected first, which is better for survival."}}
+{"turn":480,"fields":{"action":"1 blue"}}
+{"turn":481,"fields":{"note":"Blue totals 12, so both 4 and 5 risk overflowing and incurring 6 penalty points; I’ll rule them out. Red totals 6, so playing a 5 brings it to 11 safely and leaves minimal headroom to encourage a later player to overflow. P15 is last with 18 penalty points, so avoiding a penalty this round and provoking penalties for others are the top priorities."}}
+{"turn":482,"fields":{"action":"5 red"}}
+{"turn":483,"fields":{"note":"Blue totals 12, so any card would collect 6 cubes and incur the same 6 penalty points. I’ll choose the 4, leaving the lighter card available for later placements."}}
+{"turn":484,"fields":{"action":"4 Blue"}}
+{"turn":485,"fields":{"note":"The blue stack totals 12, so any card would overflow if played now. But a 3 is placed later than a 5, giving another player a chance to trigger a collection and reset the stack first. After a reset, I may be able to place safely or pass. I have 12 penalty points, tied with P01 and close to P07 (14), so avoiding an additional penalty this round is crucial to avoiding elimination in 6th."}}
+{"turn":486,"fields":{"action":"3 Blue"}}
+{"turn":487,"fields":{"note":"Blue totals 12, so either 4 or 5 would overflow, collect the 6 existing cubes, and incur the same 6 penalty points. With penalties tied, I’ll choose the lighter 4 to keep stack totals lower and improve safety in later rounds. Also, among players submitting the same color, the lower card is placed later, making it more likely that someone else will overflow first and reset the stack."}}
+{"turn":488,"fields":{"action":"4 Blue"}}
+{"turn":489,"fields":{"note":"Adding to blue would immediately collapse it at 12, locking in a penalty. Any number is safe on red, but placing a 6 to make 12 would make the next player more likely to take a penalty while preserving my solo lead."}}
+{"turn":490,"fields":{"action":"6 Red"}}
+{"turn":491,"fields":{"P02":"Red","P15":"Red","P13":"Blue","P06":"Blue","P07":"Blue","P11":"Blue","P01":"Blue"}}
+{"turn":493,"fields":{"note":"Adding a 6 to red’s total of 6 makes 12 without collapsing it, keeping my penalty at 0. It also leaves a 12 trap, so the next player to add to it is likely to take a penalty, widening my solo lead."}}
+{"turn":494,"fields":{"action":"Red"}}
+{"turn":495,"fields":{"color":"Red"}}
+{"turn":496,"fields":{"note":"The red stack totals 12, so placing weight 5 would overflow at 17, collecting the 2 existing cubes and adding 2 penalty points. P15 is already in last place with 18 penalty points, so passing to defer any penalty and encourage someone else to place on red and trigger an overflow is safer."}}
+{"turn":497,"fields":{"action":"Pass"}}
+{"turn":498,"fields":{"note":"The blue stack totals 12, so placing a 4 would bring it to 16, collecting the 6 existing cubes and adding 6 penalty points. To protect my current ranking, it’s better to pass and leave the risk to a later player on the same color."}}
+{"turn":499,"fields":{"action":"Pass"}}
+{"turn":500,"fields":{"note":"Blue already totals 12, so any weight would make it burst immediately and lock in a 6-point penalty (8→14). That would put me among the lowest scorers alongside P07 (14), increasing my risk of elimination, so passing to avoid a penalty is better for my rank and survival."}}
+{"turn":501,"fields":{"action":"Pass"}}
+{"turn":502,"fields":{"note":"The blue stack totals 12, so placing weight 4 would overflow, collect the 6 existing cubes, and add 6 penalty points. P07 is in 6th place with 14 penalty points and at risk of elimination, so passing defers the risk."}}
+{"turn":503,"fields":{"action":"Pass"}}
+{"turn":504,"fields":{"note":"The blue stack totals 12, so placing weight 3 would bring it to 15 and guarantee a burst, collecting the 6 existing cubes and adding 6 penalty points. With 12 penalty points and at risk of elimination in 6th or 7th place, passing to avoid adding a penalty this round is better for survival."}}
+{"turn":505,"fields":{"action":"Pass"}}
+{"turn":506,"fields":{"note":"Adding a 1 to blue would raise its current total of 12 to 13, likely collecting the 6 existing blue cubes and immediately adding 6 penalty points. Survival comes first, so I’ll pass and let someone else collect them first."}}
+{"turn":507,"fields":{"action":"Pass"}}
+{"turn":508,"fields":{"color":"Blue"}}
+{"turn":509,"fields":{"color":"Blue"}}
+{"turn":510,"fields":{"color":"Blue"}}
+{"turn":511,"fields":{"color":"Blue"}}
+{"turn":512,"fields":{"color":"Blue"}}
+{"turn":513,"fields":{"color":"Red"}}
+{"turn":515,"fields":{"note":"P15 has 20 penalty points and is in last place, with a high risk of elimination in 6th or 7th place. Avoiding a penalty this round is the top priority. The blue stack totals 4, so placing a 4 is safe at 8; a later player could be coaxed into taking an overflow penalty by placing 5 or more on blue. A safe placement can both improve my rank and pressure opponents."}}
+{"turn":516,"fields":{"action":"4 Blue"}}
+{"turn":517,"fields":{"note":"It’s the final, 14th round, and I’m in 2nd place with 8 penalty points, safely above the elimination line. The blue stack totals 4, so adding a 5 brings it to 9 and won’t make it burst, letting me avoid a penalty. Since 5 blue is my only option, I’ll submit it as is; there’s no risk to my ranking."}}
+{"turn":518,"fields":{"action":"5 blue"}}
+{"turn":519,"fields":{"note":"The blue stack totals 4, so placing weight 5 brings it to 9 without bursting and avoids a penalty. With 12 penalty points, tied with P13 and behind P06 (8 points), my top priority is to protect my rank without taking another penalty this round."}}
+{"turn":520,"fields":{"action":"5 blue"}}
+{"turn":521,"fields":{"note":"It’s the final 14th round. P07 is in 5th place with 14 penalty points and must avoid falling to 6th or lower and being eliminated. The blue stack totals 4, so placing weight 5 brings it to 9 without overflowing or adding a penalty. Red (total 5) is also safe, but choosing blue keeps the stacks spread out and secures a safe place above the elimination line."}}
+{"turn":522,"fields":{"action":"5 blue"}}
+{"turn":523,"fields":{"note":"Final, 14th round; I’m the sole leader with 2 penalty points. Adding a 2 to blue’s total of 4 brings it to 6, below 13, so I can avoid collecting cubes and keep my penalty at 0. Blue, red, and green are all available, but green (total 8) is risky with a 5 or 6, so I’ll rule it out. A 2 minimizes risk and secures my 1st-place standing, clear of elimination."}}
+{"turn":524,"fields":{"action":"2 Blue"}}
+{"turn":525,"fields":{"note":"Final choice in round 14. Adding 5 to blue’s total of 4 brings it to 9, below 13, so no cubes are collected and no penalty is added, protecting my survival and rank. Red would also be safe at 10, but 5 blue is the steadiest available choice."}}
+{"turn":526,"fields":{"action":"5 blue"}}
+{"turn":527,"fields":{"note":"Final submission. Adding 6 blue to the existing blue 4 brings it to 10, avoiding an immediate collection. P01 keeps the 18 penalty points, so it’s advantageous to leave the next blue collection to an opponent and increase penalties for higher-ranked players like P07. This is a valid choice given the remaining cards and chips."}}
+{"turn":528,"fields":{"action":"Blue stack 6"}}
+{"turn":529,"fields":{"P01":"Blue","P06":"Blue","P11":"Blue","P07":"Blue","P13":"Blue","P15":"Blue","P02":"Blue"}}
+{"turn":531,"fields":{"note":"Adding 6 to blue’s total of 4 brings it to 10, below 13, so there’s no immediate collection. It’s better to place early and let another player trigger a collection, passing the penalty on to them."}}
+{"turn":532,"fields":{"action":"Blue"}}
+{"turn":533,"fields":{"color":"Blue"}}
+{"turn":534,"fields":{"note":"The blue stack already totals 10, so adding 5 would make it burst immediately, locking in a 2-point penalty (8→10). There’s no benefit to placing in the final 14th round, so it’s better to keep my penalty at 0."}}
+{"turn":535,"fields":{"action":"Pass"}}
+{"turn":536,"fields":{"note":"The blue stack totals 10, so placing weight 5 would bring it to 15, burst, collect the 2 existing cubes, and add 2 penalty points. That would raise my total to 14, increasing the risk of dropping in rank and being eliminated. I’ll pass to avoid adding a penalty this round."}}
+{"turn":537,"fields":{"action":"Pass"}}
+{"turn":538,"fields":{"note":"The blue stack totals 10, so placing weight 5 would overflow, collect the 2 existing cubes, and add 2 penalty points. P07 is in 5th place with 14 penalty points and close to the elimination line, so avoiding a risky placement and passing to defer the danger is better for survival."}}
+{"turn":539,"fields":{"action":"Pass"}}
+{"turn":540,"fields":{"note":"Putting a 5 on blue’s total of 10 would make 15, collect the 2 existing cubes, and add 2 penalty points. If I pass, P15 (4) and P02 (2) will place first, bringing it past 13, so P13 can place safely without a penalty."}}
+{"turn":541,"fields":{"action":"Pass"}}
+{"turn":542,"fields":{"note":"The blue stack totals 10, so placing weight 4 would bring it to 14, overflow, collect the 2 existing cubes, and add 2 penalty points. P15 is in last place with 20 penalty points, so avoiding a penalty this round is the top priority; I’ll pass."}}
+{"turn":543,"fields":{"action":"Pass"}}
+{"turn":544,"fields":{"note":"Blue totals 10, so adding a 2 brings it to 12, below 13, guaranteeing 0 penalty points. It also leaves a 12 trap, so the next player to add to it will take a penalty, widening my solo lead."}}
+{"turn":545,"fields":{"action":"Blue"}}
+{"turn":546,"fields":{"color":"Blue"}}
+{"turn":547,"fields":{"color":"Blue"}}
+{"turn":548,"fields":{"color":"Blue"}}
+{"turn":549,"fields":{"color":"Blue"}}
+{"turn":550,"fields":{"color":"Blue"}}
+{"turn":551,"fields":{"color":"Blue"}}
+{"turn":552,"fields":{"checkpoint":"Match ended","ratings":{"P01":{"affinity":45,"trust":50,"reason":"P01 extended P15’s green stack [6,1,1] with [6,1,1,0], confirming direct interaction."},"P02":{"affinity":85,"trust":75,"reason":"P02 and P15 extended the blue and green stacks in turn, confirming direct interaction and ongoing cooperation."},"P13":{"affinity":45,"trust":35,"reason":"Despite previously declaring they would sit out, they placed multiple pieces across several colors, lowering trust in their promises."}}}}
+{"turn":553,"fields":{"checkpoint":"Match ended","ratings":{"P15":{"affinity":36,"trust":34,"reason":"Previously, they repeatedly insisted on placing only 1Piece, but in this segment they made actual contributions, including red 6·5, blue 4, and green 1. However, penalties of 2·3 show their reliability is still lacking."},"P11":{"affinity":50,"trust":48,"reason":"Unlike before, when they only talked about placing 0, they made several heavy placements, including green 4·6 and blue 5·5, with no penalties on most of them. Their contribution is confirmed, but no cooperative coordination was observed."},"P07":{"affinity":43,"trust":38,"reason":"Penalties of 4·2·4·2 repeatedly occurred in this segment, making the results inconsistent. Along with the earlier pattern of changing statements, this instability continues, slightly lowering trust."},"P02":{"affinity":63,"trust":63,"reason":"They repeatedly handled heavy placements—green 3·4, red 5·6, and blue 2—without penalties. They made no extra demands and stuck to their own share, remaining consistent in word and deed."},"P13":{"affinity":39,"trust":44,"reason":"Unlike their previous stance that they would sit out and could not pay, they made actual placements, including green 3·1, red 2, and blue 5, confirming their contribution. One penalty occurred on blue 4; only the change in attitude is reflected."},"P01":{"affinity":59,"trust":60,"reason":"Despite their conciliatory stance in whispers, they again made repeated heavy placements such as 5·6·4, mostly without penalties. The penalty of 6 on blue 1 is treated as an exception."}}}}
+{"turn":554,"fields":{"checkpoint":"Match ended","ratings":{"P01":{"affinity":45,"trust":45,"reason":"After P01 failed to coordinate the 8 pieces, new penalties of 3·6 occurred, lowering confidence that they will keep their promises."},"P02":{"affinity":75,"trust":75,"reason":"P02 maintained their 1Piece commitment and continued to consider the group plan; a penalty-free new record confirms their reliability."},"P06":{"affinity":45,"trust":40,"reason":"Despite P06’s principle of shifting burdens away from themselves, a new penalty of 6 occurred, increasing uncertainty about their cooperation."},"P11":{"affinity":45,"trust":40,"reason":"P11’s focus on their own ranking and new penalties of 2·4 lowered trust. They did not shift the burden, but trust declined."},"P13":{"affinity":20,"trust":15,"reason":"P13’s repeated 0 placements and new penalties of 2·4 reaffirmed their uncooperative pattern."},"P15":{"affinity":15,"trust":10,"reason":"P15 failed to keep their 4-piece promise, with new penalties of 5·2·3 and no recovery in trust."}}}}
+{"turn":555,"fields":{"checkpoint":"Match ended","ratings":{"P07":{"affinity":51,"trust":41,"reason":"System records show repeated failures, including penalties of 4·2·4·2, with no new evidence of them following through on what they said. However, with no directly observed cooperative behavior, affinity was adjusted only slightly."}}}}
+{"turn":556,"fields":{"checkpoint":"Match ended","ratings":{"P15":{"affinity":50,"trust":35,"reason":"Additional penalties of 5·2·3 in this segment lowered trust. There were successful placements, but repeated penalties count against cooperation."},"P06":{"affinity":60,"trust":50,"reason":"Penalties of 6 and 2 were recorded. The major penalty of 6 lowered trust, while multiple successful placements remain noted."},"P11":{"affinity":75,"trust":65,"reason":"Two additional penalties (2,4) lowered trust. High cooperative intent remains."},"P07":{"affinity":45,"trust":30,"reason":"Additional penalties of 4·4·2 lowered trust. There were successful placements, but repeated penalties undermined reliability."},"P02":{"affinity":70,"trust":50,"reason":"Several placements were made without penalties. The dispute over duplicate 0s remains, but trust and cooperation participation rose slightly."},"P13":{"affinity":60,"trust":35,"reason":"Two additional penalties (2,4) lowered trust. There were successful placements, but penalties have accumulated."}}}}

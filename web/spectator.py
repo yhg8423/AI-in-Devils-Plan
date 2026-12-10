@@ -646,6 +646,9 @@ def main() -> None:
                     self.respond_json(match_catalog(PLAY_RESULTS))
                 elif url.path == "/api/cases":
                     self.respond_json(case_catalog(PLAY_RESULTS))
+                elif url.path == "/api/benchmark":
+                    from .benchmark import benchmark_report
+                    self.respond_json(benchmark_report(PLAY_RESULTS))
                 elif url.path == "/api/match":
                     query = parse_qs(url.query)
                     name = query.get("run", [""])[0]

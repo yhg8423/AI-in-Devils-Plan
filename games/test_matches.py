@@ -504,6 +504,244 @@ class MatchTest(unittest.TestCase):
             ("anthropic", "other-text", "low", ["text", "image"]),
         ])
 
+    def test_upstage_and_openrouter_providers_use_defaults_structured_outputs_and_resume(self):
+        image = b"puzzle image"
+        reply = {"action": "360", "note": "네 면의 큐브를 세었다.", "review": False}
+        cases = (
+            ("upstage", "UPSTAGE_API_KEY", "https://api.upstage.ai/v1", "solar-mini-4-5",
+             SimpleNamespace(prompt_tokens=30, completion_tokens=12,
+                             prompt_tokens_details=SimpleNamespace(cached_tokens=8)),
+             {"input_tokens": 30, "cached_input_tokens": 8, "output_tokens": 12}),
+            ("openrouter", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1", "upstage/solar-mini-4-5",
+             SimpleNamespace(prompt_tokens=40, completion_tokens=15, prompt_tokens_details=None),
+             {"input_tokens": 40, "cached_input_tokens": 0, "output_tokens": 15}),
+        )
+
+        for provider, env_var, expected_url, default_model, usage, expected_usage in cases:
+            with (self.subTest(provider=provider), TemporaryDirectory() as directory,
+                  redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+                  patch.dict("os.environ", {env_var: f"fixture-{provider}-key"}, clear=True),
+                  patch("games.models.OpenAI") as openai):
+                client = openai.return_value.__enter__.return_value
+                client.chat.completions.create.side_effect = [
+                    SimpleNamespace(
+                        choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=json.dumps(reply)))],
+                        usage=usage,
+                    ),
+                    SimpleNamespace(
+                        choices=[SimpleNamespace(finish_reason="stop",
+                                                 message=SimpleNamespace(content='{"action":"개인","note":"단독 진행."}'))],
+                        usage=None,
+                    ),
+                ]
+                output = Path(directory) / "events.jsonl"
+                interrupted = True
+
+                def play(match):
+                    self.assertEqual(match.decide("P01", "cubes", "그림을 보세요.", "0", images=(image,),
+                                                  valid=lambda action: action in ("0", "360"), offer_review=True), "360")
+                    if interrupted:
+                        self.assertEqual(dict(match.models["P01"].usage), expected_usage)
+                        raise RuntimeError("chat provider test interruption")
+                    self.assertEqual(match.decide("P01", "choice_2", "참가 방식을 고르세요.", "개인", options=("개인",)), "개인")
+                    return {}
+
+                with self.assertRaisesRegex(RuntimeError, "chat provider test interruption"):
+                    run_cli(play, title="Chat API 경기", seats=2, argv=[
+                        "--provider", provider, "--effort", "medium",
+                        "--image-model-for", f"{provider}:{default_model}:medium:vision-model:low",
+                        "--model-player", "P01", "--output", str(output),
+                    ])
+                interrupted = False
+                run_cli(play, title="Chat API 경기", seats=2, argv=["--resume", "--output", str(output)])
+
+                self.assertEqual(openai.call_args.kwargs["api_key"], f"fixture-{provider}-key")
+                self.assertEqual(openai.call_args.kwargs["base_url"], expected_url)
+                image_turn, text_turn = [call.kwargs for call in client.chat.completions.create.call_args_list]
+                self.assertEqual(image_turn["model"], "vision-model")
+                self.assertEqual(image_turn["reasoning_effort"], "low")
+                self.assertEqual(image_turn["response_format"]["type"], "json_schema")
+                self.assertTrue(image_turn["response_format"]["json_schema"]["strict"])
+                self.assertEqual(image_turn["response_format"]["json_schema"]["schema"]["required"],
+                                 ["review", "note", "action"])
+                text_part, image_part = image_turn["messages"][0]["content"]
+                self.assertEqual(text_part["type"], "text")
+                self.assertIn(persona_context("P01"), text_part["text"])
+                self.assertEqual(image_part["type"], "image_url")
+                self.assertEqual(b64decode(image_part["image_url"]["url"].split(",", 1)[1]), image)
+
+                self.assertEqual(text_turn["model"], default_model)
+                self.assertEqual(text_turn["reasoning_effort"], "medium")
+                self.assertIsInstance(text_turn["messages"][0]["content"], str)
+                self.assertIn(persona_context("P01"), text_turn["messages"][0]["content"])
+
+                records = list(map(json.loads, output.read_text(encoding="utf-8").splitlines()))
+                self.assertEqual(records[0]["provider"], provider)
+                self.assertEqual(records[0]["model"], default_model)
+                self.assertEqual(records[0]["image_model_overrides"], {"P01": "vision-model"})
+                self.assertEqual(records[0]["image_effort_overrides"], {"P01": "low"})
+                self.assertEqual(records[-1]["type"], "result")
+                self.assertEqual(records[-1]["model_calls"], 2)
+
+    def test_mixed_upstage_and_openrouter_comparison_models_support_colon_suffixes(self):
+        calls = []
+
+        def make_client(*, api_key, base_url, timeout):
+            client = Mock()
+            client.__enter__ = Mock(return_value=client)
+            client.__exit__ = Mock(return_value=False)
+
+            def create(*, model, messages, reasoning_effort, response_format):
+                calls.append((base_url, model, reasoning_effort))
+                return SimpleNamespace(
+                    choices=[SimpleNamespace(finish_reason="stop",
+                                             message=SimpleNamespace(content=json.dumps({"action": model, "note": ""})))],
+                    usage=None,
+                )
+
+            client.chat.completions.create.side_effect = create
+            return client
+
+        expected = {
+            "P01": "solar-mini-4-5",
+            "P02": "qwen/qwen3.8-27b",
+            "P03": "nvidia/nemotron-3.5-super-vl:free",
+        }
+
+        def play(match):
+            for name, model in expected.items():
+                self.assertEqual(match.decide(name, "pick", "모델명을 제출하세요.", "scripted",
+                                              options=("scripted", model)), model)
+            return {}
+
+        with (TemporaryDirectory() as directory, redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+              patch.dict("os.environ", {"UPSTAGE_API_KEY": "u-key", "OPENROUTER_API_KEY": "or-key"}, clear=True),
+              patch("games.models.OpenAI", side_effect=make_client)):
+            output = Path(directory) / "events.jsonl"
+            run_cli(play, title="Solar 비교 매치", seats=3, argv=[
+                "--provider", "upstage", "--effort", "low",
+                "--player-model", "P02:openrouter:qwen/qwen3.8-27b:medium",
+                "--player-model", "P03:openrouter:nvidia/nemotron-3.5-super-vl:free:high",
+                "--output", str(output),
+            ])
+            header, *_, result = map(json.loads, output.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(header["provider"], "upstage")
+            self.assertEqual(header["model"], "solar-mini-4-5")
+            self.assertEqual(header["model_overrides"], {
+                "P02": {"provider": "openrouter", "model": "qwen/qwen3.8-27b", "effort": "medium"},
+                "P03": {"provider": "openrouter", "model": "nvidia/nemotron-3.5-super-vl:free", "effort": "high"},
+            })
+            self.assertEqual(result["model_calls"], 3)
+        self.assertEqual(calls, [
+            ("https://api.upstage.ai/v1", "solar-mini-4-5", "low"),
+            ("https://openrouter.ai/api/v1", "qwen/qwen3.8-27b", "medium"),
+            ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-super-vl:free", "high"),
+        ])
+
+    def test_no_persona_omits_personas_across_actions_grass_relationships_and_resume(self):
+        prompts = []
+        interrupted = True
+        pass_action = '{"type":"pass","note":"다음 차례를 기다린다."}'
+
+        def complete(*, input, **kwargs):
+            text = input[0]["content"][0]["text"]
+            prompts.append(text)
+            if "비공개 관계 평가를 갱신하세요" in text:
+                action = "{}"
+            elif "잔디 깔기" in text or "pass" in text:
+                action = pass_action
+            else:
+                action = "대기"
+            return SimpleNamespace(status="completed", usage=None,
+                                   output_text=json.dumps({"action": action, "note": ""}))
+
+        def play(match):
+            self.assertFalse(match.use_persona)
+            self.assertEqual(match.decide("P01", "first", "첫 번째 선택", "대기", options=("대기",)), "대기")
+            if interrupted:
+                raise RuntimeError("interrupted before grass and relationships")
+            game = LayTheGrass(dict.fromkeys(match.players, 0), match.players, discussion_rounds=1)
+            game.reset()
+            backend = LimitedGrassBackend("P01", game, match, Mock())
+            self.assertEqual(backend.query("P01", "잔디 깔기 참가자", game.get_observation("P01")), pass_action)
+            match.event("placement", "관계 평가 근거", private=("P01", "P02"))
+            match.review_relationships("라운드 종료")
+            return {}
+
+        with (TemporaryDirectory() as directory, redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+              patch("games.models.OpenAI") as openai, patch("games.models._openai_key", return_value="fixture-key")):
+            openai.return_value.__enter__.return_value.responses.create.side_effect = complete
+            output = Path(directory) / "events.jsonl"
+            with self.assertRaisesRegex(RuntimeError, "interrupted before grass and relationships"):
+                run_cli(play, title="노페르소나 경기", seats=16, argv=[
+                    "--provider", "openai", "--model-player", "P01", "--model-turns", "5",
+                    "--no-persona", "--output", str(output),
+                ])
+            with self.assertRaises(SystemExit):
+                run_cli(play, title="노페르소나 경기", seats=16, argv=[
+                    "--resume", "--persona", "--output", str(output),
+                ])
+            interrupted = False
+            run_cli(play, title="노페르소나 경기", seats=16, argv=["--resume", "--output", str(output)])
+            header, *_, result = map(json.loads, output.read_text(encoding="utf-8").splitlines())
+            self.assertIs(header["persona"], False)
+            self.assertEqual(result["model_calls"], 3)
+
+        self.assertEqual(len(prompts), 3)
+        for text in prompts:
+            self.assertNotIn(persona_context("P01"), text)
+            self.assertNotIn("내 경기 페르소나", text)
+
+    def test_cross_provider_image_provider_routes_images_to_codex_and_resumes(self):
+        codex_calls = []
+        interrupted = True
+
+        def complete_codex(command, *, input, **kwargs):
+            model = command[command.index("--model") + 1]
+            effort = next(json.loads(arg.split("=", 1)[1]) for arg in command if arg.startswith("model_reasoning_effort="))
+            self.assertIn("--image", command)
+            codex_calls.append((model, effort))
+            event = {"type": "item.completed", "item": {"type": "agent_message",
+                     "text": json.dumps({"action": "360", "note": "이미지 확인"})}}
+            return CompletedProcess(command, 0, json.dumps(event), "")
+
+        def play(match):
+            self.assertEqual(match.decide("P01", "text", "텍스트 선택", "대기", options=("대기", "진행")), "진행")
+            if interrupted:
+                raise RuntimeError("interrupted before image turn")
+            self.assertEqual(match.decide("P01", "cubes", "그림을 보세요.", "0", images=(b"img",),
+                                          options=("0", "360")), "360")
+            return {}
+
+        with (TemporaryDirectory() as directory, redirect_stdout(StringIO()), redirect_stderr(StringIO()),
+              patch.dict("os.environ", {"OPENROUTER_API_KEY": "or-key"}, clear=True),
+              patch("games.models.OpenAI") as openai,
+              patch("games.models.subprocess.run", side_effect=complete_codex)):
+            client = openai.return_value.__enter__.return_value
+            client.chat.completions.create.return_value = SimpleNamespace(
+                choices=[SimpleNamespace(finish_reason="stop",
+                                         message=SimpleNamespace(content='{"action":"진행","note":""}'))],
+                usage=None,
+            )
+            output = Path(directory) / "events.jsonl"
+            with self.assertRaisesRegex(RuntimeError, "interrupted before image turn"):
+                run_cli(play, title="교차 이미지 제공자", seats=2, argv=[
+                    "--provider", "openrouter", "--model", "upstage/solar-mini-4-5", "--effort", "medium",
+                    "--image-provider", "codex",
+                    "--image-model-for", "openrouter:upstage/solar-mini-4-5:medium:gpt-6.1-terra:low",
+                    "--model-player", "P01", "--output", str(output),
+                ])
+            interrupted = False
+            run_cli(play, title="교차 이미지 제공자", seats=2, argv=["--resume", "--output", str(output)])
+            header, *_, result = map(json.loads, output.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(header["provider"], "openrouter")
+            self.assertEqual(header["image_provider"], "codex")
+            self.assertEqual(header["image_model_overrides"], {"P01": "gpt-6.1-terra"})
+            self.assertEqual(header["image_effort_overrides"], {"P01": "low"})
+            self.assertEqual(result["model_calls"], 2)
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+        self.assertEqual(codex_calls, [("gpt-6.1-terra", "low")])
+
     def test_either_or_preserves_live_grass_log_on_interrupt(self):
         with TemporaryDirectory() as directory, redirect_stderr(StringIO()):
             root = Path(directory)

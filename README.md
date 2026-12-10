@@ -119,6 +119,27 @@ uv run --locked --python 3.12 python -m games.either_or.full_match \
   --output runs/matches/anthropic-example/day1-main/events.jsonl
 ```
 
+### Upstage API (Solar Mini 4.5)
+
+`UPSTAGE_API_KEY`를 환경 변수나 프로젝트 루트의 `.env`에 설정합니다. 기본 모델은 `solar-mini-4-5`이며, `--model`로 `solar-mini-4`나 `solar-pro-4` 등 Upstage 라인업 모델을 지정할 수 있습니다.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider upstage --effort low \
+  --output runs/matches/upstage-example/day1-main/events.jsonl
+```
+
+### OpenRouter API (Solar Mini 4.5 및 비교군 모델)
+
+`OPENROUTER_API_KEY`를 환경 변수나 프로젝트 루트의 `.env`에 설정합니다. 기본 모델은 `upstage/solar-mini-4-5`이며, `--model`이나 `--player-model`로 `qwen/qwen3.8-27b`, `nvidia/nemotron-3.5-super-vl` 등 OpenRouter에서 구조화된 출력을 지원하는 비교군 모델을 함께 실행할 수 있습니다. 모델 ID에 `:free` 같은 접미사가 있으면 `--player-model ID:openrouter:MODEL:EFFORT`처럼 제공자를 함께 적습니다.
+
+```bash
+uv run --locked --python 3.12 python -m games.either_or.full_match \
+  --provider openrouter --model upstage/solar-mini-4-5 --effort low \
+  --player-model P02:openrouter:qwen/qwen3.8-27b:low \
+  --output runs/matches/openrouter-example/day1-main/events.jsonl
+```
+
 ### 모델과 시뮬레이션 옵션
 
 | 입력 형식 | 예시 | 적용되는 설정 |
@@ -130,6 +151,7 @@ uv run --locked --python 3.12 python -m games.either_or.full_match \
 | `--model-player <player_id>` | `--model-player P01` | 지정한 참가자만 모델을 사용하고 나머지는 스크립트 정책을 따릅니다. 여러 명을 지정하려면 참가자마다 한 번씩 붙입니다. |
 | `--model-turns <call_limit>` | `--model-turns 12` | 매치 전체에서 공유하는 모델 호출 한도를 지정합니다. |
 | `--no-allow-review` | `--no-allow-review` | 제출 전 추가 검토를 끕니다. 값 없이 붙이는 옵션입니다. |
+| `--no-persona` | `--no-persona` | `P01`~`P16` 고정 페르소나를 끕니다. 모델 비교 실험에서 페르소나 변수를 제거할 때 사용합니다. |
 
 **참가자별 모델을 섞어서 실행하기.** P06·P09·P16은 Sol low, 나머지 13명은 Luna medium으로 플레이합니다. Luna 참가자의 이미지 요청에는 Terra medium을 씁니다.
 

@@ -1,0 +1,126 @@
+{"turn":0,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P03":{"affinity":75,"trust":58,"reason":"During the alliance phase at the end of the match, P11 chose P03 as an ally, increasing the signal of willingness to cooperate. There is no new statement or evidence of promise-keeping from P03, so trust remains unchanged."},"P05":{"affinity":48,"trust":42,"reason":"The R7 solo Circle pick and promise to bid all 10 coins were confirmed by winning Circle and spending all coins. They did not compete with P11 and kept their word, so slightly increase trust and rapport."}}}}
+{"turn":1,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P05":{"affinity":52,"trust":45,"reason":"Their statements about finishing R6 star at 1 coin and securing it for 1 coin matched the actual 1-coin result. Their claims that they were certain about R7 circle and would bid all 10 coins also matched the actual result: one player bid 10 coins."},"P11":{"affinity":62,"trust":28,"reason":"Their claim that they would secure star in R7 for 1 coin and keep bids low conflicts with the actual result of five players bidding 10 coins. Their R6 low-price outlook for circle was also secret, making the result hard to verify."}}}}
+{"turn":2,"fields":{"checkpoint":"Carried over from the previous match","ratings":{"P03":{"affinity":55,"trust":48,"reason":"Picked Triangle in R7, avoiding overlap with P05's Circle pick. No direct promise or cooperation statement, so reflect this only slightly."},"P11":{"affinity":67,"trust":70,"reason":"Picked Star in R7, avoiding overlap with P05's Circle pick, but despite announcing a 1-coin bid, the Star winning bid was observed at 10 and P11 had 0 coins, lowering trust."}}}}
+{"turn":3,"text":"Equation Tower · A public puzzle prison match for 2–3 players\n\nEach problem reveals the target number and target height. By moving blocks among the four positions, a tower of exactly that height\nBuild it and reach the target value. Each stack is an array of block IDs ordered from bottom→top.\nOne move consists of lifting any number of consecutive blocks from the top of one position and placing them on top of another position.\nYou may flip a bundle vertically, and flipping two or more blocks in place also counts as one move.\nA completed tower must have a number without a symbol at the top, with symbol blocks below it.\nRead the expression from top→bottom, calculating ×·÷ before +·−. Calculate fractions exactly as well.\n\nFor the opening bid, press the buzzer to submit a move count within 300 seconds of the reveal. If nobody bids, proceed to the next puzzle.\nAs soon as the first bid is made, each other participant has a fresh 120 seconds to bid a smaller number of moves once.\nBids are processed in response-time order and must be lower than the current lowest bid. Equal response times follow the publicly drawn priority order.\nOnly the lowest bidder submits one demonstration plan within 120 seconds. Completing the tower within the bid's move count is a success.\nIf the opening bidder attempts the challenge, success earns +1 point and failure costs −1 point. If a later bidder attempts it, success earns +2 points and failure costs −2 points.\nPlans submitted after the time limit are not executed. Invalid formats, moves or move counts constitute failure; valid blocks already moved remain in place.\nThe block arrangement carries over to the next problem after both success and failure. There is no discussion, negotiation or relationship assessment.\n\nOnce someone has at least 7 points, the single lowest-scoring player is eliminated and the rest survive.\nIf players tie for last place, the other participants are guaranteed survival, and only the tied players begin a new contest from 0 points to 7 points.\nOnly first place in the initial contest receives three Pieces. When the model-call budget runs out, play continues with scripted demonstration actions.\n\nSimulator assumption: Since the full set of blocks and the initial arrangement from the broadcast could not be verified, 2,3,5,7 are assigned to the unmarked blocks and to each of +,−,×,÷\nUse the 20 fixed, combined blocks. Shuffle them using the seed and place 5 in each of four positions.\nArithmetic precedence, the bidding cap, the order of simultaneous responses, and resetting overtime scores are also policies adopted to fill gaps in the public information.\n"}
+{"turn":7,"fields":{"note":"P11 sees that moving only the +5 on top of the second stack to another stack makes a height-4 tower with 2×2÷3×3=4. No one can bid lower than one move, so P11 secures first move."}}
+{"turn":9,"fields":{"note":"Moving only the +5 on top of the second stack to another stack makes a height-4 tower with 2×2÷3×3=4."}}
+{"turn":11,"fields":{"note":"Moving only the +5 on top of the second stack leaves a height-4 tower with 2×2÷3×3=4."}}
+{"turn":15,"fields":{"note":"There is no height-4 tower now, so it can't be completed in 0 moves. Avoids the risk of failing by bidding less than one move."}}
+{"turn":17,"fields":{"note":"All four towers are currently height 5, so the target height of 4 can't be reached with 0 moves. A lower bid risks failure, so waits."}}
+{"turn":20,"fields":{"note":"P11 figures that moving the +5 from position 2 makes a height-4 tower with 2×2÷3×3=4, earning 1 point."}}
+{"turn":26,"fields":{"note":"P11 figures that five moves can make a height-5 tower with 5×7÷2×2×3=105. Success would extend the lead."}}
+{"turn":28,"fields":{"note":"P03 figures that six moves can make a height-5 tower with 5×2×7÷2×3=105. Success would tie for the lead."}}
+{"turn":30,"fields":{"note":"P05 can make a height-5 tower with 5×2×3×7÷2=105 in six moves. Success would close the gap to the leader."}}
+{"turn":34,"fields":{"note":"P03 couldn't find a sure solution in fewer than five moves. Avoids risking 2 points by bidding too aggressively."}}
+{"turn":36,"fields":{"note":"Couldn't find a sure solution in four moves or fewer. Waits, since failure would risk losing 2 points."}}
+{"turn":39,"fields":{"note":"P11 figures that five moves can complete a height-5 tower with 5×7÷2×2×3=105 and extend the lead."}}
+{"turn":49,"fields":{"note":"P11 figures that three moves can make a height-3 tower with 5+5×3=20. Success would extend the lead."}}
+{"turn":51,"fields":{"note":"P03 figures that four moves can make a tower with 5×3+5=20. Success would close the gap to the leader."}}
+{"turn":53,"fields":{"note":"Move the four blocks atop position 2 to position 1, then place the +5 from position 4 and the 5 from position 1 onto position 2, in that order, to get 5+5×3=20. Success in three moves would close the gap to the leader."}}
+{"turn":57,"fields":{"note":"P11 couldn't find a sure way to finish in fewer than three moves. Avoids the risk of losing 2 points and tries to protect the lead."}}
+{"turn":59,"fields":{"note":"P03 couldn't find a sure solution in two moves or fewer, and avoids risking the loss of 2 points on a failure."}}
+{"turn":62,"fields":{"note":"P05 completes a height-3 tower with 5+5×3=20 at position 2 in three moves. Success earns 1 point and lifts P05 out of last place."}}
+{"turn":70,"fields":{"note":"P11 figures that moving the 5 from position 2 to position 1 can make a four-level tower with 5×7÷2×2=35."}}
+{"turn":72,"fields":{"note":"P03 completes 5×7÷2×2=35 in one move by moving the 5 from the second position to the first. Success would lift P03 out of last place and into a tie."}}
+{"turn":74,"fields":{"note":"Move the 5 from position 2 on top of position 1 to make a height-4 tower with 5×7÷2×2=35. Success in one move would tie for the lead."}}
+{"turn":78,"fields":{"note":"P11 figures that since no four-level tower is complete now, it can't be done in fewer than one move. Avoids bidding too aggressively."}}
+{"turn":80,"fields":{"note":"P03 figures that there is no height-4 tower now, so it can't be completed in 0 moves. Avoids the risk of losing 2 points on a failure."}}
+{"turn":83,"fields":{"note":"Moving the 5 from position 2 to position 1 makes a height-4 tower with 5×7÷2×2=35, tying for the lead."}}
+{"turn":89,"fields":{"note":"P11 judged that moving the 2 from position 3 to position 2 would complete a 3-story tower worth 2+5×3=17. They aim for the lead with a one-move bid."}}
+{"turn":91,"fields":{"note":"P03 can build a 3-story tower worth 2×7+3=17 in 6 moves. Success would lift them from a tie for last and close the gap to the leader."}}
+{"turn":93,"fields":{"note":"After clearing position 2, move the top two blocks from position 4 and raise the 2 from position 3 to get 2+3×5=17. Success in 3 moves would put them in sole lead."}}
+{"turn":97,"fields":{"note":"P03 judged that with no 3-story tower currently built, they couldn't reach the goal in 0 moves. They avoid the risk of losing 2 points on a failure."}}
+{"turn":99,"fields":{"note":"P05 gives up on bidding further, since they can't build a tower of the target height 3 in 0 moves."}}
+{"turn":102,"fields":{"note":"P11 judged that moving the 2 from position 3 onto position 2 would complete a 3-story tower with 2+5×3=17 and put them in sole lead."}}
+{"turn":108,"fields":{"note":"P11 judged they could build a 3-story tower worth 7+3×5=22 in 4 moves. Success would extend their sole lead."}}
+{"turn":110,"fields":{"note":"P03 judged they could make 5×5−3=22 in 4 moves. Success would close the gap from last place."}}
+{"turn":112,"fields":{"note":"Clear the top four blocks from position 3 and the +3 from position 4, then place ×5 and the 5 from position 1 on position 3 to get 5×5−3=22. Success in 4 moves would tie them with the leader."}}
+{"turn":116,"fields":{"note":"P11 couldn't find a sure way to complete the tower in 3 moves or fewer. They protect their lead and avoid the risk of losing 2 points."}}
+{"turn":118,"fields":{"note":"P03 can make 7+5×3=22 in 3 moves. Success would earn 2 points and tie them with P05."}}
+{"turn":122,"fields":{"note":"P03 can clear the 2 from position 2 and take the 7 from position 4 to complete 7+5×3=22 in 3 moves. Success would earn 2 points and tie them with P05."}}
+{"turn":130,"fields":{"note":"P11 judged that moving the top 2 from the tower at position 1 would leave a 4-story tower worth 5×7÷2×2=35. A one-move bid could extend their lead."}}
+{"turn":132,"fields":{"note":"P03 judged that moving the top 2 from position 1 would complete a 4-story tower worth 5×7÷2×2=35."}}
+{"turn":134,"fields":{"note":"Move the top 2 from position 1 to another position, leaving a 4-story tower worth 5×7÷2×2=35. Success would tie them with the leader."}}
+{"turn":138,"fields":{"note":"P11 judged that with no completed 4-story tower, they couldn't succeed in fewer than 1 move."}}
+{"turn":140,"fields":{"note":"P03 judged that with no 4-story tower currently built, they couldn't succeed in 0 moves. They avoid the risk of losing 2 points on a failure."}}
+{"turn":143,"fields":{"note":"If P05 moves the top 2 from position 1, a 4-story tower worth 5×7÷2×2=35 remains, tying them with the leader."}}
+{"turn":149,"fields":{"note":"P11 judged they could move the 5 from position 1 and raise the 2 from position 4 to build a 4-story tower worth 2×7÷2×2=14."}}
+{"turn":151,"fields":{"note":"P03 can clear the 5 from position 1 and raise the 2 from position 4 to complete 2×7÷2×2=14 in 2 moves. Success would tie them with the leader."}}
+{"turn":153,"fields":{"note":"Move the 5 from position 1 to another position and raise the 2 from position 4 onto position 1 to get 2×7÷2×2=14. They aim for the sole lead by succeeding in 2 moves."}}
+{"turn":157,"fields":{"note":"P11 couldn't find a sure way to complete the target height and value of 14 in 1 move. They avoid the risk of losing 2 points."}}
+{"turn":159,"fields":{"note":"P05 couldn't find a way to complete the goal in 1 move. They avoid the risk of losing 2 points on a failure."}}
+{"turn":162,"fields":{"note":"After clearing the 5 and raising the 2, P03 completes 2×7÷2×2=14. Success would leave three players tied at 3 points."}}
+{"turn":169,"fields":{"note":"P11 couldn't find a reliable five-level tower that makes the target value 11, avoiding the risk of losing points for an uncertain bid in a tie."}}
+{"turn":171,"fields":{"note":"P03 can move the top 11 blocks from position 3, then place the entire tower from position 1 on the remaining −3 to complete 2×7÷2×2−3=11. Two successful moves put P03 in the sole lead."}}
+{"turn":173,"fields":{"note":"P05 couldn't find a move plan that reliably makes 11, avoiding the risk of losing points for a failed bid."}}
+{"turn":177,"fields":{"note":"P11 couldn't find a way to complete the target in one move, avoiding a 2-point penalty if an additional bid fails."}}
+{"turn":179,"fields":{"note":"P05 couldn't find a way to complete the target equation in one move, avoiding the risk of a 2-point penalty."}}
+{"turn":182,"fields":{"note":"P03 can clear the top 11 blocks from position 3, then place the tower from position 1 to make 2×7÷2×2−3=11. Success would put P03 in the sole lead with 4 points."}}
+{"turn":189,"fields":{"note":"P11 thinks flipping the top two blocks of the tower at position 4, placing them in the empty space, then adding 5 will make 5×5+3=28. Two bids offer a chance to catch the leader."}}
+{"turn":191,"fields":{"note":"P03 can build a height-3 tower worth 2×7×2=28 in four moves. Success would keep P03 in the sole lead and extend the gap."}}
+{"turn":193,"fields":{"note":"Move the top two blocks from position 3 to position 2, move ÷2 to position 4, then place ×2 in the empty position 1 and move the two blocks on top of it to make 2×7×2=28. Four successful moves would tie for the lead."}}
+{"turn":197,"fields":{"note":"P03 couldn't find a way to make the target equation 28 in one move, avoiding the risk of losing 2 points with an aggressive additional bid."}}
+{"turn":199,"fields":{"note":"P05 couldn't find a way to make 28 in one move. P05 avoids the risk of a 2-point penalty and gives up on an additional bid."}}
+{"turn":202,"fields":{"note":"P11 thinks flipping and moving the top two blocks from position 4, then adding 5, will make 5×5+3=28. Success would tie for the lead."}}
+{"turn":209,"fields":{"note":"P11 thinks clearing position 1, removing ÷3 from position 4, placing −2, then adding +5 and 7 from position 2 will make 7+5−2=10."}}
+{"turn":211,"fields":{"note":"P03 can clear the top two blocks from position 1, then move the top three blocks from position 3 to complete 2×7÷2+3=10. Success with two bids would put P03 in the sole lead."}}
+{"turn":213,"fields":{"note":"P05 can clear the top two blocks from position 1, then move the top three blocks from position 3 to make 2×7÷2+3=10. Success would tie for the lead."}}
+{"turn":217,"fields":{"note":"P11 couldn't find a reliable way to make a four-level tower with target value 10 in one move, avoiding a 2-point penalty if an additional bid fails."}}
+{"turn":219,"fields":{"note":"P03 couldn't find a way to achieve both the target height and value 10 in one move, avoiding a 2-point penalty for failure."}}
+{"turn":222,"fields":{"note":"Clear the top two blocks from position 1 and move the top three blocks from position 3 to make 2×7÷2+3=10. Success would tie for the lead."}}
+{"turn":229,"fields":{"note":"P11 thinks moving the top two blocks from the tower at position 2 will leave a three-level tower worth 7+5×3=22. One move could put P11 in contention for the lead."}}
+{"turn":231,"fields":{"note":"P03 thinks moving the top two blocks from the tower at position 2 will create a height-3 tower worth 7+5×3=22. P03 is aiming for the sole lead with a single successful move."}}
+{"turn":233,"fields":{"note":"P05 can remove ×2 from position 3 and move the top two blocks from position 2 to position 3 to make 5×5−3=22. Two successful moves would put P05 in the sole lead."}}
+{"turn":237,"fields":{"note":"P11 thinks moving the top two blocks from the tower at position 2 will leave a three-level tower worth 7+5×3=22. A successful additional bid would earn 2 points and put P11 in the lead."}}
+{"turn":239,"fields":{"note":"Moving the top two blocks from position 2 leaves a height-3 tower worth 7+5×3=22. One successful additional bid earns 2 points and puts the player in the sole lead."}}
+{"turn":243,"fields":{"note":"P03 moves the top two blocks from position 2, leaving a height-3 tower worth 7+5×3=22. Success earns 2 points and puts P03 in the sole lead."}}
+{"turn":249,"fields":{"note":"P11 believes moving the top two blocks from Tower 1 elsewhere would leave a four-level tower with 2×7÷2+3=10. They can gain points with one move and get ahead in the fight to survive."}}
+{"turn":251,"fields":{"note":"Moving the top two blocks from Tower 1 to another spot would leave a height-4 tower with 2×7÷2+3=10. If successful, they secure first place in the initial contest with 7 points."}}
+{"turn":253,"fields":{"note":"P05 believes moving the top two blocks of Tower 1 elsewhere would leave a height-4 tower with 2×7÷2+3=10. If successful, they can get ahead of P11."}}
+{"turn":257,"fields":{"note":"P11 believes no valid bid can be lower than 1 move. If P03 succeeds, they must prepare for a last-place tie-break."}}
+{"turn":259,"fields":{"note":"They can't bid less than P03's 1 move, and there is no completed height-4 tower. P05 waits."}}
+{"turn":262,"fields":{"note":"Moving the top two blocks from Tower 1 would leave a height-4 tower with 2×7÷2+3=10. If successful, they secure sole first place and survival with 7 points."}}
+{"turn":269,"fields":{"note":"Moving the top 2 from Tower 1 to Tower 3 makes the height-3 equation 2×2−3=1. If successful with one move, they take the lead in the tiebreak."}}
+{"turn":271,"fields":{"note":"P11 believes placing the top 2 from Tower 1 on Tower 3 would make 2×2−3=1. They aim to score points with one move."}}
+{"turn":275,"fields":{"note":"The only bid lower than P11's 1 move is 0, but there is currently no completed height-3 tower. P05 avoids an overly risky bid."}}
+{"turn":278,"fields":{"note":"P11 believes placing the 2 from Tower 1 on Tower 3 completes the height-3 equation 2×2−3=1. If successful, they take a 1-point lead in the tiebreak."}}
+{"turn":284,"fields":{"note":"P05 believes moving the top 2 from Tower 3 to Tower 1 would make 2×7÷2+3=10. They aim to tie in the tiebreak with a successful 1-move bid."}}
+{"turn":286,"fields":{"note":"P11 believes placing the top 2 from Tower 3 on Tower 1 would make 2×7÷2+3=10. One move could extend their lead in the tiebreak."}}
+{"turn":290,"fields":{"note":"There is no valid move count lower than P05's 1-move bid. P11 waits and prepares for the next puzzle."}}
+{"turn":293,"fields":{"note":"P05 moves the 2 from Tower 3 to Tower 1 to make 2×7÷2+3=10. If successful, they tie with P11."}}
+{"turn":299,"fields":{"note":"Moving the top two blocks from Tower 2 to Tower 1 would leave 7+5×3=22 on Tower 2. If successful with 1 move, they can get ahead in the tiebreak."}}
+{"turn":301,"fields":{"note":"P11 remembers their previous assessment that moving the top two blocks from Tower 2 would leave 7+5×3=22. If they succeed in one move, they can get ahead in the tie-break race."}}
+{"turn":305,"fields":{"note":"P11 believes they cannot complete the current target in 0 moves because there is no height-3 tower that satisfies it. They can't bid lower than P05's 1-move bid, so they wait."}}
+{"turn":308,"fields":{"note":"P05 believes moving the top two blocks of Tower 2 would leave a height-3 tower with 7+5×3=22. If successful, they take a 1-point lead over P11."}}
+{"turn":314,"fields":{"note":"P05 believes moving the top 5 from Tower 1 to Tower 3 would make 5×2−3=7. If successful with 1 move, they can extend their lead in the tiebreak."}}
+{"turn":316,"fields":{"note":"P11 believes placing the top 5 from Tower 1 on Tower 3 would make 5×2−3=7. If successful in one move, they tie with P05."}}
+{"turn":320,"fields":{"note":"Tower 2 is currently height 3 and equals 22, so the target can't be achieved in 0 moves. They wait, as there is no feasible bid lower than P05's 1-move bid."}}
+{"turn":323,"fields":{"note":"Moving the top 5 from Tower 1 to Tower 3 completes the height-3 equation 5×2−3=7."}}
+{"turn":329,"fields":{"note":"P05 believes moving the top ×5 from Tower 1 elsewhere would leave a height-4 tower with 2×7÷2+3=10. If successful with 1 move, they can extend their lead."}}
+{"turn":331,"fields":{"note":"P11 believes moving the top ×5 from Tower 1 to another tower would leave 2×7÷2+3=10. If successful in one move, they narrow the score gap with P05."}}
+{"turn":335,"fields":{"note":"There is no tower currently at height 4, so the goal can't be reached in 0 moves. Since I can't bid lower than P05's 1-move bid, I wait."}}
+{"turn":338,"fields":{"note":"P05 figures that moving one ×5 leaves 2×7÷2+3=10 at height 4. Success would widen the gap with P11."}}
+{"turn":344,"fields":{"note":"P05 figures that moving the top ×5 from tower 2 leaves 7+5×3=22. One successful move would widen the gap with P11."}}
+{"turn":346,"fields":{"note":"Moving the top ×5 from tower 2 leaves 7+5×3=22. I can succeed in one move and close the score gap."}}
+{"turn":350,"fields":{"note":"P05 figures that the current height-3 tower is 5×2−3=7, so the goal can't be reached in 0 moves. They avoid an unnecessarily high bid."}}
+{"turn":353,"fields":{"note":"P11 moves the ×5 from tower 2 to make 7+5×3=22 and close the score gap."}}
+{"turn":359,"fields":{"note":"P05 confirms the earlier successful solution: moving the top ×5 from tower 1 leaves 2×7÷2+3=10. A 1-move bid could widen the gap with P11."}}
+{"turn":361,"fields":{"note":"P11 confirms the previous solution: moving the ×5 from tower 1 makes 2×7÷2+3=10. A successful 1-move bid could close the score gap with P05."}}
+{"turn":365,"fields":{"note":"P05 figures that there is no tower currently at height 4, so the goal can't be reached in 0 moves. They wait to avoid the risk of failure."}}
+{"turn":368,"fields":{"note":"Moving the top ×5 from tower 1 leaves the height-4 expression 2×7÷2+3=10. The same expression was confirmed as a solution before."}}
+{"turn":374,"fields":{"note":"P05 confirms the previously successful solution of moving the ×5 from tower 2 to make 7+5×3=22. A successful 1-move bid could widen the gap with P11."}}
+{"turn":376,"fields":{"note":"P11 confirms the previous successful solution: moving the ×5 from tower 2 makes 7+5×3=22. A successful 1-move bid would tie with P05."}}
+{"turn":380,"fields":{"note":"Tower 3 is height 3 and equals 5×2−3=7, so the goal of 22 can't be reached without moving anything. There is no way to beat P05's 1-move bid, so I wait."}}
+{"turn":383,"fields":{"note":"P05 confirms the previously successful solution of moving the ×5 from tower 2 to leave 7+5×3=22. Success would put them 2 points ahead of P11."}}
+{"turn":389,"fields":{"note":"P05 figures they can make 2×7+5−2=17 in 7 moves. Success would widen the gap with P11."}}
+{"turn":391,"fields":{"note":"P11 hasn't found a sure solution. They decide it's better to wait than risk losing points with an overly ambitious bid."}}
+{"turn":395,"fields":{"note":"P11 figures that clearing space 3, taking the −5 from tower 4, and placing tower 2 on top of it can make 7+5×3−5=17 in 4 moves. Success would tie with P05."}}
+{"turn":399,"fields":{"note":"P11 figures that after clearing space 3, they can take the −5 from tower 4 and place it under tower 2 to make 7+5×3−5=17. Success would tie with P05."}}
+{"turn":408,"fields":{"note":"P05 figures that moving the top 9 blocks of tower 1 to the empty space 2 leaves 2×7÷2+3=10, which was previously confirmed as a solution."}}
+{"turn":410,"fields":{"note":"Moving the top 9 blocks of tower 1 to space 2 leaves 2×7÷2+3=10, which was previously confirmed as a solution. It can be completed in one go."}}
+{"turn":414,"fields":{"note":"The current height-4 tower is 17, so the goal can't be reached in 0 moves. Since a successful bid below 1 move is impossible, I wait."}}
+{"turn":417,"fields":{"note":"P05 figures that moving the top 9 blocks of tower 1 leaves 2×7÷2+3=10, previously confirmed as a solution. Success would put them 1 point ahead of P11."}}
+{"turn":423,"fields":{"note":"P05 figures they can make 2×3÷2+3=6 in 4 moves. Success would secure survival with 7 points."}}
+{"turn":425,"fields":{"note":"P11 can make 5×2−7+3=6 in four moves. Success would tie with P05 and avoid immediate elimination."}}
+{"turn":429,"fields":{"note":"P11 determines that they can make 3÷3−2+7=6 in 3 moves. If successful, they’ll score 7 points and secure their survival."}}
+{"turn":433,"fields":{"note":"P11 flips and moves the tower 4 times to uncover the 3, then completes 3÷3−2+7=6 in the empty space. If successful, they’ll survive with 7 points."}}

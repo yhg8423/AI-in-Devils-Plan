@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
-import {caseTitle, gameOrder} from "./cases.js";
+import {caseTitle, gameOrder, shortModelName} from "./cases.js";
 import {drawSet, setHeight, setPoint, setWidth} from "./floor.js";
 import {fetchCases} from "./replay.js";
 import {Sprite} from "./scene.jsx";
@@ -193,28 +193,36 @@ export function CasePicker({game, onClose}) {
       game ? tr("이 매치의 기록이 아직 없어요.", "No replays are available for this match yet.") :
         tr("아직 볼 수 있는 플레이 기록이 없어요.", "No replays are available yet.")}</p> :
       <ol className="home-grid home-case-grid">
-        {available.map(({record, match}) => (
+        {available.map(({record, match}) => {
+          const nonGuest = (match.model_counts ?? []).filter(({guest}) => !guest);
+          const sharedImageModel = !match.image_model && nonGuest.length > 1
+            && nonGuest.every(({image_model: imageModel}) => imageModel && imageModel === nonGuest[0].image_model)
+            ? nonGuest[0].image_model
+            : null;
+          const footerImageModel = match.image_model || sharedImageModel;
+          return (
           <li key={record.id}>
             <a className="home-card" href={runHref(match.id, record.id)}>
               <h3>{caseTitle(record)}</h3>
-              {(match.model_counts?.length > 0 || match.image_model) && <div className="case-card-models">
+              {(match.model_counts?.length > 0 || footerImageModel) && <div className="case-card-models">
                 <p>{tr("모델 정보", "Model information")}</p>
                 <ul>
                   {match.model_counts?.map(({provider, model, effort, count, guest, image_model: imageModel}) => (
                     <li key={`${provider}-${model}-${effort}-${imageModel}-${Boolean(guest)}`}>
                       {guest && tr("게스트 G01: ", "Guest G01: ")}
-                      {provider && `${provider} · `}{model ?? tr("스크립트", "Scripted")}{effort && ` ${effort}`}
+                      {provider && `${provider} · `}{model ? shortModelName(model) : tr("스크립트", "Scripted")}{effort && ` ${effort}`}
                       {count !== null && tr(` (${count}명)`, ` (${count} ${count === 1 ? "player" : "players"})`)}
-                      {imageModel && <ul><li>↳ {tr("이미지 모델", "Image model")}: {imageModel}</li></ul>}
+                      {imageModel && (!sharedImageModel || guest) && <ul><li>↳ {tr("이미지 모델", "Image model")}: {shortModelName(imageModel)}</li></ul>}
                     </li>
                   ))}
-                  {match.image_model && <li>{tr("이미지 모델", "Image model")}: {match.image_model}</li>}
+                  {footerImageModel && <li>{tr("이미지 모델", "Image model")}: {shortModelName(footerImageModel)}</li>}
                 </ul>
               </div>}
               <span className="home-card-state">{tr("플레이 확인하기", "Watch the replay")} <span aria-hidden="true">→</span></span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ol>}
   </dialog>;
 }
