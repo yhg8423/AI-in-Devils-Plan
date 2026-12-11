@@ -718,7 +718,7 @@ export function BenchmarkPage() {
   const [error, setError] = useState("");
   const [scope, setScope] = useState("");
   const [tab, setTab] = useState("leaderboard");
-  const [sortBy, setSortBy] = useState("avgRank");
+  const [sortBy, setSortBy] = useState("avgDay");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -757,7 +757,9 @@ export function BenchmarkPage() {
       if (sortBy === "champions") return row.champions * 100 + row.finalists * 10 + (row.avgRank ?? 0);
       return row.avgRank ?? -1;
     };
-    return [...summary.models].sort((a, b) => metric(b) - metric(a) || b.matches - a.matches);
+    return [...summary.models].sort(
+      (a, b) => metric(b) - metric(a) || (b.avgRank ?? -1) - (a.avgRank ?? -1) || b.matches - a.matches,
+    );
   }, [summary.models, sortBy]);
 
   const colors = useMemo(() => modelColorMap(summary.models), [summary.models]);
@@ -860,8 +862,8 @@ export function BenchmarkPage() {
           variant="ghost"
           value={sortBy}
           options={[
-            {value: "avgRank", label: tr("평균 순위 점수", "Avg rank score")},
             {value: "avgDay", label: tr("평균 생존 일차", "Avg survival day")},
+            {value: "avgRank", label: tr("평균 순위 점수", "Avg rank score")},
             {value: "champions", label: tr("우승 · 결승 진출", "Champions & finalists")},
           ]}
           onChange={setSortBy}
