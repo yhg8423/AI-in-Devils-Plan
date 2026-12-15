@@ -23,6 +23,7 @@ from games.match import (
     DAY_FIVE_MAIN, DAY_SIX_MAIN, FIRST_EXILE, SECOND_EXILE, THIRD_EXILE, FOURTH_EXILE, FIFTH_EXILE,
     SIXTH_EXILE, SEVENTH_EXILE, EIGHTH_EXILE, canonical_game_title,
 )
+from .play_sessions import PlaySession, PlaySessionManager, filter_match_for_player, play_config
 
 
 UI = Path(__file__).with_name("ui")
@@ -598,12 +599,34 @@ def read_match(log: Path, *, language: str = "ko") -> dict:
     }
 
 
+def session_state_payload(session: PlaySession, *, language: str = "ko") -> dict:
+    summary = session.summary()
+    match = None
+    if session.log_path.is_file() and session.log_path.stat().st_size > 0:
+        try:
+            raw_match = read_match(session.log_path, language=language)
+            match = (
+                raw_match
+                if summary["status"] == "complete"
+                else filter_match_for_player(raw_match, session.human_player)
+            )
+            match["human_player"] = session.human_player
+        except (OSError, ValueError, KeyError, TypeError):
+            match = None
+    return {
+        "session": summary,
+        "pending": session.bridge.pending(),
+        "match": match,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="데블스 플랜 플레이 관전과 다시 보기")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     asset_lock = Lock()
     built_sources = None
+    sessions = PlaySessionManager()
 
     def rebuild_ui() -> None:
         nonlocal built_sources
@@ -649,6 +672,18 @@ def main() -> None:
                 elif url.path == "/api/benchmark":
                     from .benchmark import benchmark_report
                     self.respond_json(benchmark_report(PLAY_RESULTS))
+                elif url.path == "/api/play/config":
+                    self.respond_json(play_config())
+                elif url.path == "/api/play/sessions":
+                    self.respond_json(sessions.list_sessions())
+                elif url.path.startswith("/api/play/sessions/"):
+                    session_id = url.path.removeprefix("/api/play/sessions/").strip("/")
+                    session = sessions.get(session_id)
+                    if session is None:
+                        self.respond_json({"error": "플레이 세션을 찾을 수 없습니다."}, status=404)
+                        return
+                    query = parse_qs(url.query)
+                    self.respond_json(session_state_payload(session, language=query.get("lang", ["ko"])[0]))
                 elif url.path == "/api/match":
                     query = parse_qs(url.query)
                     name = query.get("run", [""])[0]
@@ -668,11 +703,83 @@ def main() -> None:
             except (json.JSONDecodeError, KeyError, TypeError):
                 self.send_error(422, "Could not read the match log")
 
-        def respond_json(self, data: object) -> None:
-            self.respond(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(), "application/json")
+        def do_POST(self) -> None:
+            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+                self.send_error(403)
+                return
+            url = urlsplit(self.path)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self.respond_json({"error": "잘못된 요청 크기입니다."}, status=400)
+                return
+            if length < 0 or length > 1_000_000:
+                self.respond_json({"error": "요청 크기가 허용 범위를 넘었습니다."}, status=413)
+                return
+            raw_body = self.rfile.read(length) if length else b"{}"
+            try:
+                body = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self.respond_json({"error": "JSON 본문을 읽을 수 없습니다."}, status=400)
+                return
+            if not isinstance(body, dict):
+                self.respond_json({"error": "JSON 객체 본문이 필요합니다."}, status=400)
+                return
 
-        def respond(self, body: bytes, mime: str) -> None:
-            self.send_response(200)
+            if url.path == "/api/play/sessions":
+                try:
+                    session = sessions.create(
+                        game_key=str(body.get("game_key", "")),
+                        human_player=str(body.get("human_player", "P01")),
+                        provider=str(body.get("provider", "codex")),
+                        model=body.get("model"),
+                        effort=str(body.get("effort", "low")),
+                        seed=body.get("seed", 1),
+                        use_persona=bool(body.get("use_persona", True)),
+                    )
+                except ValueError as error:
+                    self.respond_json({"error": str(error)}, status=400)
+                    return
+                self.respond_json(session.summary(), status=201)
+                return
+
+            if url.path.startswith("/api/play/sessions/") and url.path.endswith("/action"):
+                session_id = url.path.removeprefix("/api/play/sessions/").removesuffix("/action").strip("/")
+                session = sessions.get(session_id)
+                if session is None:
+                    self.respond_json({"error": "플레이 세션을 찾을 수 없습니다."}, status=404)
+                    return
+                prompt_id = body.get("prompt_id")
+                action = body.get("action")
+                if type(prompt_id) is not int or not isinstance(action, str):
+                    self.respond_json({"error": "prompt_id(정수)와 action(문자열)이 필요합니다."}, status=400)
+                    return
+                try:
+                    session.submit(prompt_id, action)
+                except ValueError as error:
+                    self.respond_json({"error": str(error)}, status=409)
+                    return
+                self.respond_json({"ok": True})
+                return
+
+            if url.path.startswith("/api/play/sessions/") and url.path.endswith("/stop"):
+                session_id = url.path.removeprefix("/api/play/sessions/").removesuffix("/stop").strip("/")
+                session = sessions.get(session_id)
+                if session is None:
+                    self.respond_json({"error": "플레이 세션을 찾을 수 없습니다."}, status=404)
+                    return
+                session.stop()
+                self.respond_json({"ok": True})
+                return
+
+            self.respond_json({"error": "알 수 없는 요청 경로입니다."}, status=404)
+
+        def respond_json(self, data: object, *, status: int = 200) -> None:
+            self.respond(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(),
+                         "application/json", status=status)
+
+        def respond(self, body: bytes, mime: str, *, status: int = 200) -> None:
+            self.send_response(status)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store" if mime == "application/json" else "no-cache")
@@ -691,6 +798,8 @@ def main() -> None:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            sessions.stop_all()
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ from chatarena.agent import Player
 from chatarena.arena import Arena
 from chatarena.message import Message
 
+from ...human import HumanLanguageModel
 from ...models import ActionLanguageModel, DEFAULT_EFFORT, DEFAULT_MODELS, InvalidModelChoice, Review, open_model
 from ...models import CodexLanguageModel as CodexLanguageModel
 from ...relationships import Ratings
@@ -71,9 +72,26 @@ class LiveGrassBackend(ConcordiaBackend):
                 f"다른 유효한 행동을 제출하세요. 직전 제출 {self.invalid_action}"
             ))
         terminal_choice = request.msg_type == "choice_request" or self.game.phase in {"stance", "partner", "obstacle"}
+        is_human = isinstance(self._model, HumanLanguageModel)
         record_note = terminal_choice or (request.msg_type == "grass_request" and self.game.phase != "plan")
-        capture = record_note and isinstance(self._model, ActionLanguageModel)
-        with self._model.capture_strategy(allow_review=terminal_choice and self.allow_review) if capture else nullcontext() as strategy:
+        capture = record_note and isinstance(self._model, ActionLanguageModel) and not is_human
+        human_error = (
+            f"유효하지 않은 입력입니다({self.invalid_action}). 안내된 형식에 맞춰 다시 입력해 주세요."
+            if is_human and self.invalid_action is not None else None
+        )
+        human_ctx = (
+            self._model.human_context(
+                phase=self.game.phase,
+                request_type=request.msg_type,
+                raw_prompt=request.content,
+                error=human_error,
+            )
+            if is_human else nullcontext()
+        )
+        with (
+            human_ctx,
+            self._model.capture_strategy(allow_review=terminal_choice and self.allow_review) if capture else nullcontext() as strategy,
+        ):
             action = super().query(agent_name, role_desc, [*history_messages[:-1], request],
                                    global_prompt, request_msg)
         action = placement_choices.get(action, action)

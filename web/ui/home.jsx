@@ -240,6 +240,7 @@ export function Home({onChooseCase}) {
           <div className="home-actions">
             <button type="button" id="watch-from-day-one" className="home-primary" aria-haspopup="dialog" aria-controls="case-picker"
               onClick={() => onChooseCase()}>{tr("1일차부터 보기", "Watch from Day 1")} <span aria-hidden="true">▶</span></button>
+            <a href={href("/?page=play")}>{tr("직접 플레이", "Play Live")} <span aria-hidden="true">→</span></a>
             <a href="#game-overview">{tr("게임 목록", "Games")} <span aria-hidden="true">↓</span></a>
           </div>
         </div>

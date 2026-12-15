@@ -28,6 +28,7 @@ DEFAULT_MODELS = {
     "openai": "gpt-6-luna",
     "claude-code": "claude-haiku-5-5",
     "anthropic": "claude-haiku-5-5",
+    "agy": "gemini-4-hydrogen",
     "upstage": "solar-mini-4-5",
     "openrouter": "upstage/solar-mini-4-5",
 }
@@ -432,6 +433,68 @@ class ClaudeCodeLanguageModel(ActionLanguageModel):
         return json.dumps(output, ensure_ascii=False)
 
 
+class AgyLanguageModel(ActionLanguageModel):
+    provider = "agy"
+
+    def __init__(self, model: str, workspace: Path, *, effort: str = DEFAULT_EFFORT,
+                 image_model: str | None = None, image_effort: str | None = None):
+        super().__init__(effort=effort, image_effort=image_effort)
+        self._model = model
+        self._image_model = image_model
+        self._workspace = workspace
+
+    def _complete(self, model_input: str) -> str:
+        with ExitStack() as stack:
+            images = self._images.get()
+            model = self._image_model if images and self._image_model else self._model
+            prompt_text = model_input
+            if images:
+                directory = Path(stack.enter_context(TemporaryDirectory(dir=self._workspace)))
+                paths = []
+                for index, image in enumerate(images, start=1):
+                    path = directory / f"puzzle-{index}.png"
+                    path.write_bytes(image)
+                    paths.append(str(path))
+                prompt_text = f"{model_input}\n\n첨부된 퍼즐 이미지 파일: {', '.join(paths)}"
+            command = [
+                "agy", "--print", "--disable-slash-commands",
+                "--model", model, "--effort", self._request_effort(),
+                "--json-schema", json.dumps(self._response_schema()),
+                "--input-format", "stream-json", "--output-format", "stream-json",
+            ]
+            payload = {"event": "user", "message": {"content": prompt_text}}
+            completed = subprocess.run(
+                command, cwd=self._workspace, input=json.dumps(payload, ensure_ascii=False) + "\n",
+                text=True, capture_output=True, timeout=180, check=False,
+            )
+        result = {}
+        for line in completed.stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(event, dict) and (event.get("event") == "result" or "structured_output" in event or "status" in event):
+                result = event
+        if usage := result.get("usage"):
+            self._record_usage({
+                "input_tokens": usage.get("input_tokens", 0),
+                "cached_input_tokens": usage.get("cache_read_tokens", 0),
+                "output_tokens": usage.get("output_tokens", 0),
+            })
+        output = result.get("structured_output")
+        if output is None and isinstance(result.get("response"), str):
+            try:
+                parsed = json.loads(result["response"])
+                if isinstance(parsed, dict):
+                    output = parsed
+            except json.JSONDecodeError:
+                output = None
+        if completed.returncode or result.get("status") not in (None, "SUCCESS") or not isinstance(output, dict):
+            detail = result.get("error") or completed.stderr.strip() or "agy --help 및 agy 로그인 상태를 확인하세요."
+            raise RuntimeError(f"Antigravity CLI(agy)가 행동을 반환하지 않았습니다 (종료 코드 {completed.returncode}). {detail}")
+        return json.dumps(output, ensure_ascii=False)
+
+
 class AnthropicLanguageModel(ActionLanguageModel):
     provider = "anthropic"
 
@@ -540,6 +603,11 @@ def open_model(provider: str, model: str, *, effort: str = DEFAULT_EFFORT,
             raise ValueError("Claude Code CLI를 설치하고 claude 명령이 PATH에 있는지 확인하세요.")
         with TemporaryDirectory(prefix="devils-plan-model-") as directory:
             yield ClaudeCodeLanguageModel(model, Path(directory), **options)
+    elif provider == "agy":
+        if which("agy") is None:
+            raise ValueError("Antigravity CLI를 설치하고 agy 명령이 PATH에 있는지 확인하세요.")
+        with TemporaryDirectory(prefix="devils-plan-model-") as directory:
+            yield AgyLanguageModel(model, Path(directory), **options)
     else:
         with TemporaryDirectory(prefix="devils-plan-model-") as directory:
             yield CodexLanguageModel(model, Path(directory), **options)

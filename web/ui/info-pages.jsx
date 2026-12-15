@@ -14,6 +14,7 @@ export const infoPages = {
 };
 
 const navItems = [
+  ["play", tr("직접 플레이", "Play Live")],
   ["about", infoPages.about.label],
   ["how", infoPages.how.label],
   ["benchmark", tr("벤치마크", "Benchmark")],

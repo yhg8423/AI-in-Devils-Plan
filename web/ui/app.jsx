@@ -14,6 +14,7 @@ import {MatchReplay} from "./match-replay.jsx";
 import {CasePicker, Home, Mast, SiteFooter, runHref} from "./home.jsx";
 import {BenchmarkPage} from "./benchmark.jsx";
 import {InfoPage, infoPages} from "./info-pages.jsx";
+import {PlayPage} from "./play.jsx";
 import {LoadingStatus} from "./loading-status.jsx";
 import {caseMatches, caseTitle} from "./cases.js";
 import {en, gameTitle, language, siteTitle, tr} from "./locale.js";
@@ -184,12 +185,15 @@ const params = new URLSearchParams(window.location.search);
 const run = params.get("run");
 const caseId = params.get("case");
 const page = params.get("page");
+const sessionId = params.get("session");
 const showInfo = Object.hasOwn(infoPages, page);
 const showBenchmark = page === "benchmark";
-const showStaticPage = showInfo || showBenchmark;
+const showPlay = page === "play";
+const showStaticPage = showInfo || showBenchmark || showPlay;
 document.documentElement.lang = language;
 document.title = showInfo ? `${infoPages[page].label} · ${siteTitle}` :
-  showBenchmark ? `${tr("벤치마크", "Benchmark")} · ${siteTitle}` : siteTitle;
+  showBenchmark ? `${tr("벤치마크", "Benchmark")} · ${siteTitle}` :
+  showPlay ? `${tr("직접 플레이", "Play Live")} · ${siteTitle}` : siteTitle;
 if (en) document.querySelector('meta[name="description"]').content =
   "What if AI played The Devil’s Plan Season 3? Replay the choices, conversations, and strategies of 16 AI players.";
 
@@ -208,6 +212,7 @@ function Site() {
     <div className="site-layout">
       {showInfo ? <><Mast currentPage={page} /><InfoPage page={page} /></> :
         showBenchmark ? <><Mast currentPage="benchmark" /><BenchmarkPage /></> :
+        showPlay ? <><Mast currentPage="play" /><PlayPage initialSession={sessionId} /></> :
         !run ? <Home onChooseCase={openCasePicker} /> : <Replay initialRun={run} caseId={caseId} />}
       <SiteFooter currentPage={showStaticPage ? page : undefined} />
       {!showStaticPage && !run && <CasePicker game={casePickerGame} onClose={closeCasePicker} />}

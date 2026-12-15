@@ -1,5 +1,6 @@
 """Day 1 main match, from Choice 1 through final residency and pieces."""
 
+from ..human import HumanLanguageModel
 from ..match import Decision, Match
 from .cube_counting import cube_priority
 from .lay_the_grass.choice_five import CHOICE_REQUEST
@@ -22,6 +23,12 @@ class LimitedGrassBackend(LiveGrassBackend):
 
     def query(self, agent_name, role_desc, history_messages, global_prompt=None, request_msg=None):
         self.last_decision_note = ""
+        if isinstance(self._model, HumanLanguageModel):
+            self.invalid_action = None
+            while True:
+                action = super().query(agent_name, role_desc, [*self.previous, *history_messages], global_prompt, request_msg)
+                if self.invalid_action is None:
+                    return action
         if self.match.take_model_turn():
             action = super().query(agent_name, role_desc, [*self.previous, *history_messages], global_prompt, request_msg)
             if self.invalid_action is None:

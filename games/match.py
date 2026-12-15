@@ -17,6 +17,7 @@ from concordia.language_model.language_model import LanguageModel
 
 from .either_or.discussion import CHANNEL_NAMES, format_speech
 from .either_or.lay_the_grass.simulation import ConcordiaBackend, parallel_actions
+from .human import HumanLanguageModel
 from .models import ActionLanguageModel, DEFAULT_EFFORT, DEFAULT_MODELS, Review, StrategyNote, open_model
 from .personas import persona_context
 from .relationships import REASON_LIMIT, Ratings, RelationshipState, format_ratings, parse_ratings
@@ -114,6 +115,8 @@ class Match:
         self.models = dict.fromkeys(live_players, model) if model is not None else {}
         if models is not None:
             self.models.update(models)
+        self.human_players = {name for name, player_model in self.models.items()
+                              if isinstance(player_model, HumanLanguageModel)}
         self.allow_review = allow_review
         self.use_persona = use_persona
         self.relationship_reviews_enabled = True
@@ -177,6 +180,8 @@ class Match:
         through = len(self.events)
         prompts = {}
         for name in self.backends:
+            if name in self.human_players:
+                continue
             evidence = []
             context = deque(maxlen=64)
             reviewed = self._relationship_reviewed.get(name, 0)
@@ -253,7 +258,7 @@ class Match:
         decision = Decision(prompt, default, options, valid)
         action = self.request_action(name, phase, decision.instructions(), default, valid=decision.accepts,
                                      images=images, record_strategy=True, offer_review=offer_review,
-                                     request_type=request_type)
+                                     request_type=request_type, options=options)
         if isinstance(action, Review):
             self._record_review(name, phase, action)
             return action
@@ -288,6 +293,16 @@ class Match:
         def query(name, prompt, *, review=False, preview=None):
             own_images = (review_images(name, preview) if preview is not None and review_images is not None else
                           images_by_player.get(name, images) if images_by_player is not None else images)
+            if name in self.human_players:
+                error = None
+                while True:
+                    candidate, strategy = self._query(
+                        name, prompt, images=own_images, record_strategy=False, allow_review=False,
+                        phase=phase, options=decisions[name].options, error=error,
+                    )
+                    if decisions[name].accepts(candidate):
+                        return candidate, asdict(strategy), monotonic_ns() - start
+                    error = f"유효하지 않은 입력입니다({candidate}). 안내된 형식에 맞춰 다시 입력해 주세요."
             candidate, strategy = self._query(name, prompt, images=own_images, record_strategy=True, allow_review=review)
             return candidate, asdict(strategy), monotonic_ns() - start
 
@@ -384,7 +399,7 @@ class Match:
         return {other: {**rating, "reason": ""} for other, rating in ratings.items()}
 
     def _query(self, name, prompt, request_type="match_request", images=(), *,
-               record_strategy=False, allow_review=False) -> tuple[str, StrategyNote]:
+               record_strategy=False, allow_review=False, phase="", options=(), error=None) -> tuple[str, StrategyNote]:
         request = Message(
             agent_name=SYSTEM_NAME, content=prompt, turn=len(self.events),
             msg_type=request_type, visible_to=[name],
@@ -398,10 +413,13 @@ class Match:
             backend.reset()
         relationships = backend.relationships
         backend.relationships = self._model_ratings(name)
-        capture = (record_strategy or allow_review) and isinstance(model, ActionLanguageModel)
+        is_human = isinstance(model, HumanLanguageModel)
+        capture = (record_strategy or allow_review) and isinstance(model, ActionLanguageModel) and not is_human
         try:
             with (
                 model.attached_images(images) if images else nullcontext(),
+                model.human_context(phase=phase, request_type=request_type, raw_prompt=prompt,
+                                    options=options, error=error) if is_human else nullcontext(),
                 model.capture_strategy(allow_review=allow_review) if capture else nullcontext() as strategy,
             ):
                 action = backend.query(name, "경기 참가자", [*history, request])
@@ -421,7 +439,7 @@ class Match:
     def request_action(
         self, name: str, phase: str, prompt: str, default: str, *, valid: Callable[[str], bool],
         request_type: str = "match_request", images: Sequence[bytes] = (), record_strategy: bool = False,
-        offer_review: bool = False,
+        offer_review: bool = False, options: Sequence[str] = (),
     ) -> str | Review:
         if not valid(default):
             raise ValueError(f"Invalid scripted action in {phase}: {default}")
@@ -431,6 +449,16 @@ class Match:
         def ask():
             if not self.take_model_turn():
                 return None, asdict(StrategyNote())
+            if name in self.human_players:
+                error = None
+                while True:
+                    candidate, strategy = self._query(
+                        name, prompt, request_type, images, record_strategy=False, allow_review=False,
+                        phase=phase, options=options, error=error,
+                    )
+                    if valid(candidate):
+                        return candidate, asdict(strategy)
+                    error = f"유효하지 않은 입력입니다({candidate}). 안내된 형식에 맞춰 다시 입력해 주세요."
             candidate, strategy = self._query(
                 name, prompt, request_type, images, record_strategy=record_strategy,
                 allow_review=offer_review and self.allow_review and self.live_turns > 0,
